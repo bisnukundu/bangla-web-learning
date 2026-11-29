@@ -400,12 +400,89 @@
         .hero-cta,.ctl-btn,.step-dots button{transition:none}
       }
     </style>
+    <style>
+      /* ================= THEME OVERRIDE: দিন (light) / রাত (dark) বাটন =================
+         html[data-theme] beats the prefers-color-scheme :root blocks by specificity,
+         so the toolbar toggle wins over the OS setting in both directions. */
+      html[data-theme="light"]{
+        --bg:#e9eef3; --surface:#ffffff; --surface2:#eef2f0; --ink:#15211c; --ink2:#46564e;
+        --line:#d3dcd6; --accent:#0b7a5c; --accent2:#1c6fd9; --accent3:#f59e0b;
+        --accent-ink:#ffffff; --accent-soft:#dff2ea;
+        --code-bg:#17201c; --code-ink:#e8f0ea; --warn:#b45309; --good:#0e7a5f;
+        --glass:rgba(255,255,255,.78); --glass-line:rgba(255,255,255,.65);
+        --shadow:0 1px 2px rgba(15,35,28,.05),0 12px 32px -12px rgba(15,35,28,.22);
+        --shadow-lg:0 2px 4px rgba(15,35,28,.06),0 24px 48px -16px rgba(15,35,28,.30);
+      }
+      html[data-theme="dark"]{
+        --bg:#070c14; --surface:#111927; --surface2:#182233; --ink:#e9f0ea; --ink2:#a7b5ab;
+        --line:#26334a; --accent:#3ec79e; --accent2:#5ea2ff; --accent3:#ffb340;
+        --accent-ink:#07130e; --accent-soft:#143327;
+        --code-bg:#0b0f0c; --code-ink:#dcebe0; --warn:#f0a34a; --good:#3ec79e;
+        --glass:rgba(13,20,34,.72); --glass-line:rgba(126,240,193,.14);
+        --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 34px -12px rgba(0,0,0,.65);
+        --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 28px 54px -16px rgba(0,0,0,.75);
+      }
+      /* component-level colours that live inside the dark media query */
+      html[data-theme="dark"] .bm .margin{background:#4a3a17;color:#f0cd8a}
+      html[data-theme="dark"] .bm .border{background:#173a56;color:#a9d3f5}
+      html[data-theme="dark"] .bm .padding{background:#173d24;color:#9fe0ae}
+      html[data-theme="dark"] .sel-item.hit{background:#3d2c10}
+      html[data-theme="light"] .bm .margin{background:#f6d9a8;color:#6b4e12}
+      html[data-theme="light"] .bm .border{background:#a9d3f5;color:#173f5f}
+      html[data-theme="light"] .bm .padding{background:#bfe6c8;color:#14532d}
+      html[data-theme="light"] .sel-item.hit{background:#fdf3e3}
+      html[data-theme="dark"] canvas.draw-board{background:#f4f4f0}
+      html[data-theme="light"] canvas.draw-board{background:#ffffff}
+
+      .theme-btn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+        background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+        padding:6px 14px;font-size:.92rem;font-weight:600;color:var(--ink);min-height:36px;
+        transition:transform .18s, box-shadow .18s}
+      .theme-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(15,35,28,.4)}
+      .theme-btn .ticon{font-size:1rem;line-height:1}
+
+      /* ---------- richer stage motion: 3D tilt + animated demo entrance ---------- */
+      .stage-card{will-change:transform}
+      @keyframes stageIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+      #stage > *{animation:stageIn .45s cubic-bezier(.22,.8,.3,1) both}
+      @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+      /* ---------- CSS 3D cube demo ---------- */
+      .cube-scene{perspective:720px;display:grid;place-items:center;min-height:240px;padding:14px 0}
+      .cube{position:relative;width:118px;height:118px;transform-style:preserve-3d}
+      .cube .face{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;font-size:.95rem;
+        border:2px solid rgba(255,255,255,.55);border-radius:12px;box-shadow:inset 0 0 24px rgba(255,255,255,.25)}
+      @keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+      .cube.spinning{animation:cubeSpin 7s linear infinite}
+
+      /* ---------- drag & drop demo ---------- */
+      .drag-item{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--accent);background:var(--accent-soft);
+        color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:600;cursor:grab;margin:4px;user-select:none;transition:transform .2s, box-shadow .2s}
+      .drag-item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+      .drag-item:active{cursor:grabbing}
+      .drop-zone{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:86px;background:var(--surface2);transition:border-color .2s, background .2s}
+      .drop-zone.over{border-color:var(--accent);background:var(--accent-soft)}
+
+      /* ---------- entity explorer ---------- */
+      .ent-grid{display:flex;flex-wrap:wrap;gap:8px}
+      .ent-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;min-width:52px;height:52px;
+        font-size:1.3rem;color:var(--ink);transition:transform .15s, border-color .15s}
+      .ent-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+      .ent-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+      mark{background:#ffd479;color:#17201c;border-radius:3px;padding:0 1px}
+      @media (prefers-reduced-motion: reduce){
+        #stage > *{animation:none!important}
+        .cube.spinning{animation:none!important}
+      }
+    </style>
   </head>
   <body>
     <div class="toolbar">
       <div class="brand"><span class="mark">&lt;/&gt;</span><span id="brandName">বাংলা ওয়েব লার্নিং ল্যাব</span></div>
       <div class="spacer"></div>
       <span class="progress-chip" id="progressChip"></span>
+      <button class="theme-btn" id="themeBtn" aria-label="Theme"><span class="ticon" id="themeIcon">🌓</span><span id="themeLbl">থিম: অটো</span></button>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="langBn" aria-pressed="true">বাংলা</button>
         <button id="langEn" aria-pressed="false">English</button>
@@ -460,7 +537,10 @@
         heroCta:   {bn:"শেখা শুরু করো →", en:"Start learning →"},
         heroLessonsLbl: {bn:"টি পাঠ", en:"lessons"},
         heroStepsLbl:   {bn:"টি ইন্টার‌্যাক্টিভ ধাপ", en:"interactive steps"},
-        heroCatsLbl:    {bn:"টি বিষয়", en:"subjects"}
+        heroCatsLbl:    {bn:"টি বিষয়", en:"subjects"},
+        themeAuto:  {bn:"থিম: অটো", en:"Theme: Auto"},
+        themeDay:   {bn:"থিম: দিন", en:"Theme: Day"},
+        themeNight: {bn:"থিম: রাত", en:"Theme: Night"}
       };
     </script>
     <script>
@@ -2724,6 +2804,9 @@
       var cur = { cat: 0, lesson: 0, step: 0 };
       var visited = {};   /* lessonKey -> true (in-memory only) */
       var seenSteps = {}; /* lessonKey -> max step index seen */
+      var lastStep = {};  /* lessonKey -> step to resume at when the lesson is reopened */
+      var openCats = {};  /* catId -> true while its sidebar block stays expanded */
+      openCats[CATS[0].id] = true;
       var DEMOS = {};     /* filled by the demo script below */
 
       function lessonKey(ci, li){ return CATS[ci].id + "/" + CATS[ci].lessons[li].id; }
@@ -2744,10 +2827,12 @@
 
       function renderSidebar(){
         var sb = document.getElementById("sidebar");
+        var keepScroll = sb.scrollTop; /* rebuilding the list must not throw the reader back to the top */
         var html = "";
         CATS.forEach(function(cat, ci){
-          html += '<div class="cat-block' + (ci === cur.cat ? "" : " closed") + '" data-cat="' + ci + '">';
-          html += '<button class="cat-head" data-cathead="' + ci + '" aria-expanded="' + (ci === cur.cat) + '">'
+          var open = !!openCats[cat.id];
+          html += '<div class="cat-block' + (open ? "" : " closed") + '" data-cat="' + ci + '">';
+          html += '<button class="cat-head" data-cathead="' + ci + '" aria-expanded="' + open + '">' 
                 + '<span class="cat-dot" style="background:' + cat.color + '"></span>'
                 + esc(T(cat.name)) + ' <span style="font-weight:500;color:var(--ink2);font-size:.85rem">· ' + esc(T(cat.tag)) + '</span>'
                 + '<span class="chev">▾</span></button>';
@@ -2763,12 +2848,14 @@
         });
         html += '<div class="side-note">' + esc(T(UI.sideNote)) + "</div>";
         sb.innerHTML = html;
+        sb.scrollTop = keepScroll;
 
         sb.querySelectorAll("[data-cathead]").forEach(function(btn){
           btn.addEventListener("click", function(){
             var block = btn.parentElement;
             var closed = block.classList.toggle("closed");
             btn.setAttribute("aria-expanded", String(!closed));
+            openCats[CATS[+btn.getAttribute("data-cathead")].id] = !closed;
           });
         });
         sb.querySelectorAll("[data-goto]").forEach(function(btn){
@@ -2780,9 +2867,18 @@
       }
 
       function goToLesson(ci, li){
-        cur.cat = ci; cur.lesson = li; cur.step = 0;
+        cur.cat = ci; cur.lesson = li;
+        openCats[CATS[ci].id] = true;
+        /* resume where the reader left this lesson instead of restarting at step 1 */
+        var key = lessonKey(ci, li);
+        var resume = lastStep[key] || 0;
+        if (resume >= CATS[ci].lessons[li].steps.length) resume = CATS[ci].lessons[li].steps.length - 1;
+        cur.step = resume;
         renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        var m = document.getElementById("main");
+        var y = m.getBoundingClientRect().top + window.scrollY - 66;
+        if (y < 0) y = 0;
+        window.scrollTo({ top: y, behavior: "smooth" });
       }
 
       function goToStep(si){
@@ -2834,6 +2930,7 @@
         var cat = CATS[cur.cat], les = cat.lessons[cur.lesson], step = les.steps[cur.step];
         var key = lessonKey(cur.cat, cur.lesson);
         visited[key] = true;
+        lastStep[key] = cur.step;
         if (seenSteps[key] === undefined) seenSteps[key] = cur.step;
 
         var dots = "";
@@ -2880,8 +2977,31 @@
         var stage = document.getElementById("stage");
         var renderer = DEMOS[step.demo];
         if (renderer) renderer(stage, step.opts || {}, cat);
+        attachTilt(main.querySelector(".stage-card"));
         renderSidebar();
         renderProgress();
+      }
+
+      /* gentle 3D tilt on the demo stage — follows the pointer, rests flat */
+      function attachTilt(card){
+        if (!card) return;
+        if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var raf = 0;
+        card.addEventListener("pointermove", function(e){
+          if (raf) return;
+          raf = requestAnimationFrame(function(){
+            raf = 0;
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width - 0.5;
+            var py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = "perspective(1100px) rotateY(" + (px * 3.2).toFixed(2) + "deg) rotateX(" + (-py * 3.2).toFixed(2) + "deg)";
+          });
+        });
+        card.addEventListener("pointerleave", function(){
+          if (raf){ cancelAnimationFrame(raf); raf = 0; }
+          card.style.transform = "";
+        });
       }
 
       function renderAll(){ renderLesson(); }
@@ -2900,10 +3020,32 @@
         document.getElementById("heroCatsLbl").textContent = T(UI.heroCatsLbl);
         document.getElementById("pageFoot").textContent = T(UI.foot);
         document.title = T(UI.brand);
+        updateThemeBtn();
         renderAll();
       }
       document.getElementById("langBn").addEventListener("click", function(){ setLang("bn"); });
       document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
+
+      /* ---------- day / night theme: auto (system) → day → night ---------- */
+      var THEME = "auto";
+      function updateThemeBtn(){
+        var lbl = document.getElementById("themeLbl"), ic = document.getElementById("themeIcon");
+        if (!lbl || !ic) return;
+        if (THEME === "light"){ lbl.textContent = T(UI.themeDay); ic.textContent = "☀️"; }
+        else if (THEME === "dark"){ lbl.textContent = T(UI.themeNight); ic.textContent = "🌙"; }
+        else { lbl.textContent = T(UI.themeAuto); ic.textContent = "🌓"; }
+      }
+      function applyTheme(){
+        var root = document.documentElement;
+        if (THEME === "auto"){ root.removeAttribute("data-theme"); root.style.colorScheme = ""; }
+        else { root.setAttribute("data-theme", THEME); root.style.colorScheme = THEME; }
+        updateThemeBtn();
+      }
+      document.getElementById("themeBtn").addEventListener("click", function(){
+        THEME = THEME === "auto" ? "light" : (THEME === "light" ? "dark" : "auto");
+        applyTheme();
+      });
+      applyTheme();
 
       document.addEventListener("keydown", function(e){
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
@@ -8402,6 +8544,1885 @@
             + '<div class="controls"><span class="ctl-label">' + L("প্রস্থ:","Width:") + '</span><input type="range" id="rwV" min="35" max="100" value="85"><span class="range-val" id="rwVv"></span></div>';
           render();
           stage.querySelector("#rwV").addEventListener("input", render);
+        }
+      };
+    </script>
+    <script>
+      "use strict";
+      /* ================= EXPANSION 3: HTML + JS gaps (W3Schools / MDN) ================= */
+      catById("html").lessons.push(
+      {
+        id:"html-svg",
+        title:{bn:"SVG: কোড দিয়ে ছবি আঁকা", en:"SVG: drawing pictures with code"},
+        steps:[
+          { demo:"svgplay", opts:{mode:"shapes"},
+            t:{bn:"SVG হলো ট্যাগ দিয়ে আঁকা ছবি", en:"SVG is a picture drawn with tags"},
+            b:{bn:"সাধারণ ছবি (jpg/png) পিক্সেল দিয়ে তৈরি — বড় করলে ঝাপসা হয়। SVG তৈরি হয় গাণিতিক আকৃতি দিয়ে: <circle>, <rect>, <line> — তাই যেকোনো আকারে বড় করলেও একদম ঝকঝকে থাকে। লোগো আর আইকনের জন্য SVG-ই সেরা। ডেমোতে আকৃতিগুলো চাপ দিয়ে দেখো কোন ট্যাগে কী আঁকা হয়।",
+               en:"Ordinary images (jpg/png) are made of pixels — enlarge them and they blur. SVG is made of mathematical shapes: <circle>, <rect>, <line> — so it stays perfectly sharp at any size. That is why logos and icons use SVG. Press the shapes below and see which tag draws what."},
+            code:'<svg width="200" height="120">\n  <circle cx="60" cy="60" r="40" fill="tomato"/>\n  <rect x="120" y="25" width="70" height="70" fill="teal"/>\n</svg>' },
+          { demo:"svgplay", opts:{mode:"size"},
+            t:{bn:"cx, cy, r: বৃত্তের জায়গা আর আকার", en:"cx, cy, r: a circle's place and size"},
+            b:{bn:"বৃত্তের কেন্দ্র কোথায় হবে তা ঠিক করে cx (ডানে-বামে) আর cy (উপরে-নিচে), আর কত বড় হবে তা r (ব্যাসার্ধ)। স্লাইডারগুলো টেনে বৃত্তটা ঘোরাও — নিচের কোডের সংখ্যাগুলোও সাথে সাথে বদলাচ্ছে খেয়াল করো। এই অ্যাট্রিবিউটগুলোই SVG-র প্রাণ।",
+               en:"A circle's centre is set by cx (left-right) and cy (up-down), and its size by r (radius). Drag the sliders and move the circle around — notice the numbers in the code below changing with it. These attributes are the heart of SVG."},
+            code:'<circle cx="100" cy="70" r="40" fill="#1c6fd9"/>' },
+          { demo:"svgplay", opts:{mode:"star"},
+            t:{bn:"polygon: অনেক বিন্দু জুড়ে জটিল আকৃতি", en:"polygon: joining many points into complex shapes"},
+            b:{bn:"<polygon> ট্যাগে বিন্দুর তালিকা (points) দিলে সেগুলো জুড়ে যেকোনো আকৃতি বানানো যায় — ত্রিভুজ, তারা, হীরা। ডেমোতে তারার কাঁটার সংখ্যা বদলাও: প্রতিবার নতুন points হিসাব করে তারা আঁকা হচ্ছে, ঠিক যেভাবে আসল SVG-তে হয়।",
+               en:"Give <polygon> a list of points and it joins them into any shape — triangles, stars, diamonds. Change the number of star points below: every time, fresh points are calculated and the star is redrawn, exactly how real SVG works."},
+            code:'<polygon points="100,10 40,180 190,60 10,60 160,180"\n         fill="gold" stroke="orange"/>' }
+        ]
+      },
+      {
+        id:"html-iframe",
+        title:{bn:"iframe: অন্য পেজ নিজের পেজের ভেতরে", en:"iframe: another page inside your page"},
+        steps:[
+          { demo:"iframedemo", opts:{mode:"basic"},
+            t:{bn:"iframe = পেজের ভেতরে ছোট্ট আরেকটা ব্রাউজার", en:"An iframe is a tiny browser inside the page"},
+            b:{bn:"<iframe> দিয়ে অন্য ওয়েবসাইটের একটা অংশ তোমার পেজের ভেতরে বসিয়ে দেওয়া যায় — যেমন Google Map বা YouTube ভিডিও। src-তে থাকে সেই পেজের ঠিকানা। ডেমোতে সাইট বদলে দেখো ফ্রেমের ভেতরে কী লোড হয়।",
+               en:"With <iframe> you can sit a piece of another website inside your page — like a Google Map or a YouTube video. The src holds that page's address. Switch the site below and watch what loads inside the frame."},
+            code:'<iframe src="https://example.com"\n        width="560" height="315"></iframe>' },
+          { demo:"iframedemo", opts:{mode:"size"},
+            t:{bn:"আকার আর allowfullscreen", en:"Size and allowfullscreen"},
+            b:{bn:"width আর height দিয়ে ফ্রেমের আকার ঠিক হয়। ভিডিওর জন্য allowfullscreen দিলে দর্শক ফুল-স্ক্রিনে দেখতে পারে। তবে সাবধান: সব সাইট iframe-এ বসতে দেয় না — অনেকে নিরাপত্তার জন্য নিষেধ করে দেয়। স্লাইডার টেনে ফ্রেমটা ছোট-বড় করো।",
+               en:"width and height set the frame's size. For videos, allowfullscreen lets viewers watch in full screen. But be careful: not every site allows being framed — many block it for security. Drag the slider and resize the frame."},
+            code:'<iframe src="map.html" width="600" height="400"\n        allowfullscreen loading="lazy"></iframe>' },
+          { demo:"iframedemo", opts:{mode:"sandbox"},
+            t:{bn:"sandbox: ফ্রেমকে নিরাপদ খাঁচায় রাখা", en:"sandbox: keeping the frame in a safe cage"},
+            b:{bn:"অন্যের পেজ নিজের পেজে বসানো ঝুঁকিপূর্ণ হতে পারে। sandbox অ্যাট্রিবিউট ফ্রেমের ক্ষমতা কমিয়ে দেয় — স্ক্রিপ্ট চালানো, ফর্ম পাঠানো, পপআপ খোলা বন্ধ থাকে, যতক্ষণ না তুমি আলাদা করে অনুমতি দাও (allow-scripts ইত্যাদি)। ডেমোতে টগল করে দেখো কোন অনুমতিতে কী খোলে।",
+               en:"Framing someone else's page can be risky. The sandbox attribute cuts the frame's powers — scripts, form submissions and popups stay blocked until you allow them one by one (allow-scripts and friends). Toggle the switches below and see what each permission opens."},
+            code:'<iframe src="ads.html"\n        sandbox="allow-scripts allow-popups">\n</iframe>' }
+        ]
+      },
+      {
+        id:"html-entities",
+        title:{bn:"HTML Entities: বিশেষ চিহ্ন লেখা", en:"HTML entities: writing special characters"},
+        steps:[
+          { demo:"entities", opts:{mode:"common"},
+            t:{bn:"< আর > সরাসরি লেখা যায় না কেন?", en:"Why can't you just type < and >?"},
+            b:{bn:"পেজে < চিহ্ন লিখলেই ব্রাউজার ভাবে ট্যাগ শুরু হলো! তাই বিশেষ চিহ্ন লিখতে হয় গোপন সংকেতে — যাকে বলে entity: &lt; মানে <, &gt; মানে >, &amp; মানে &। ডেমোর চিহ্নগুলোতে চাপ দিলে প্রতিটার entity কোড দেখতে পাবে।",
+               en:"Type a < on a page and the browser thinks a tag is starting! So special characters are written in a code called an entity: &lt; means <, &gt; means >, &amp; means &. Press the symbols below to see each one's entity code."},
+            code:'<p>5 &lt; 10 এবং 10 &gt; 5</p>\n<p>কপিরাইট: &copy; ২০২৬</p>' },
+          { demo:"entities", opts:{mode:"symbols"},
+            t:{bn:"প্রতীক ও মুদ্রা: © ৳ € ™", en:"Symbols and currency: © ৳ € ™"},
+            b:{bn:"কপিরাইট, টাকার চিহ্ন, তীর — অনেক চিহ্ন কিবোর্ডে নেই। সেগুলো entity নামে (&copy;) বা নম্বর কোডে (&#169;) লেখা যায়। দুটোতেই একই ফল। ডেমোতে প্রতীক বেছে দুই রকম কোডই দেখে নাও।",
+               en:"Copyright signs, currency marks, arrows — many symbols are not on the keyboard. They can be written as a named entity (&copy;) or a number code (&#169;). Both give the same result. Pick a symbol below and see both forms."},
+            code:'<p>দাম: &#2547; ৫০০ মাত্র</p>\n<p>&euro; &pound; &yen; &rarr;</p>' },
+          { demo:"entities", opts:{mode:"nbsp"},
+            t:{bn:"&nbsp; — যে ফাঁক ভাঙে না", en:"&nbsp; — the space that never breaks"},
+            b:{bn:"সাধারণ স্পেস পরপর অনেকগুলো দিলেও ব্রাউজার একটা দেখায়, আর লাইনের শেষে ফাঁক ভেঙে যায়। &nbsp; (non-breaking space) দিয়ে দেওয়া ফাঁক কখনো ভাঙে না — দুটো শব্দকে একসাথে আটকে রাখতে কাজে লাগে, যেমন '১০ টাকা' যেন আলাদা লাইনে না যায়। ডেমোতে বাক্সটা সরু করে পার্থক্য দেখো।",
+               en:"Type many ordinary spaces and the browser shows just one, and the gap can break at a line end. A &nbsp; (non-breaking space) never breaks — it glues two words together, so '10 taka' never splits across lines. Narrow the box below and see the difference."},
+            code:'<p>মাত্র ১০&nbsp;টাকা</p>' }
+        ]
+      },
+      {
+        id:"html-inputs",
+        title:{bn:"ইনপুটের আরও ধরন: রঙ, রেঞ্জ, ফাইল", en:"More input types: colour, range, file"},
+        steps:[
+          { demo:"inputs2", opts:{mode:"color"},
+            t:{bn:"type=color: রঙ বাছাইয়ের ঘর", en:"type=color: a colour picker field"},
+            b:{bn:"রঙ বাছতে type='color' দিলেই ব্রাউজার রঙ-বাছাই বাক্স বানিয়ে দেয় — নিজে বানানোর কোনো ঝামেলা নেই। মানটা আসে হেক্স কোডে (#ff0000)। ডেমোতে রঙ বদলে বাক্স আর লেখা দুটোই বদলে দেখো।",
+               en:"For picking a colour, type='color' makes the browser build the colour picker for you — no work of your own. The value comes as a hex code (#ff0000). Change the colour below and watch the box and text change."},
+            code:'<label>রঙ বাছো: <input type="color" value="#0b7a5c"></label>' },
+          { demo:"inputs2", opts:{mode:"range"},
+            t:{bn:"type=range ও number: স্লাইডার আর সংখ্যা", en:"type=range & number: sliders and numbers"},
+            b:{bn:"ভলিউম বা দামের মতো আনুমানিক মানের জন্য স্লাইডার (range), আর সুনির্দিষ্ট সংখ্যার জন্য number — যেখানে min, max আর step দিয়ে সীমা বেঁধে দেওয়া যায়। ডেমোতে স্লাইডার টানো, ডিসকাউন্টের হিসাবটা নিজে থেকে বদলে যাবে।",
+               en:"For approximate values like volume or price, use a slider (range); for exact numbers, use number — where min, max and step set the limits. Drag the slider below and the discount calculation updates by itself."},
+            code:'<input type="range" min="0" max="100" value="20">\n<input type="number" min="1" max="10" step="1">' },
+          { demo:"inputs2", opts:{mode:"file"},
+            t:{bn:"type=file, search ও hidden", en:"type=file, search & hidden"},
+            b:{bn:"ছবি বা ফাইল আপলোডের ঘর file, খোঁজার ঘর search (ভেতরে × চিহ্নসহ), আর hidden হলো অদৃশ্য ঘর — ব্যবহারকারী দেখে না, কিন্তু তথ্য ফর্মের সাথে যায় (যেমন পণ্যের id)। ডেমোতে ফাইল বাছাইয়ের ভান করে দেখো নামটা কীভাবে দেখায়।",
+               en:"The file field uploads pictures or files, search is the search box (with a built-in ×), and hidden is an invisible field — the user never sees it, but its data travels with the form (like a product id). Pretend to pick a file below and see how the name shows."},
+            code:'<input type="file" accept="image/*">\n<input type="search" placeholder="খোঁজো…">\n<input type="hidden" name="id" value="42">' }
+        ]
+      },
+      {
+        id:"html-apis",
+        title:{bn:"HTML APIs: Drag-Drop ও Web Storage", en:"HTML APIs: drag & drop and web storage"},
+        steps:[
+          { demo:"dragstore", opts:{mode:"drag"},
+            t:{bn:"টেনে এনে ছাড়া: draggable", en:"Drag and drop: draggable"},
+            b:{bn:"কোনো উপাদানকে draggable='true' দিলে সেটা মাউস দিয়ে টানা যায়। যেখানে ছাড়তে চাও সেখানে dragover ইভেন্টে অনুমতি আর drop ইভেন্টে কাজটা করতে হয়। ডেমোতে ফলগুলো টেনে ঝুড়িতে ফেলো — মোবাইলে চাপ দিলেও যাবে।",
+               en:"Give an element draggable='true' and it can be dragged with the mouse. Where it may land, you allow it in the dragover event and do the work in the drop event. Drag the fruits into the basket below — on mobile, a tap moves them too."},
+            code:'<div draggable="true">আম</div>\n<div ondragover="event.preventDefault()"\n     ondrop="dropItem(event)">ঝুড়ি</div>' },
+          { demo:"dragstore", opts:{mode:"storage"},
+            t:{bn:"Web Storage: ব্রাউজারেই তথ্য রাখা", en:"Web Storage: keeping data in the browser"},
+            b:{bn:"localStorage দিয়ে ব্রাউজারেই ছোট তথ্য রেখে দেওয়া যায় — পেজ বন্ধ করলেও থেকে যায়। setItem দিয়ে রাখা, getItem দিয়ে পড়া, removeItem দিয়ে মোছা। ডেমোতে নাম সেভ করে 'পেজ রিফ্রেশের ভান' চাপ দাও — নামটা ফিরে আসবে, কারণ এখানে ভেতরে আসল localStorage-এর মতোই কাজ হচ্ছে।",
+               en:"localStorage keeps small data right in the browser — it survives closing the page. setItem saves, getItem reads, removeItem deletes. Save a name below and press 'pretend refresh' — the name comes back, because this demo works just like real localStorage."},
+            code:'localStorage.setItem("name", "বিষ্ণু");\nlet name = localStorage.getItem("name");' },
+          { demo:"dragstore", opts:{mode:"geo"},
+            t:{bn:"Geolocation: ব্যবহারকারী কোথায় আছেন?", en:"Geolocation: where is the user?"},
+            b:{bn:"navigator.geolocation দিয়ে ব্যবহারকারীর অবস্থান (অক্ষাংশ-দ্রাঘিমাংশ) জানা যায় — তবে অবশ্যই তাঁর অনুমতি নিয়ে; ব্রাউজার আগে জিজ্ঞেস করে। ডেলিভারি বা মানচিত্রের সাইটে এটা খুব কাজে লাগে। ডেমোতে বাটন চাপ দিলে অনুমতি-চাওয়ার ভানসহ পুরো ধারাটা দেখতে পাবে।",
+               en:"navigator.geolocation can find the user's position (latitude and longitude) — but only with their permission; the browser asks first. Delivery and map sites rely on it. Press the button below to see the whole flow, permission request included."},
+            code:'navigator.geolocation.getCurrentPosition(\n  pos => console.log(pos.coords.latitude)\n);' }
+        ]
+      }
+      );
+
+      catById("js").lessons.push(
+      {
+        id:"js-loops",
+        title:{bn:"লুপ: একই কাজ বারবার করা", en:"Loops: doing the same thing again and again"},
+        steps:[
+          { demo:"loopviz", opts:{mode:"for"},
+            t:{bn:"for লুপ: গুনে গুনে চলা", en:"The for loop: counting its way along"},
+            b:{bn:"একই কাজ ১০ বার করতে ১০ বার কোড লিখবে কেন? for লুপে তিনটা অংশ: শুরু (let i = 1), শর্ত (i <= 5), আর প্রতি ধাপে বাড়ানো (i++)। শর্ত সত্য থাকলেই লুপ ঘোরে। ডেমোতে প্লে চাপ দিয়ে ধাপে ধাপে দেখো i-এর মান কীভাবে বদলায়।",
+               en:"Why write the same code 10 times to do a job 10 times? A for loop has three parts: the start (let i = 1), the condition (i <= 5), and the step (i++). The loop runs while the condition is true. Press play below and watch i change step by step."},
+            code:'for (let i = 1; i <= 5; i++) {\n  console.log("ধাপ", i);\n}' },
+          { demo:"loopviz", opts:{mode:"while"},
+            t:{bn:"while লুপ: শর্ত থাকলেই চলবে", en:"The while loop: runs while the condition holds"},
+            b:{bn:"while লুপ আগে থেকে জানে না কতবার ঘুরবে — শর্ত মিথ্যা না হওয়া পর্যন্ত চলতেই থাকে। সাবধান: ভেতরে মান বদলাতে ভুলে গেলে লুপ কখনো থামবে না (infinite loop)! ডেমোতে ব্যাটারি শেষ হওয়া পর্যন্ত while চলতে দেখো।",
+               en:"A while loop does not know in advance how many times it will run — it keeps going until the condition turns false. Careful: forget to change the value inside and the loop never stops (an infinite loop)! Watch the while loop drain the battery below."},
+            code:'let battery = 100;\nwhile (battery > 0) {\n  battery -= 25;\n}' },
+          { demo:"loopviz", opts:{mode:"forof"},
+            t:{bn:"for...of: অ্যারের প্রতিটা আইটেমের জন্য", en:"for...of: once for every item in an array"},
+            b:{bn:"অ্যারের প্রতিটা উপাদান নিয়ে কাজ করতে for...of সবচেয়ে সহজ — ইনডেক্স গোনার ঝামেলা নেই, প্রতিবার একটা করে আইটেম হাতে আসে। মাঝপথে থামতে break, একটা আইটেম বাদ দিয়ে যেতে continue। ডেমোতে ফলের তালিকা ঘুরে দেখো।",
+               en:"To work with every element of an array, for...of is the easiest — no counting indexes; one item arrives in your hand each round. Use break to stop early and continue to skip one item. Walk the fruit list below."},
+            code:'const fruits = ["আম", "কলা", "লিচু"];\nfor (const f of fruits) {\n  console.log(f);\n}' }
+        ]
+      },
+      {
+        id:"js-numbers",
+        title:{bn:"সংখ্যা ও Math অবজেক্ট", en:"Numbers and the Math object"},
+        steps:[
+          { demo:"mathplay", opts:{mode:"methods"},
+            t:{bn:"সংখ্যার কারসাজি: toFixed, parseInt", en:"Number tricks: toFixed, parseInt"},
+            b:{bn:"দশমিকের পর কত ঘর দেখাবে তা toFixed ঠিক করে। আর লেখা আকারে আসা সংখ্যাকে ('42') আসল সংখ্যায় বদলাতে parseInt/Number লাগে — নইলে '5' + '5' হয়ে যায় '55'! ডেমোতে সংখ্যা লিখে বাটনগুলো চাপ দিয়ে ফল দেখো।",
+               en:"toFixed decides how many decimal places show. And a number arriving as text ('42') must be turned into a real number with parseInt/Number — otherwise '5' + '5' becomes '55'! Type a number below and press the buttons to see each result."},
+            code:'(3.14159).toFixed(2);   // "3.14"\nparseInt("42");         // 42\nNumber("3.5");          // 3.5' },
+          { demo:"mathplay", opts:{mode:"dice"},
+            t:{bn:"Math: round, floor আর random ছক্কা", en:"Math: round, floor and a random dice"},
+            b:{bn:"Math.round সবচেয়ে কাছের পূর্ণসংখ্যায় নেয়, Math.floor নিচে নামায়, Math.ceil উপরে তোলে। আর Math.random() 0 থেকে 1-এর মধ্যে এলোমেলো সংখ্যা দেয় — সেটা দিয়েই ছক্কা, লটারি, এলোমেলো রঙ বানানো হয়। ডেমোতে ছক্কা ফেলে দেখো!",
+               en:"Math.round goes to the nearest whole number, Math.floor goes down, Math.ceil goes up. And Math.random() gives a random number between 0 and 1 — that is how dice, lotteries and random colours are made. Roll the dice below!"},
+            code:'Math.floor(Math.random() * 6) + 1;\n// ১ থেকে ৬-এর মধ্যে এলোমেলো সংখ্যা' },
+          { demo:"mathplay", opts:{mode:"nan"},
+            t:{bn:"NaN আর Infinity: অদ্ভুত ফলগুলো", en:"NaN and Infinity: the strange results"},
+            b:{bn:"সংখ্যা নয় এমন জিনিস দিয়ে হিসাব করলে ফল NaN (Not a Number) — যেমন 'আম' * 2। আর শূন্য দিয়ে ভাগ দিলে Infinity। এগুলো এরর নয়, JavaScript-এর বিশেষ মান — তবে হিসাবের ফল যাচাই না করলে এরাই বাগের কারণ হয়। ডেমোতে নিজে পরীক্ষা করো।",
+               en:"Calculate with something that is not a number and the result is NaN (Not a Number) — like 'mango' * 2. Divide by zero and you get Infinity. These are not errors but special values in JavaScript — yet unchecked, they are a common source of bugs. Test them below."},
+            code:'"আম" * 2;   // NaN\n10 / 0;      // Infinity\ntypeof NaN;  // "number" (!)' }
+        ]
+      },
+      {
+        id:"js-dates",
+        title:{bn:"তারিখ ও সময়: Date", en:"Dates and time: Date"},
+        steps:[
+          { demo:"dateplay", opts:{mode:"now"},
+            t:{bn:"এই মুহূর্তের সময়: new Date()", en:"The time right now: new Date()"},
+            b:{bn:"new Date() বানালেই সেই মুহূর্তের তারিখ-সময় পাওয়া যায় — ঘড়ি, ক্যালেন্ডার, 'কতক্ষণ আগে পোস্ট হয়েছে' সবই এটা দিয়ে হয়। নিচে আসল ঘড়িটা চলছে: প্রতি সেকেন্ডে নতুন Date নিয়ে সময়টা আবার লেখা হচ্ছে।",
+               en:"Create a new Date() and you get the date and time of that very moment — clocks, calendars and 'posted how long ago' all come from it. The real clock below is running: every second a fresh Date is taken and the time rewritten."},
+            code:'const now = new Date();\nconsole.log(now.toLocaleString("bn-BD"));' },
+          { demo:"dateplay", opts:{mode:"parts"},
+            t:{bn:"তারিখের অংশ বের করা: getFullYear, getDay", en:"Getting the parts: getFullYear, getDay"},
+            b:{bn:"Date থেকে আলাদা অংশ বের করার মেথড আছে: getFullYear() বছর, getMonth() মাস (সাবধান — 0 থেকে শুরু!), getDate() তারিখ, getDay() সপ্তাহের দিন (0 = রবিবার)। ডেমোতে জন্মতারিখ বসিয়ে দেখো সেদিন কী বার ছিল!",
+               en:"A Date has methods for each part: getFullYear() the year, getMonth() the month (careful — it starts at 0!), getDate() the day of the month, getDay() the weekday (0 = Sunday). Enter a birth date below and see which weekday it was!"},
+            code:'const d = new Date("2005-08-15");\nd.getFullYear(); // 2005\nd.getDay();      // 1 (সোমবার)' },
+          { demo:"dateplay", opts:{mode:"diff"},
+            t:{bn:"দুই তারিখের ব্যবধান হিসাব", en:"Calculating the gap between two dates"},
+            b:{bn:"দুইটা Date বিয়োগ করলেই মিলিসেকেন্ডে ব্যবধান পাওয়া যায় — সেটাকে দিনে বদলালেই 'আর কতদিন বাকি' ধরনের হিসাব হয়, যেমন পরীক্ষার কাউন্টডাউন। ডেমোতে লক্ষ্য তারিখ বসিয়ে দেখো কতদিন বাকি।",
+               en:"Subtract two Dates and you get the gap in milliseconds — convert it to days and you have 'how many days left' calculations, like an exam countdown. Set a target date below and see the days remaining."},
+            code:'const days = (exam - today) / 86400000;\n// 86400000 = এক দিনের মিলিসেকেন্ড' }
+        ]
+      },
+      {
+        id:"js-json",
+        title:{bn:"JSON: ডেটা আদান-প্রদানের ভাষা", en:"JSON: the language data travels in"},
+        steps:[
+          { demo:"jsondemo", opts:{mode:"stringify"},
+            t:{bn:"JSON.stringify: অবজেক্ট থেকে লেখা", en:"JSON.stringify: object into text"},
+            b:{bn:"সার্ভারে ডেটা পাঠাতে বা ফাইলে রাখতে অবজেক্টকে লেখায় বদলাতে হয় — সেটাই JSON.stringify। ফলাফলটা দেখতে অবজেক্টের মতোই, কিন্তু আসলে একটা স্ট্রিং, যেখানে সব নাম ডাবল কোটে থাকে। ডেমোতে মান বদলে JSON আউটপুট দেখো।",
+               en:"To send data to a server or save it in a file, an object must become text — that is JSON.stringify. The result looks like an object but is really a string, with every key in double quotes. Change the values below and watch the JSON output."},
+            code:'const user = { name: "বিষ্ণু", age: 24 };\nJSON.stringify(user);\n// \'{"name":"বিষ্ণু","age":24}\'' },
+          { demo:"jsondemo", opts:{mode:"parse"},
+            t:{bn:"JSON.parse: লেখা থেকে আবার অবজেক্ট", en:"JSON.parse: text back into an object"},
+            b:{bn:"সার্ভার থেকে JSON লেখা এলে JSON.parse দিয়ে আসল অবজেক্টে ফেরত আনা হয় — তারপর user.name-এর মতো করে মান পড়া যায়। fetch-এর res.json() ভেতরে ভেতরে এটাই করে। ডেমোতে JSON এডিট করে পার্স চাপ দাও।",
+               en:"When JSON text arrives from a server, JSON.parse turns it back into a real object — then you can read values like user.name. The res.json() of fetch does exactly this inside. Edit the JSON below and press parse."},
+            code:'const data = JSON.parse(text);\nconsole.log(data.name);' },
+          { demo:"jsondemo", opts:{mode:"rules"},
+            t:{bn:"JSON-এর নিয়ম: ভুল কোথায় হয়?", en:"The rules of JSON: where do mistakes happen?"},
+            b:{bn:"JSON কড়া নিয়ম মানে: নামে অবশ্যই ডাবল কোট, শেষে বাড়তি কমা চলবে না, ফাংশন বা undefined রাখা যায় না। একটা ভুলেই পুরো parse ব্যর্থ হয়। ডেমোর JSON-এ ইচ্ছে করে ভুল করে দেখো এররটা কেমন দেখায় — আসল প্রজেক্টেও ঠিক এমন এররই পাবে।",
+               en:"JSON follows strict rules: keys must use double quotes, no trailing commas, and no functions or undefined. One mistake and the whole parse fails. Deliberately break the JSON below and see the error — real projects show you exactly this."},
+            code:'// ঠিক:  {"name": "রহিম"}\n// ভুল:  {\'name\': \'রহিম\',}  // কোট + বাড়তি কমা' }
+        ]
+      },
+      {
+        id:"js-setmap",
+        title:{bn:"Set ও Map: স্মার্ট ডেটা গঠন", en:"Set and Map: smarter data structures"},
+        steps:[
+          { demo:"setmap", opts:{mode:"set"},
+            t:{bn:"Set: যেখানে ডুপ্লিকেট ঢুকতেই পারে না", en:"Set: where duplicates simply cannot enter"},
+            b:{bn:"Set হলো এমন তালিকা যেখানে একই মান দুবার থাকে না — দ্বিতীয়বার যোগ করলেই নিজে থেকে বাদ পড়ে যায়। অতিথির তালিকা থেকে ডুপ্লিকেট নাম সরানোর মতো কাজে অসাধারণ। ডেমোতে একই ফল দুবার যোগ করে দেখো!",
+               en:"A Set is a list where the same value never appears twice — add it a second time and it is quietly dropped. Perfect for jobs like removing duplicate names from a guest list. Add the same fruit twice below and see!"},
+            code:'const s = new Set();\ns.add("আম"); s.add("আম");\ns.size; // 1' },
+          { demo:"setmap", opts:{mode:"map"},
+            t:{bn:"Map: যেকোনো ধরনের চাবি দিয়ে মান", en:"Map: values under keys of any type"},
+            b:{bn:"Map অবজেক্টের মতোই চাবি-মান জোড়া রাখে, কিন্তু চাবি হতে পারে সংখ্যা, এমনকি আরেকটা অবজেক্টও! আর ক্রমও ঠিক থাকে যেভাবে যোগ করেছো। set দিয়ে রাখা, get দিয়ে পড়া। ডেমোতে ছাত্রের নম্বর যোগ করো।",
+               en:"A Map stores key-value pairs like an object, but the key can be a number — even another object! And the order stays exactly as you added them. Save with set, read with get. Add student marks below."},
+            code:'const marks = new Map();\nmarks.set("রহিম", 85);\nmarks.get("রহিম"); // 85' },
+          { demo:"setmap", opts:{mode:"compare"},
+            t:{bn:"কখন কোনটা? Array, Object, Set, Map", en:"Which one when? Array, Object, Set, Map"},
+            b:{bn:"ক্রমধারা তালিকা হলে Array, নাম-লেবেলের তথ্য হলে Object, অনন্য মানের সংগ্রহ হলে Set, আর যেকোনো চাবির অভিধান হলে Map। ডেমোতে পরিস্থিতি বেছে দেখো কোন গঠনটা মানানসই — ভুল গঠন বাছলেই কোড জটিল হয়ে যায়।",
+               en:"An ordered list is an Array, labelled information is an Object, a collection of unique values is a Set, and a dictionary with any kind of key is a Map. Pick a situation below and see which structure fits — choose the wrong one and the code gets messy."},
+            code:'[...new Set([1, 2, 2, 3])]; // [1, 2, 3]\n// ডুপ্লিকেট সরানোর এক লাইনের কৌশল' }
+        ]
+      },
+      {
+        id:"js-regexp",
+        title:{bn:"RegExp: প্যাটার্ন দিয়ে খোঁজা", en:"RegExp: searching with patterns"},
+        steps:[
+          { demo:"regexdemo", opts:{mode:"test"},
+            t:{bn:"প্যাটার্ন মিলিয়ে দেখা: /\\d+/ ", en:"Matching a pattern: /\\d+/"},
+            b:{bn:"RegExp দিয়ে লেখার ভেতরে নমুনা খোঁজা যায়: \\d মানে যেকোনো সংখ্যা, + মানে এক বা একাধিক। মোবাইল নম্বর বা ইমেইল ঠিক আছে কিনা যাচাই করা এর প্রধান কাজ। ডেমোতে প্যাটার্ন বদলে দেখো কোন অংশগুলো জ্বলে ওঠে।",
+               en:"RegExp searches text for a pattern: \\d means any digit, + means one or more. Checking phone numbers or emails is its main job. Change the pattern below and see which parts light up."},
+            code:'const re = /\\d+/g;\n"আমার নম্বর 01712-345678".match(re);\n// ["01712", "345678"]' },
+          { demo:"regexdemo", opts:{mode:"replace"},
+            t:{bn:"replace দিয়ে প্যাটার্ন বদলানো", en:"Replacing patterns with replace"},
+            b:{bn:"শুধু খোঁজা নয়, প্যাটার্ন ধরে বদলেও ফেলা যায় — যেমন সব সংখ্যা লুকিয়ে '***' বসানো, বা বাড়তি স্পেস পরিষ্কার করা। ফর্মের ইনপুট পরিষ্কার করতে এটা প্রতিদিনের কাজ। ডেমোতে নম্বর লুকিয়ে দেখো।",
+               en:"Not just finding — you can replace by pattern too, like hiding all digits behind '***' or cleaning extra spaces. Tidying form input is everyday work for this. Hide the numbers below."},
+            code:'"01712-345678".replace(/\\d/g, "*");\n// "*****-******"' },
+          { demo:"regexdemo", opts:{mode:"flags"},
+            t:{bn:"ফ্ল্যাগ g আর i: সবগুলো, বড়-ছোট অক্ষর উপেক্ষা", en:"The flags g and i: all matches, ignore case"},
+            b:{bn:"প্যাটার্নের শেষে ফ্ল্যাগ বসে: g দিলে প্রথমটা পেয়েই থামে না, সব মিল খোঁজে; i দিলে বড়-ছোট হাতের অক্ষরের তফাত মানে না। ফ্ল্যাগ ভুলে গেলে অর্ধেক ফল পাওয়া সবচেয়ে সাধারণ ভুল। ডেমোতে ফ্ল্যাগ টগল করে মিলের সংখ্যা দেখো।",
+               en:"Flags sit at the end of a pattern: g keeps searching for every match instead of stopping at the first; i ignores letter case. Forgetting a flag is the most common cause of half-results. Toggle the flags below and count the matches."},
+            code:'"Cat cat CAT".match(/cat/g);  // ["cat"]\n"Cat cat CAT".match(/cat/gi); // ৩টাই' }
+        ]
+      },
+      {
+        id:"js-modern",
+        title:{bn:"আধুনিক JS: arrow, spread, destructuring", en:"Modern JS: arrow, spread, destructuring"},
+        steps:[
+          { demo:"modernjs", opts:{mode:"arrow"},
+            t:{bn:"Arrow function: ছোট করে ফাংশন লেখা", en:"Arrow functions: writing functions the short way"},
+            b:{bn:"(x) => x * 2 — তীর চিহ্ন দিয়ে ফাংশন লেখার আধুনিক ধরন। এক লাইনের কাজে return-ও লিখতে হয় না। React আর আধুনিক কোডে চারদিকে এটাই দেখবে। ডেমোতে দুই ধরনের লেখাতেই একই ফল চালিয়ে দেখো।",
+               en:"(x) => x * 2 — the modern way to write a function, with an arrow. For one-line jobs you do not even write return. You will see this everywhere in React and modern code. Run both styles below — same result."},
+            code:'// আগের ধরন\nfunction double(x) { return x * 2; }\n// arrow\nconst double2 = (x) => x * 2;' },
+          { demo:"modernjs", opts:{mode:"spread"},
+            t:{bn:"Spread (...): ছড়িয়ে দেওয়া ও জোড়া লাগানো", en:"Spread (...): spreading out and joining"},
+            b:{bn:"তিনটা ডট (...) অ্যারে বা অবজেক্টকে ছড়িয়ে দেয়: দুটো অ্যারে জোড়া লাগানো, কপি বানানো, অবজেক্টে নতুন মান যোগ — সবই আসলটা না বদলে। React-এ state আপডেটের প্রাণ এটাই। ডেমোতে দুই ঝুড়ি ফল জুড়ে দেখো।",
+               en:"Three dots (...) spread an array or object out: joining two arrays, making copies, adding values to an object — all without changing the original. This is the heart of updating state in React. Join the two fruit baskets below."},
+            code:'const all = [...basket1, ...basket2];\nconst user2 = { ...user, age: 25 };' },
+          { demo:"modernjs", opts:{mode:"destructure"},
+            t:{bn:"Destructuring: খুলে খুলে মান বের করা", en:"Destructuring: unpacking values"},
+            b:{bn:"অবজেক্ট বা অ্যারে থেকে দরকারি মানগুলো এক লাইনে আলাদা ভেরিয়েবলে টেনে আনা যায় — const { name, age } = user। ফাংশনের প্যারামিটার আর React-এর props-এ এটা প্রতিদিন ব্যবহার হয়। ডেমোতে কোন মানগুলো বের করবে বেছে দেখো।",
+               en:"Pull the values you need out of an object or array into separate variables in one line — const { name, age } = user. It is used every day in function parameters and React props. Choose which values to unpack below."},
+            code:'const { name, city } = user;\nconst [first, second] = fruits;' }
+        ]
+      },
+      {
+        id:"js-bom",
+        title:{bn:"BOM ও টাইমার: window, setTimeout, setInterval", en:"BOM and timers: window, setTimeout, setInterval"},
+        steps:[
+          { demo:"bomtimer", opts:{mode:"timeout"},
+            t:{bn:"setTimeout: দেরি করে কাজ করা", en:"setTimeout: doing something later"},
+            b:{bn:"setTimeout(কাজ, মিলিসেকেন্ড) দিলে নির্দিষ্ট সময় পরে একবার কাজটা চলে — যেমন ৩ সেকেন্ড পর বিজ্ঞপ্তি দেখানো। clearTimeout দিয়ে থামিয়েও দেওয়া যায়। ডেমোতে টাইমার চালু করে অপেক্ষা করে দেখো।",
+               en:"setTimeout(job, milliseconds) runs the job once after the given delay — like showing a notice after 3 seconds. clearTimeout can cancel it. Start the timer below and wait for it."},
+            code:'setTimeout(() => {\n  message.textContent = "৩ সেকেন্ড হয়ে গেছে!";\n}, 3000);' },
+          { demo:"bomtimer", opts:{mode:"interval"},
+            t:{bn:"setInterval: বারবার চলা স্টপওয়াচ", en:"setInterval: a repeating stopwatch"},
+            b:{bn:"setInterval নির্দিষ্ট সময় পরপর কাজটা চালাতেই থাকে — ঘড়ি, স্লাইডশো, গেমের নড়াচড়া সব এরই কাজ। থামাতে clearInterval অবশ্যই লাগবে, নইলে চলতেই থাকবে। ডেমোতে আসল স্টপওয়াচ চালিয়ে থামিয়ে দেখো।",
+               en:"setInterval runs the job again and again at a fixed gap — clocks, slideshows and game movement all work this way. You must stop it with clearInterval or it runs forever. Start and stop the real stopwatch below."},
+            code:'const id = setInterval(tick, 1000);\n// থামাতে:\nclearInterval(id);' },
+          { demo:"bomtimer", opts:{mode:"window"},
+            t:{bn:"window: ব্রাউজারের জানালার তথ্য", en:"window: facts about the browser window"},
+            b:{bn:"window অবজেক্টে ব্রাউজারের সব তথ্য: innerWidth/innerHeight জানালার আকার, location বর্তমান ঠিকানা, navigator ব্রাউজারের পরিচয়। নিচের প্যানেলে তোমার আসল ব্রাউজারের তথ্যই দেখাচ্ছে — জানালা ছোট-বড় করে দেখো সংখ্যা বদলায়!",
+               en:"The window object holds everything about the browser: innerWidth/innerHeight for the window size, location for the current address, navigator for the browser's identity. The panel below shows your real browser's facts — resize the window and watch the numbers change!"},
+            code:'window.innerWidth;   // জানালার প্রস্থ\nlocation.href;       // বর্তমান ঠিকানা\nnavigator.language;  // "bn" / "en-US"' }
+        ]
+      }
+      );
+    </script>
+    <script>
+      "use strict";
+      /* ================= EXPANSION 3b: PHP + React + Vue + CSS 3D gaps ================= */
+      catById("php").lessons.push(
+      {
+        id:"php-loops",
+        title:{bn:"PHP লুপ: for, while, foreach", en:"PHP loops: for, while, foreach"},
+        steps:[
+          { demo:"loopviz", opts:{mode:"for", lang:"php"},
+            t:{bn:"PHP for লুপ: $i দিয়ে গোনা", en:"The PHP for loop: counting with $i"},
+            b:{bn:"PHP-র for লুপ JavaScript-এর মতোই, শুধু ভেরিয়েবলের আগে $ চিহ্ন। সার্ভারে তালিকা বা টেবিলের সারি বানাতে প্রতিদিন লাগে। ডেমোতে প্লে চাপ দিয়ে ধাপগুলো দেখো — এবার সিনট্যাক্সটা PHP-র।",
+               en:"PHP's for loop works like JavaScript's, only variables carry a $ sign. It is used every day on the server to build lists and table rows. Press play below and follow the steps — this time the syntax is PHP."},
+            code:'for ($i = 1; $i <= 5; $i++) {\n  echo "ধাপ $i <br>";\n}' },
+          { demo:"loopviz", opts:{mode:"while", lang:"php"},
+            t:{bn:"PHP while: শর্ত যতক্ষণ সত্য", en:"PHP while: as long as the condition is true"},
+            b:{bn:"ডেটাবেস থেকে সারি পড়ার সময় while সবচেয়ে বেশি ব্যবহার হয় — যতক্ষণ সারি আছে, পড়তে থাকো। শর্ত বদলাতে ভুললেই সার্ভারে infinite loop, তাই সাবধান। ডেমোতে ব্যাটারির উদাহরণটা PHP সংস্করণে দেখো।",
+               en:"While is used most when reading rows from a database — keep reading while rows exist. Forget to change the condition and the server loops forever, so be careful. See the battery example below, PHP style."},
+            code:'$battery = 100;\nwhile ($battery > 0) {\n  $battery -= 25;\n}' },
+          { demo:"loopviz", opts:{mode:"foreach", lang:"php"},
+            t:{bn:"foreach: PHP-র নিজস্ব সেরা লুপ", en:"foreach: PHP's own best loop"},
+            b:{bn:"অ্যারের জন্য PHP-র foreach অতুলনীয়: foreach ($arr as $item) — চাবিসহ চাইলে as $key => $value। ডেটাবেসের ফলাফল দেখানোর প্রায় সব কোডই এটা দিয়ে লেখা। ডেমোতে ফলের তালিকা foreach দিয়ে ঘোরো।",
+               en:"For arrays, PHP's foreach is unbeatable: foreach ($arr as $item) — or as $key => $value when you need the keys too. Almost all code that displays database results is written with it. Walk the fruit list below with foreach."},
+            code:'$fruits = ["আম", "কলা", "লিচু"];\nforeach ($fruits as $f) {\n  echo $f;\n}' }
+        ]
+      },
+      {
+        id:"php-super",
+        title:{bn:"Superglobals: $_GET, $_SERVER, $GLOBALS", en:"Superglobals: $_GET, $_SERVER, $GLOBALS"},
+        steps:[
+          { demo:"phpsuper", opts:{mode:"get"},
+            t:{bn:"$_GET: URL থেকে আসা তথ্য", en:"$_GET: data that arrives in the URL"},
+            b:{bn:"লিংকের ? এর পরের অংশ (query string) PHP-তে $_GET অ্যারেতে পাওয়া যায় — যেমন product.php?id=5 পেজে $_GET['id'] হবে 5। সার্চ আর ফিল্টারের প্রাণ এটাই। ডেমোতে URL বদলে $_GET-এর ভেতরটা দেখো।",
+               en:"The part of a link after the ? (the query string) arrives in PHP as the $_GET array — on product.php?id=5, $_GET['id'] is 5. Search and filters live on this. Change the URL below and peek inside $_GET."},
+            code:'// product.php?id=5&cat=book\necho $_GET["id"];  // 5\necho $_GET["cat"]; // book' },
+          { demo:"phpsuper", opts:{mode:"server"},
+            t:{bn:"$_SERVER: অনুরোধের পরিচয়পত্র", en:"$_SERVER: the request's ID card"},
+            b:{bn:"প্রতিটা অনুরোধের সাথে সার্ভার অনেক তথ্য পাঠায়: কোন পদ্ধতি (GET/POST), কোন পেজ চাওয়া হয়েছে, দর্শকের ব্রাউজার কোনটা। সব থাকে $_SERVER অ্যারেতে। ডেমোতে একটা অনুরোধের 'পরিচয়পত্র' দেখো।",
+               en:"With every request the server receives a bundle of facts: the method (GET/POST), which page was asked for, and the visitor's browser. All of it lives in the $_SERVER array. Read one request's ID card below."},
+            code:'$_SERVER["REQUEST_METHOD"]; // "GET"\n$_SERVER["PHP_SELF"];       // "/shop/index.php"\n$_SERVER["HTTP_USER_AGENT"];' },
+          { demo:"phpsuper", opts:{mode:"globals"},
+            t:{bn:"$GLOBALS আর scope: ভেরিয়েবল কোথায় দেখা যায়", en:"$GLOBALS and scope: where a variable can be seen"},
+            b:{bn:"ফাংশনের বাইরে বানানো ভেরিয়েবল ভেতরে সরাসরি দেখা যায় না — এটাই scope। global কীওয়ার্ড বা $GLOBALS অ্যারে দিয়ে পৌঁছানো যায়, তবে বেশি ব্যবহার করলে কোড এলোমেলো হয়। ডেমোতে কোন ভেরিয়েবল কোথা থেকে দেখা যাচ্ছে মিলিয়ে দেখো।",
+               en:"A variable made outside a function cannot be seen directly inside it — that is scope. The global keyword or the $GLOBALS array can reach it, but overusing them makes code messy. Match which variable is visible from where below."},
+            code:'$site = "আমার শপ";\nfunction title() {\n  global $site;\n  echo $site;\n}' }
+        ]
+      },
+      {
+        id:"php-datetime",
+        title:{bn:"PHP তারিখ ও সময়", en:"PHP dates and time"},
+        steps:[
+          { demo:"phpdatetime", opts:{mode:"format"},
+            t:{bn:"date(): ফরম্যাট অক্ষরের খেলা", en:"date(): the game of format letters"},
+            b:{bn:"PHP-তে date('Y-m-d') দিলে 2026-11-29 ধরনের তারিখ আসে — Y বছর, m মাস, d দিন, H ঘণ্টা, i মিনিট, s সেকেন্ড, l দিনের নাম। অক্ষর বদলালেই আউটপুটের আকার বদলায়। ডেমোতে ফরম্যাট বানিয়ে লাইভ ফল দেখো।",
+               en:"In PHP, date('Y-m-d') gives a date like 2026-11-29 — Y is the year, m the month, d the day, H the hour, i the minutes, s the seconds, l the weekday name. Change a letter and the output's shape changes. Build a format below and see the live result."},
+            code:'echo date("Y-m-d");      // 2026-11-29\necho date("l, d F Y");   // Sunday, 29 November 2026\necho date("h:i A");      // 07:05 PM' },
+          { demo:"phpdatetime", opts:{mode:"strtotime"},
+            t:{bn:"strtotime: লেখা থেকে সময়ের হিসাব", en:"strtotime: time calculations from words"},
+            b:{bn:"strtotime('+7 days') বা strtotime('next Friday') — ইংরেজি বাক্য থেকেই ভবিষ্যৎ-পastের সময় বের করা যায়! '৩ দিন আগে পোস্ট হয়েছে' বা মেয়াদ শেষের তারিখের হিসাব এটা দিয়েই হয়। ডেমোতে বাক্য বেছে তারিখটা দেখো।",
+               en:"strtotime('+7 days') or strtotime('next Friday') — future and past times come straight from English phrases! 'Posted 3 days ago' and expiry dates are calculated this way. Pick a phrase below and see the date."},
+            code:'$nextWeek = strtotime("+7 days");\necho date("Y-m-d", $nextWeek);' },
+          { demo:"phpdatetime", opts:{mode:"timezone"},
+            t:{bn:"Timezone: ঢাকার সময় ঠিক করা", en:"Timezone: setting Dhaka time"},
+            b:{bn:"সার্ভার পৃথিবীর যেকোনো জায়গায় থাকতে পারে — তার ঘড়ি অনুযায়ী সময় দেখালে বাংলাদেশের ব্যবহারকারী ভুল সময় দেখবে। date_default_timezone_set('Asia/Dhaka') দিয়ে ঠিক করে দিতে হয়। ডেমোতে টাইমজোন বদলে একই মুহূর্তের দুই রকম সময় দেখো।",
+               en:"A server can sit anywhere on Earth — showing its clock gives Bangladeshi users the wrong time. date_default_timezone_set('Asia/Dhaka') fixes that. Switch the timezone below and see two different times for the same moment."},
+            code:'date_default_timezone_set("Asia/Dhaka");\necho date("h:i A"); // ঢাকার সময়' }
+        ]
+      },
+      {
+        id:"php-jsonerr",
+        title:{bn:"PHP JSON, Filter ও Exception", en:"PHP JSON, filters and exceptions"},
+        steps:[
+          { demo:"phpjsonerr", opts:{mode:"json"},
+            t:{bn:"json_encode / json_decode: API-র ভাষা", en:"json_encode / json_decode: the language of APIs"},
+            b:{bn:"PHP অ্যারেকে JSON লেখায় বদলাতে json_encode, আর JSON থেকে অ্যারে ফেরত পেতে json_decode — মোবাইল অ্যাপ বা JavaScript-এর সাথে ডেটা বদলির এটাই রাস্তা (API)। ডেমোতে অ্যারে বদলে JSON আউটপুট দেখো।",
+               en:"json_encode turns a PHP array into JSON text, and json_decode brings JSON back as an array — this is the road for exchanging data with mobile apps or JavaScript (an API). Change the array below and watch the JSON output."},
+            code:'$user = ["name" => "বিষ্ণু", "age" => 24];\necho json_encode($user);\n// {"name":"বিষ্ণু","age":24}' },
+          { demo:"phpjsonerr", opts:{mode:"filter"},
+            t:{bn:"Filter: ব্যবহারকারীর তথ্য যাচাই করা", en:"Filters: validating user data"},
+            b:{bn:"ব্যবহারকারীর দেওয়া ইমেইল সত্যিই ইমেইল কিনা যাচাই করতে filter_var(..., FILTER_VALIDATE_EMAIL)। যাচাই ছাড়া তথ্য ডেটাবেসে রাখা মানেই ভবিষ্যতের বিপদ ডেকে আনা। ডেমোতে ইমেইল লিখে যাচাই করো।",
+               en:"To check whether a user's email really is an email, use filter_var(..., FILTER_VALIDATE_EMAIL). Saving unvalidated data into a database is inviting future trouble. Type an email below and validate it."},
+            code:'if (filter_var($email, FILTER_VALIDATE_EMAIL)) {\n  echo "ঠিক আছে";\n} else {\n  echo "ভুল ইমেইল";\n}' },
+          { demo:"phpjsonerr", opts:{mode:"except"},
+            t:{bn:"Exception: ভুল হলেও প্রোগ্রাম না ভাঙা", en:"Exceptions: not crashing when things go wrong"},
+            b:{bn:"try ব্লকে ঝুঁকির কাজ, catch-এ ভুল ধরা, throw দিয়ে নিজে ভুল 'ছুড়ে' দেওয়া — এতে একটা ভুলে পুরো পেজ মরে না, সুন্দর করে ভুলের বার্তা দেখানো যায়। ডেমোতে ভাগের হিসাব চালিয়ে শূন্য দিয়ে ভাগ দিয়ে দেখো catch কীভাবে বাঁচায়।",
+               en:"Risky work goes in a try block, errors are caught in catch, and throw raises your own errors — so one mistake does not kill the whole page and a friendly message can be shown. Run the division below, then divide by zero and watch catch save the day."},
+            code:'try {\n  if ($b == 0) throw new Exception("শূন্য দিয়ে ভাগ যাবে না");\n  echo $a / $b;\n} catch (Exception $e) {\n  echo $e->getMessage();\n}' }
+        ]
+      }
+      );
+
+      catById("react").lessons.push(
+      {
+        id:"react-forms",
+        title:{bn:"React ফর্ম: controlled component", en:"React forms: controlled components"},
+        steps:[
+          { demo:"reactform", opts:{mode:"controlled"},
+            t:{bn:"Input-এর মালিক যখন state", en:"When state owns the input"},
+            b:{bn:"React-এ ফর্মের ঘরের মান থাকে state-এ: value={name} আর onChange দিয়ে প্রতিটা অক্ষরে state আপডেট হয়। একে বলে controlled component — ঘরটা যা দেখায়, state-ই তার একমাত্র সত্য। ডেমোতে লিখে দেখো state প্যানেল সাথে সাথে বদলায়।",
+               en:"In React a form field's value lives in state: value={name} with onChange updating state on every keystroke. This is a controlled component — what the field shows, state alone decides. Type below and watch the state panel change instantly."},
+            code:'const [name, setName] = useState("");\n<input value={name}\n       onChange={e => setName(e.target.value)} />' },
+          { demo:"reactform", opts:{mode:"multi"},
+            t:{bn:"একটা অবজেক্টে পুরো ফর্মের state", en:"The whole form's state in one object"},
+            b:{bn:"অনেক ঘর থাকলে একটা অবজেক্টে সব মান রাখা সুবিধাজনক — name অ্যাট্রিবিউট ধরে একটাই হ্যান্ডলার সব ঘর সামলায়: setForm({...form, [e.target.name]: e.target.value})। ডেমোতে সব ঘর ভরে অবজেক্টটা গড়তে দেখো।",
+               en:"With many fields, keeping all values in one object is handy — a single handler uses the name attribute to manage every field: setForm({...form, [e.target.name]: e.target.value}). Fill the fields below and watch the object grow."},
+            code:'const [form, setForm] = useState({ name: "", city: "" });\nconst change = e => setForm({\n  ...form, [e.target.name]: e.target.value\n});' },
+          { demo:"reactform", opts:{mode:"submit"},
+            t:{bn:"জমা দেওয়া: preventDefault ও যাচাই", en:"Submitting: preventDefault and validation"},
+            b:{bn:"React-এ submit-এ e.preventDefault() না দিলে পেজ রিফ্রেশ হয়ে সব হারিয়ে যাবে। জমা দেওয়ার আগে যাচাই: নাম খালি থাকলে ভুলের বার্তা, ঠিক থাকলে সফল বার্তা। ডেমোতে খালি রেখে আর ভরে — দুইভাবেই জমা দিয়ে দেখো।",
+               en:"In React, without e.preventDefault() on submit the page refreshes and everything is lost. Validate before submitting: an empty name shows an error, a filled one shows success. Submit the demo form empty, then filled."},
+            code:'const submit = e => {\n  e.preventDefault();\n  if (!form.name) setError("নাম দাও");\n};' }
+        ]
+      },
+      {
+        id:"react-memo",
+        title:{bn:"পারফরম্যান্স: memo ও useCallback", en:"Performance: memo and useCallback"},
+        steps:[
+          { demo:"reactmemo", opts:{mode:"problem"},
+            t:{bn:"সমস্যা: বাবা বদলালেই ছেলেও আবার আঁকে", en:"The problem: parent changes, child redraws too"},
+            b:{bn:"React-এ প্যারেন্ট কম্পোনেন্ট রি-রেন্ডার হলে তার সব চাইল্ডও আবার রেন্ডার হয় — দরকার না থাকলেও। বড় অ্যাপে এতে পেজ ধীর হয়ে যায়। ডেমোতে কাউন্টার বাড়াও আর দেখো অপরিবর্তিত চাইল্ডটাও কতবার রেন্ডার হচ্ছে।",
+               en:"In React, when a parent component re-renders, all its children render again too — even when nothing changed for them. In a big app this slows the page down. Raise the counter below and count how often the unchanged child renders."},
+            code:'function Parent() {\n  const [n, setN] = useState(0);\n  return <><button onClick={...}>+</button>\n           <HeavyChild /></>;\n}' },
+          { demo:"reactmemo", opts:{mode:"memo"},
+            t:{bn:"React.memo: props না বদলালে রেন্ডার নয়", en:"React.memo: no re-render if props did not change"},
+            b:{bn:"চাইল্ডকে React.memo দিয়ে মুড়ে দিলে React আগে দেখে props বদলেছে কিনা — না বদলালে আগের ফলটাই রেখে দেয়, রেন্ডার বাদ! ডেমোতে memo চালু করে আবার কাউন্টার বাড়াও — চাইল্ডের রেন্ডার সংখ্যা থেমে যাবে।",
+               en:"Wrap a child in React.memo and React first checks whether its props changed — if not, it keeps the old result and skips the render! Turn memo on below and raise the counter again — the child's render count stays frozen."},
+            code:'const HeavyChild = memo(function HeavyChild() {\n  return <div>ভারী কাজ…</div>;\n});' },
+          { demo:"reactmemo", opts:{mode:"callback"},
+            t:{bn:"useCallback: ফাংশনের পরিচয় স্থির রাখা", en:"useCallback: keeping a function's identity steady"},
+            b:{bn:"কিন্তু props হিসেবে ফাংশন পাঠালে প্রতি রেন্ডারে নতুন ফাংশন তৈরি হয় — memo তখন কাজ করে না! useCallback ফাংশনটাকে জমিয়ে রাখে, পরিচয় বদলায় না। ডেমোতে দুটো অবস্থা তুলনা করো। তবে সতর্কতা: দরকার ছাড়া সব জায়গায় memo/useCallback দিলে কোডই জটিল হয় — আগে মেপে দেখো।",
+               en:"But pass a function as a prop and a new function is created on every render — memo stops working! useCallback freezes the function so its identity stays the same. Compare the two states below. One caution: memo and useCallback everywhere without need only complicates code — measure first."},
+            code:'const add = useCallback(() => {\n  setItems(list => [...list, item]);\n}, [item]);' }
+        ]
+      },
+      {
+        id:"react-style",
+        title:{bn:"React-এ স্টাইল: inline, class, module", en:"Styling in React: inline, class, module"},
+        steps:[
+          { demo:"reactstyle", opts:{mode:"inline"},
+            t:{bn:"Inline style: অবজেক্ট হিসেবে CSS", en:"Inline styles: CSS as an object"},
+            b:{bn:"React-এ style-এ লেখা নয়, অবজেক্ট দিতে হয়: style={{ color: 'red', fontSize: 20 }} — প্রপার্টির নাম camelCase-এ। মান state থেকে এলে স্টাইলও জীবন্ত হয়। ডেমোতে স্লাইডার টেনে অবজেক্টটা বদলাতে দেখো।",
+               en:"In React, style takes an object, not text: style={{ color: 'red', fontSize: 20 }} — property names in camelCase. When values come from state, the style becomes alive too. Drag the sliders below and watch the object change."},
+            code:'<div style={{ background: color, fontSize: size }}>\n  বাক্স\n</div>' },
+          { demo:"reactstyle", opts:{mode:"class"},
+            t:{bn:"className: শর্ত অনুযায়ী ক্লাস বদল", en:"className: switching classes by condition"},
+            b:{bn:"সাধারণ CSS ক্লাস ব্যবহার করতে class-এর বদলে className লিখতে হয় (class JavaScript-এ সংরক্ষিত শব্দ)। শর্ত অনুযায়ী ক্লাস বদলে থিম বা সক্রিয় অবস্থা দেখানো যায়। ডেমোতে থিম টগল করে দেখো।",
+               en:"To use ordinary CSS classes you write className instead of class (class is a reserved word in JavaScript). Switching classes by condition shows themes or active states. Toggle the theme below."},
+            code:'<div className={dark ? "card dark" : "card"}>\n  কার্ড\n</div>' },
+          { demo:"reactstyle", opts:{mode:"module"},
+            t:{bn:"CSS Modules: নামের সংঘর্ষ থেকে মুক্তি", en:"CSS Modules: freedom from name clashes"},
+            b:{bn:"বড় প্রজেক্টে দুটো ফাইলে একই .title ক্লাস থাকলে একে অপরকে ঢেকে দেয়! CSS Modules প্রতিটা নামকে অদ্বিতীয় করে দেয় (title → title_a3f9) — সংঘর্ষ অসম্ভব। আর Sass দিয়ে nesting ও variable-সহ CSS লেখা যায়। ডেমোতে রূপান্তরটা দেখো।",
+               en:"In a big project, two files both defining .title will override each other! CSS Modules makes every name unique (title → title_a3f9) — clashes become impossible. And Sass lets you write CSS with nesting and variables. See the transformation below."},
+            code:'import styles from "./Card.module.css";\n<div className={styles.title}>শিরোনাম</div>\n/* আসল নাম হয়: title_x7k2 */' }
+        ]
+      }
+      );
+
+      catById("vue").lessons.push(
+      {
+        id:"vue-watch",
+        title:{bn:"Watcher: ডেটা বদলালে প্রতিক্রিয়া", en:"Watchers: reacting when data changes"},
+        steps:[
+          { demo:"vuewatch", opts:{mode:"basic"},
+            t:{bn:"watch: নজর রাখা প্রহরী", en:"watch: a guard keeping an eye out"},
+            b:{bn:"কোনো ডেটা বদলালেই আলাদা কাজ করতে হলে watcher লাগে — যেমন সার্চ বাক্সে লিখলেই সার্ভারে খোঁজ পাঠানো। computed যেখানে নতুন মান বানায়, watch সেখানে পার্শ্ব-কাজ (side effect) করে। ডেমোতে লিখে দেখো প্রতিটা বদলে watcher কী লগ করে।",
+               en:"When changing data must trigger a separate job, you need a watcher — like sending a search to the server as the user types. Where computed builds a new value, watch performs a side effect. Type below and see what the watcher logs on each change."},
+            code:'watch(query, (newVal) => {\n  console.log("খুঁজছি:", newVal);\n});' },
+          { demo:"vuewatch", opts:{mode:"oldnew"},
+            t:{bn:"আগের মান বনাম নতুন মান", en:"Old value versus new value"},
+            b:{bn:"Watcher দুটো মান পায়: নতুনটা আর আগেরটা। দাম বেড়েছে নাকি কমেছে, পাসওয়ার্ড আগেরটার সাথে মিললো কিনা — এসব তুলনায় আগের মানটাই দরকার। ডেমোতে দাম বদলে দিকটা দেখো।",
+               en:"A watcher receives two values: the new one and the old one. Whether a price rose or fell, or a password matches the previous one — those comparisons need the old value. Change the price below and see the direction."},
+            code:'watch(price, (newVal, oldVal) => {\n  trend.value = newVal > oldVal ? "বেড়েছে" : "কমেছে";\n});' },
+          { demo:"vuewatch", opts:{mode:"deep"},
+            t:{bn:"deep ও immediate: গভীর নজর", en:"deep and immediate: watching deeply"},
+            b:{bn:"অবজেক্টের ভেতরের মান বদলালে সাধারণ watch টের পায় না — deep: true লাগে। আর immediate: true দিলে পেজ খুলতেই একবার watcher চলে। দুটোই দরকার অনুযায়ী ব্যবহার হয়। ডেমোতে ভেতরের মান বদলে পার্থক্য দেখো।",
+               en:"Change a value nested inside an object and a plain watch does not notice — it needs deep: true. And immediate: true runs the watcher once at page load. Both are used as needed. Change the nested value below and see the difference."},
+            code:'watch(user, handler, { deep: true, immediate: true });' }
+        ]
+      },
+      {
+        id:"vue-lifecycle",
+        title:{bn:"Lifecycle: কম্পোনেন্টের জীবনচক্র", en:"Lifecycle: the life of a component"},
+        steps:[
+          { demo:"vuelife", opts:{mode:"mount"},
+            t:{bn:"জন্ম থেকে পর্দায়: created → mounted", en:"From birth to screen: created → mounted"},
+            b:{bn:"প্রতিটা কম্পোনেন্টের জীবনের ধাপ আছে: তৈরি হওয়া (created), পর্দায় ওঠা (mounted), বদলানো (updated), মুছে যাওয়া (unmounted)। onMounted-এ সাধারণত সার্ভার থেকে ডেটা আনা হয়, কারণ তখন DOM তৈরি। ডেমোতে ধাপগুলো একে একে জ্বলতে দেখো।",
+               en:"Every component has stages of life: being created, appearing on screen (mounted), changing (updated), and being removed (unmounted). Data is usually fetched in onMounted, because the DOM is ready by then. Watch the stages light up one by one below."},
+            code:'onMounted(() => {\n  console.log("কম্পোনেন্ট পর্দায়!");\n  loadData();\n});' },
+          { demo:"vuelife", opts:{mode:"update"},
+            t:{bn:"onUpdated: প্রতিটা বদলের পর", en:"onUpdated: after every change"},
+            b:{bn:"ডেটা বদলে পর্দা আবার আঁকা হলেই onUpdated চলে — যেমন লিস্ট বদলালে স্ক্রল নিচে নামিয়ে দেওয়া। তবে সাবধান: এর ভেতরে আবার ডেটা বদলালে অসীম চক্র হতে পারে! ডেমোতে বার্তা যোগ করে আপডেটের লগ দেখো।",
+               en:"Whenever data changes and the screen redraws, onUpdated runs — for example, scrolling down when a list grows. But be careful: changing data inside it can create an endless cycle! Add messages below and watch the update log."},
+            code:'onUpdated(() => {\n  console.log("পর্দা আবার আঁকা হলো");\n});' },
+          { demo:"vuelife", opts:{mode:"unmount"},
+            t:{bn:"onUnmounted: যাওয়ার আগে পরিষ্কার করা", en:"onUnmounted: cleaning up before leaving"},
+            b:{bn:"কম্পোনেন্ট মুছে গেলে তার টাইমার, ইভেন্ট লিসেনার থামিয়ে দিতে হয় — নইলে অদৃশ্য কোড চলতেই থেকে মেমরি খায়। onUnmounted সেই পরিষ্কারের জায়গা। ডেমোতে টাইমার চালিয়ে কম্পোনেন্ট 'মুছে' দেখো কী হয়।",
+               en:"When a component is removed, its timers and event listeners must be stopped — otherwise invisible code keeps running and eats memory. onUnmounted is the place for that cleanup. Start the timer below, then 'remove' the component and see."},
+            code:'const id = setInterval(tick, 1000);\nonUnmounted(() => clearInterval(id));' }
+        ]
+      },
+      {
+        id:"vue-slots",
+        title:{bn:"Slot ও Transition", en:"Slots and transitions"},
+        steps:[
+          { demo:"vueslot", opts:{mode:"slot"},
+            t:{bn:"Slot: কম্পোনেন্টের ভেতরে নিজের লেখা", en:"Slots: your own content inside a component"},
+            b:{bn:"কার্ড কম্পোনেন্ট বাইরের খোলসটা বানায়, কিন্তু ভেতরের লেখা ব্যবহারকারী দেবে — সেই জায়গাটাই <slot>। এতে কম্পোনেন্ট পুনঃব্যবহারযোগ্য হয় নানা লেখা নিয়ে। ডেমোতে লেখা বদলে একই কার্ডে বসাও।",
+               en:"A card component builds the outer shell, but the content inside comes from the user — that placeholder is the <slot>. It makes the component reusable with any content. Change the text below and sit it in the same card."},
+            code:'<!-- Card.vue -->\n<div class="card"><slot></slot></div>\n<!-- ব্যবহার -->\n<Card>আমার লেখা</Card>' },
+          { demo:"vueslot", opts:{mode:"named"},
+            t:{bn:"Named slot: নাম দেওয়া আলাদা জায়গা", en:"Named slots: separate labelled places"},
+            b:{bn:"শিরোনাম, মূল অংশ, ফুটার — একাধিক জায়গা লাগলে নাম দেওয়া slot: <slot name='header'>। ব্যবহারের সময় v-slot:header বা #header দিয়ে ঠিক জায়গায় লেখা বসে। ডেমোতে তিন অংশে লেখা বসিয়ে দেখো।",
+               en:"When you need several places — header, body, footer — use named slots: <slot name='header'>. When using the component, v-slot:header (or #header) puts content in exactly the right place. Fill the three parts below."},
+            code:'<slot name="header"></slot>\n<slot></slot>\n<template #header>শিরোনাম</template>' },
+          { demo:"vueslot", opts:{mode:"transition"},
+            t:{bn:"<Transition>: আসা-যাওয়ায় অ্যানিমেশন", en:"<Transition>: animating arrivals and departures"},
+            b:{bn:"উপাদান দেখানো-লুকানো হঠাৎ হলে চোখে লাগে। <Transition> দিয়ে মুড়ে দিলে Vue নিজে থেকে enter/leave ক্লাস বসিয়ে মসৃণ fade বা slide বানিয়ে দেয়। ডেমোতে বাক্সটা লুকিয়ে-দেখিয়ে অ্যানিমেশনটা উপভোগ করো।",
+               en:"Showing and hiding elements abruptly jars the eye. Wrap them in <Transition> and Vue adds enter/leave classes itself, making a smooth fade or slide. Hide and show the box below and enjoy the animation."},
+            code:'<Transition name="fade">\n  <p v-if="show">হ্যালো!</p>\n</Transition>\n.fade-enter-active { transition: .4s; }' }
+        ]
+      }
+      );
+
+      catById("css").lessons.push(
+      {
+        id:"css-cube3d",
+        title:{bn:"3D কিউব: perspective ও preserve-3d", en:"The 3D cube: perspective and preserve-3d"},
+        steps:[
+          { demo:"cube3d", opts:{mode:"rotate"},
+            t:{bn:"ছয় মুখের কিউব: rotateX ও rotateY", en:"A six-faced cube: rotateX and rotateY"},
+            b:{bn:"একটা সত্যিকারের 3D কিউব বানাতে লাগে: বাইরের বাক্সে perspective, ভেতরের মোড়কে transform-style: preserve-3d, আর ছয়টা মুখকে translateZ/rotate দিয়ে জায়গামতো বসানো। স্লাইডার দুটো টেনে কিউবটা ঘোরাও — প্রতিটা মুখ দেখতে পাবে!",
+               en:"A real 3D cube needs: perspective on the outer box, transform-style: preserve-3d on the wrapper, and six faces placed with translateZ/rotate. Drag the two sliders and spin the cube — you will see every face!"},
+            code:'.cube { transform-style: preserve-3d;\n  transform: rotateX(-20deg) rotateY(35deg); }\n.face { transform: rotateY(90deg) translateZ(59px); }' },
+          { demo:"cube3d", opts:{mode:"persp"},
+            t:{bn:"perspective: দর্শকের দূরত্ব", en:"perspective: the viewer's distance"},
+            b:{bn:"perspective ঠিক করে তুমি কত কাছ থেকে 3D দৃশ্যটা দেখছো: মান ছোট হলে (300px) গভীরতা বেশি নাটকীয়, বড় হলে (1200px) প্রায় সমতল মনে হয়। একই কিউবে স্লাইডার টেনে অনুভূতির পার্থক্য দেখো।",
+               en:"perspective decides how close you stand to the 3D scene: a small value (300px) makes depth dramatic, a large one (1200px) feels almost flat. Drag the slider on the same cube and feel the difference."},
+            code:'.scene { perspective: 600px; }' },
+          { demo:"cube3d", opts:{mode:"spin"},
+            t:{bn:"@keyframes দিয়ে অনন্ত ঘূর্ণন", en:"Endless spinning with @keyframes"},
+            b:{bn:"অ্যানিমেশন দিলে কিউব নিজে থেকেই ঘুরতে থাকে — প্রোডাক্ট শোকেস বা লোগোতে এমন 3D ঘূর্ণন চোখে পড়ার মতো। তবে prefers-reduced-motion সম্মান করা ভালো অভ্যাস: যারা গতি কম চান, তাদের জন্য থামিয়ে দাও। ডেমোতে ঘূর্ণন চালু-বন্ধ করো।",
+               en:"Add an animation and the cube spins by itself — eye-catching for product showcases and logos. But respecting prefers-reduced-motion is good practice: stop the motion for people who prefer less of it. Toggle the spin below."},
+            code:'@keyframes spin {\n  to { transform: rotateX(-18deg) rotateY(360deg); }\n}\n.cube { animation: spin 7s linear infinite; }' }
+        ]
+      }
+      );
+
+      /* Put every category into a sensible teaching order (new lessons slotted in). */
+      (function(){
+        var ORDERS = {
+          html:["html-structure","html-text","html-list","html-attrs","html-entities","html-table","html-form","html-inputs","html-semantic","html-media","html-svg","html-canvas","html-iframe","html-apis"],
+          js:["js-var","js-ops","js-string","js-numbers","js-dates","js-cond","js-loops","js-func","js-modern","js-array","js-setmap","js-object","js-class","js-dom","js-event","js-regexp","js-json","js-promise","js-fetch","js-closure","js-error","js-bom"],
+          php:["php-flow","php-echo","php-string","php-cond","php-loops","php-array","php-func","php-form","php-super","php-oop","php-datetime","php-db","php-session","php-file","php-jsonerr"],
+          react:["react-comp","react-jsx","react-props","react-state","react-events","react-cond","react-list","react-forms","react-effect","react-hooks","react-context","react-memo","react-style","react-router"],
+          vue:["vue-bind","vue-events","vue-if","vue-for","vue-computed","vue-class","vue-comp","vue-watch","vue-lifecycle","vue-slots","vue-router","vue-state"]
+        };
+        Object.keys(ORDERS).forEach(function(cid){
+          var cat = catById(cid); if (!cat) return;
+          var order = ORDERS[cid];
+          cat.lessons.sort(function(a, b){
+            var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+            if (ia === -1) ia = 999; if (ib === -1) ib = 999;
+            return ia - ib;
+          });
+        });
+        /* CSS keeps its W3Schools order — just slot the 3D cube right after 2D/3D transforms. */
+        (function(){
+          var cat = catById("css");
+          var cube = null, ti = -1;
+          cat.lessons = cat.lessons.filter(function(l, i){
+            if (l.id === "css-cube3d"){ cube = l; return false; }
+            return true;
+          });
+          cat.lessons.forEach(function(l, i){ if (l.id === "css-transforms2") ti = i; });
+          if (cube) cat.lessons.splice(ti >= 0 ? ti + 1 : cat.lessons.length, 0, cube);
+        })();
+      })();
+    </script>
+    <script>
+      "use strict";
+      /* ================= EXPANSION 3 DEMOS: HTML ================= */
+      DEMOS.svgplay = function(stage, opts){
+        var mode = opts.mode || "shapes";
+        if (mode === "shapes"){
+          var info = {
+            circle: L("<circle> — বৃত্ত আঁকে। cx, cy কেন্দ্র, r ব্যাসার্ধ।", "<circle> — draws a circle. cx, cy are the centre, r the radius."),
+            rect:   L("<rect> — আয়ত আঁকে। x, y শুরুর কোণ, width/height আকার।", "<rect> — draws a rectangle. x, y are the starting corner, width/height the size."),
+            line:   L("<line> — দুই বিন্দুর মাঝে সরলরেখা। x1,y1 থেকে x2,y2।", "<line> — a straight line between two points, from x1,y1 to x2,y2.")
+          };
+          var cur2 = "circle";
+          function render(){
+            stage.querySelector("#svInfo").textContent = info[cur2];
+            stage.querySelectorAll("svg [data-shape]").forEach(function(el){
+              var on = el.getAttribute("data-shape") === cur2;
+              el.setAttribute("opacity", on ? "1" : ".28");
+              el.setAttribute("stroke-width", on ? "4" : "0");
+            });
+          }
+          stage.innerHTML =
+            '<div style="display:grid;place-items:center;background:var(--surface2);border:2px dashed var(--line);border-radius:12px;padding:16px">'
+            + '<svg width="300" height="150" viewBox="0 0 300 150" style="max-width:100%">'
+            + '<circle data-shape="circle" cx="70" cy="75" r="45" fill="#c0453a" stroke="#7c2d24"></circle>'
+            + '<rect data-shape="rect" x="140" y="35" width="80" height="80" rx="8" fill="#1c6fd9" stroke="#123f7a"></rect>'
+            + '<line data-shape="line" x1="240" y1="115" x2="290" y2="35" stroke="#149a6c" stroke-width="6" stroke-linecap="round"></line>'
+            + '</svg></div>'
+            + '<div class="result-panel" id="svInfo" style="margin-top:12px"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("আকৃতি:", "Shape:") + '</span><span id="svBtns">'
+            + ctlBtn("&lt;circle&gt;", true) + ctlBtn("&lt;rect&gt;", false) + ctlBtn("&lt;line&gt;", false) + "</span></div>";
+          render();
+          stage.querySelectorAll("#svBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ cur2 = ["circle","rect","line"][i]; pressGroup(stage.querySelector("#svBtns"), btn); render(); });
+          });
+        } else if (mode === "size"){
+          stage.innerHTML =
+            '<div style="display:grid;place-items:center;background:var(--surface2);border:2px dashed var(--line);border-radius:12px;padding:10px">'
+            + '<svg width="300" height="170" viewBox="0 0 300 170" style="max-width:100%">'
+            + '<circle id="svC" cx="150" cy="85" r="40" fill="#1c6fd9" opacity=".9"></circle>'
+            + '<circle id="svDot" cx="150" cy="85" r="4" fill="#fff"></circle></svg></div>'
+            + '<div class="demo-note mono" id="svCode"></div>'
+            + '<div class="controls"><span class="ctl-label">cx:</span><input type="range" id="svCx" min="50" max="250" value="150"><span class="range-val" id="svCxv"></span></div>'
+            + '<div class="controls"><span class="ctl-label">cy:</span><input type="range" id="svCy" min="45" max="125" value="85"><span class="range-val" id="svCyv"></span></div>'
+            + '<div class="controls"><span class="ctl-label">r:</span><input type="range" id="svR" min="12" max="42" value="40"><span class="range-val" id="svRv"></span></div>';
+          function render(){
+            var cx = +stage.querySelector("#svCx").value, cy = +stage.querySelector("#svCy").value, r = +stage.querySelector("#svR").value;
+            var c = stage.querySelector("#svC");
+            c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", r);
+            var d = stage.querySelector("#svDot"); d.setAttribute("cx", cx); d.setAttribute("cy", cy);
+            stage.querySelector("#svCxv").textContent = cx; stage.querySelector("#svCyv").textContent = cy; stage.querySelector("#svRv").textContent = r;
+            stage.querySelector("#svCode").textContent = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#1c6fd9"/>';
+          }
+          ["svCx","svCy","svR"].forEach(function(id){ stage.querySelector("#" + id).addEventListener("input", render); });
+          render();
+        } else {
+          var pts = 5;
+          function starPoints(cx, cy, spikes, outer, inner){
+            var out = [], rot = Math.PI / 2 * 3, step = Math.PI / spikes;
+            for (var i = 0; i < spikes; i++){
+              out.push((cx + Math.cos(rot) * outer).toFixed(1) + "," + (cy + Math.sin(rot) * outer).toFixed(1)); rot += step;
+              out.push((cx + Math.cos(rot) * inner).toFixed(1) + "," + (cy + Math.sin(rot) * inner).toFixed(1)); rot += step;
+            }
+            return out.join(" ");
+          }
+          stage.innerHTML =
+            '<div style="display:grid;place-items:center;background:var(--surface2);border:2px dashed var(--line);border-radius:12px;padding:10px">'
+            + '<svg width="220" height="200" viewBox="0 0 220 200" style="max-width:100%"><polygon id="svStar" fill="#f5b301" stroke="#b45309" stroke-width="3" stroke-linejoin="round" style="transition:.3s"></polygon></svg></div>'
+            + '<div class="demo-note mono" id="svPts" style="word-break:break-all"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("কাঁটা:", "Points:") + '</span><input type="range" id="svN" min="3" max="10" value="5"><span class="range-val" id="svNv"></span></div>';
+          function render(){
+            var p = starPoints(110, 100, pts, 82, 36);
+            stage.querySelector("#svStar").setAttribute("points", p);
+            stage.querySelector("#svNv").textContent = num(pts);
+            stage.querySelector("#svPts").textContent = 'points="' + p + '"';
+          }
+          stage.querySelector("#svN").addEventListener("input", function(e){ pts = +e.target.value; render(); });
+          render();
+        }
+      };
+
+      DEMOS.iframedemo = function(stage, opts){
+        var mode = opts.mode || "basic";
+        var pages = {
+          map:  { name: L("মানচিত্র সাইট", "Map site"), bg: "#dff2ea", body: '<div style="font-size:2rem">🗺️</div><div style="font-weight:700">' + L("ঢাকা, বাংলাদেশ", "Dhaka, Bangladesh") + '</div><div style="color:var(--ink2);font-size:.85rem">' + L("রাস্তা · যানজট · দূরত্ব", "Roads · traffic · distance") + "</div>" },
+          shop: { name: L("দোকানের সাইট", "Shop site"), bg: "#fdeeda", body: '<div style="font-size:2rem">🛍️</div><div style="font-weight:700">' + L("অফার চলছে!", "Sale is on!") + '</div><div style="color:var(--ink2);font-size:.85rem">' + L("৫০% পর্যন্ত ছাড়", "Up to 50% off") + "</div>" },
+          news: { name: L("খবরের সাইট", "News site"), bg: "#e3ecfd", body: '<div style="font-size:2rem">📰</div><div style="font-weight:700">' + L("আজকের প্রধান খবর", "Today's top story") + '</div><div style="color:var(--ink2);font-size:.85rem">' + L("সর্বশেষ আপডেট", "Latest updates") + "</div>" }
+        };
+        if (mode === "basic"){
+          var cur3 = "map";
+          function render(){
+            var p = pages[cur3];
+            stage.querySelector("#ifBody").innerHTML = '<div style="background:' + p.bg + ';border-radius:8px;padding:26px 14px;text-align:center">' + p.body + "</div>";
+            stage.querySelector("#ifUrl").textContent = "https://" + cur3 + ".example.com";
+          }
+          stage.innerHTML =
+            '<div class="browser-frame"><div class="browser-bar"><span class="dot" style="background:#e0655a"></span><span class="dot" style="background:#e8b34b"></span><span class="dot" style="background:#57ab6d"></span><span class="browser-url">amar-site.com</span></div>'
+            + '<div class="browser-body"><div style="font-weight:700;margin-bottom:8px">' + L("আমার পেজ — নিচে iframe:", "My page — iframe below:") + '</div>'
+            + '<div class="browser-frame"><div class="browser-bar"><span class="browser-url" id="ifUrl"></span></div><div class="browser-body" id="ifBody" style="min-height:110px"></div></div></div></div>'
+            + '<div class="controls"><span class="ctl-label">src:</span><span id="ifBtns">' + ctlBtn("map", true) + ctlBtn("shop", false) + ctlBtn("news", false) + "</span></div>";
+          render();
+          stage.querySelectorAll("#ifBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ cur3 = ["map","shop","news"][i]; pressGroup(stage.querySelector("#ifBtns"), btn); render(); });
+          });
+        } else if (mode === "size"){
+          stage.innerHTML =
+            '<div style="display:grid;place-items:center;background:var(--surface2);border:2px dashed var(--line);border-radius:12px;padding:14px;min-height:230px">'
+            + '<div id="ifFrame" class="browser-frame" style="width:80%;transition:.25s"><div class="browser-bar"><span class="browser-url">youtube.com/embed/…</span></div>'
+            + '<div style="aspect-ratio:16/9;background:#17201c;display:grid;place-items:center;color:#fff"><span style="font-size:2rem">▶</span></div></div></div>'
+            + '<div class="controls"><span class="ctl-label">width:</span><input type="range" id="ifW" min="40" max="100" value="80"><span class="range-val" id="ifWv"></span></div>'
+            + '<div class="demo-note">' + L("allowfullscreen থাকলে দর্শক এই ফ্রেমটা পুরো স্ক্রিন জুড়ে বড় করতে পারবে।", "With allowfullscreen, viewers can expand this frame to the whole screen.") + "</div>";
+          function render(){
+            var v = +stage.querySelector("#ifW").value;
+            stage.querySelector("#ifFrame").style.width = v + "%";
+            stage.querySelector("#ifWv").textContent = v + "%";
+          }
+          stage.querySelector("#ifW").addEventListener("input", render); render();
+        } else {
+          var allow = { scripts: false, forms: false, popups: false };
+          function render(){
+            var rows = [
+              [L("স্ক্রিপ্ট চালানো (JavaScript)", "Running scripts (JavaScript)"), "scripts", "allow-scripts"],
+              [L("ফর্ম জমা দেওয়া", "Submitting forms"), "forms", "allow-forms"],
+              [L("পপআপ খোলা", "Opening popups"), "popups", "allow-popups"]
+            ];
+            stage.querySelector("#sbRows").innerHTML = rows.map(function(r){
+              return '<div class="grade-row' + (allow[r[1]] ? " hot" : "") + '"><span>' + (allow[r[1]] ? "✅ " : "🔒 ") + r[0] + '</span><span class="mono">' + (allow[r[1]] ? r[2] : L("বন্ধ", "blocked")) + "</span></div>";
+            }).join("");
+            var attrs = Object.keys(allow).filter(function(k){ return allow[k]; }).map(function(k){ return "allow-" + k; }).join(" ");
+            stage.querySelector("#sbCode").textContent = 'sandbox="' + attrs + '"';
+          }
+          stage.innerHTML =
+            '<div class="grade-chain" id="sbRows"></div>'
+            + '<div class="demo-note mono" id="sbCode" style="margin-top:10px"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("অনুমতি দাও:", "Allow:") + '</span>'
+            + '<button class="ctl-btn" data-al="scripts" aria-pressed="false">allow-scripts</button>'
+            + '<button class="ctl-btn" data-al="forms" aria-pressed="false">allow-forms</button>'
+            + '<button class="ctl-btn" data-al="popups" aria-pressed="false">allow-popups</button></div>';
+          render();
+          stage.querySelectorAll("[data-al]").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var k = btn.getAttribute("data-al"); allow[k] = !allow[k];
+              btn.setAttribute("aria-pressed", String(allow[k])); render();
+            });
+          });
+        }
+      };
+
+      DEMOS.entities = function(stage, opts){
+        var mode = opts.mode || "common";
+        if (mode === "nbsp"){
+          stage.innerHTML =
+            '<div style="display:grid;gap:12px">'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">' + L("সাধারণ স্পেস:", "Ordinary space:") + '</div><div id="nbA" class="pq-box" style="transition:.25s">দাম মাত্র ১০ টাকা মাত্র</div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">&amp;nbsp; ' + L("দিয়ে:", "version:") + '</div><div id="nbB" class="pq-box" style="transition:.25s">দাম মাত্র ১০&nbsp;টাকা মাত্র</div></div></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("বাক্সের প্রস্থ:", "Box width:") + '</span><input type="range" id="nbW" min="30" max="100" value="100"><span class="range-val" id="nbWv"></span></div>'
+            + '<div class="demo-note">' + L("বাক্স সরু করো: উপরেরটায় '১০' আর 'টাকা' আলাদা লাইনে ভেঙে যায়, নিচেরটায় একসাথে থাকে।", "Narrow the box: in the top one '10' and 'taka' split across lines; in the bottom one they stay together.") + "</div>";
+          function render(){
+            var v = +stage.querySelector("#nbW").value;
+            stage.querySelector("#nbA").style.width = v + "%"; stage.querySelector("#nbB").style.width = v + "%";
+            stage.querySelector("#nbWv").textContent = v + "%";
+          }
+          stage.querySelector("#nbW").addEventListener("input", render); render();
+          return;
+        }
+        var sets = {
+          common: [
+            { ch: "<", name: "&lt;", num: "&#60;" }, { ch: ">", name: "&gt;", num: "&#62;" },
+            { ch: "&", name: "&amp;", num: "&#38;" }, { ch: '"', name: "&quot;", num: "&#34;" },
+            { ch: "©", name: "&copy;", num: "&#169;" }, { ch: "♥", name: "&hearts;", num: "&#9829;" }
+          ],
+          symbols: [
+            { ch: "©", name: "&copy;", num: "&#169;" }, { ch: "®", name: "&reg;", num: "&#174;" },
+            { ch: "™", name: "&trade;", num: "&#8482;" }, { ch: "€", name: "&euro;", num: "&#8364;" },
+            { ch: "£", name: "&pound;", num: "&#163;" }, { ch: "→", name: "&rarr;", num: "&#8594;" },
+            { ch: "★", name: "&starf;", num: "&#9733;" }, { ch: "✓", name: "&check;", num: "&#10003;" }
+          ]
+        };
+        var list = sets[mode] || sets.common, cur4 = 0;
+        function render(){
+          var e = list[cur4];
+          stage.querySelector("#enDetail").innerHTML =
+            '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span style="font-size:2.6rem;line-height:1">' + esc(e.ch) + '</span>'
+            + '<span class="mono" style="font-size:1rem">' + L("নামে:", "Named:") + " <b>" + esc(e.name) + "</b><br>" + L("নম্বরে:", "Number:") + " <b>" + esc(e.num) + "</b></span></div>";
+          stage.querySelectorAll(".ent-btn").forEach(function(b, i){ b.setAttribute("aria-pressed", String(i === cur4)); });
+        }
+        stage.innerHTML =
+          '<div class="ent-grid">' + list.map(function(e){ return '<button class="ent-btn" aria-pressed="false">' + esc(e.ch) + "</button>"; }).join("") + "</div>"
+          + '<div class="result-panel" id="enDetail" style="margin-top:14px"></div>';
+        stage.querySelectorAll(".ent-btn").forEach(function(btn, i){
+          btn.addEventListener("click", function(){ cur4 = i; render(); });
+        });
+        render();
+      };
+
+      DEMOS.inputs2 = function(stage, opts){
+        var mode = opts.mode || "color";
+        if (mode === "color"){
+          stage.innerHTML =
+            '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">'
+            + '<div id="icBox" style="width:130px;height:130px;border-radius:16px;background:#0b7a5c;transition:.25s;box-shadow:var(--shadow)"></div>'
+            + '<div><div style="font-size:1.3rem;font-weight:700" id="icTxt">' + L("রঙিন লেখা", "Coloured text") + '</div>'
+            + '<div class="demo-note mono" id="icVal"></div></div></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("রঙ বাছো:", "Pick a colour:") + '</span><input type="color" id="icPick" value="#0b7a5c" style="width:64px;height:44px;padding:2px"></div>';
+          function render(){
+            var v = stage.querySelector("#icPick").value;
+            stage.querySelector("#icBox").style.background = v;
+            stage.querySelector("#icTxt").style.color = v;
+            stage.querySelector("#icVal").textContent = 'value = "' + v + '"';
+          }
+          stage.querySelector("#icPick").addEventListener("input", render); render();
+        } else if (mode === "range"){
+          stage.innerHTML =
+            '<div class="result-panel" id="rgOut" style="font-size:1.15rem"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("মূল্য: ১০০০ টাকা, ছাড়:", "Price: 1000 taka, discount:") + '</span><input type="range" id="rgR" min="0" max="50" value="20" step="5"><span class="range-val" id="rgRv"></span></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("পরিমাণ (number):", "Quantity (number):") + '</span><input type="number" id="rgN" min="1" max="10" value="1" style="width:90px"></div>';
+          function render(){
+            var d = +stage.querySelector("#rgR").value, q = Math.max(1, +stage.querySelector("#rgN").value || 1);
+            var total = Math.round(1000 * q * (1 - d / 100));
+            stage.querySelector("#rgRv").textContent = num(d) + "%";
+            stage.querySelector("#rgOut").innerHTML = L("মোট দাম: ", "Total price: ") + "<b>" + num(total) + L(" টাকা", " taka") + "</b> <span style='color:var(--ink2)'>(" + num(q) + L("টি × ১০০০, ", " × 1000, ") + num(d) + L("% ছাড়)", "% off)") + "</span>";
+          }
+          stage.querySelector("#rgR").addEventListener("input", render);
+          stage.querySelector("#rgN").addEventListener("input", render);
+          render();
+        } else {
+          var fakeFiles = [L("amar-photo.jpg", "my-photo.jpg"), L("cv-bishnu.pdf", "cv-bishnu.pdf"), L("gan.mp3", "song.mp3")];
+          var fi = -1;
+          stage.innerHTML =
+            '<div class="field"><label>' + L("ফাইল বাছো (type=file):", "Choose a file (type=file):") + '</label>'
+            + '<div class="radio-row" id="flBtns">' + fakeFiles.map(function(f){ return ctlBtn("📁 " + f, false); }).join("") + "</div>"
+            + '<div class="demo-note mono" id="flOut">' + L("এখনো ফাইল বাছাই হয়নি", "No file chosen yet") + "</div></div>"
+            + '<div class="field"><label>' + L("খোঁজো (type=search):", "Search (type=search):") + '</label><input type="search" id="flSearch" placeholder="' + L("লিখলেই নিচে ফিল্টার হবে…", "Type to filter below…") + '"></div>'
+            + '<div id="flList">' + ["আম", "কলা", "লিচু", "কমলা", "আনারস"].map(function(f){ return '<span class="drag-item" style="cursor:default">' + f + "</span>"; }).join("") + "</div>"
+            + '<div class="demo-note">' + L("hidden ঘরটা চোখে দেখা যায় না — যেমন:", "The hidden field is invisible — like this one:") + ' <span class="mono">&lt;input type="hidden" name="product_id" value="42"&gt;</span></div>';
+          stage.querySelectorAll("#flBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){
+              fi = i; pressGroup(stage.querySelector("#flBtns"), btn);
+              stage.querySelector("#flOut").textContent = 'input.files[0].name = "' + fakeFiles[i] + '"';
+            });
+          });
+          stage.querySelector("#flSearch").addEventListener("input", function(e){
+            var q = e.target.value.trim();
+            stage.querySelectorAll("#flList .drag-item").forEach(function(el){
+              el.style.display = (!q || el.textContent.indexOf(q) !== -1) ? "" : "none";
+            });
+          });
+        }
+      };
+
+      DEMOS.dragstore = function(stage, opts){
+        var mode = opts.mode || "drag";
+        if (mode === "drag"){
+          var fruits = [L("আম", "Mango"), L("কলা", "Banana"), L("লিচু", "Lychee"), L("কমলা", "Orange")];
+          var inBasket = {};
+          function render(){
+            stage.querySelector("#dzHome").innerHTML = fruits.filter(function(f){ return !inBasket[f]; }).map(function(f){ return '<span class="drag-item" draggable="true" data-fruit="' + esc(f) + '">🍎 ' + esc(f) + "</span>"; }).join("") || '<span class="arr-empty">' + L("সব ফল ঝুড়িতে!", "All fruit is in the basket!") + "</span>";
+            stage.querySelector("#dzBasket").innerHTML = fruits.filter(function(f){ return inBasket[f]; }).map(function(f){ return '<span class="drag-item" draggable="true" data-fruit="' + esc(f) + '">🍎 ' + esc(f) + "</span>"; }).join("") || '<span class="arr-empty">' + L("এখানে টেনে আনো", "Drag here") + "</span>";
+            stage.querySelector("#dzCount").textContent = L("ঝুড়িতে ", "In the basket: ") + num(Object.keys(inBasket).length) + L("টি ফল", " fruits");
+            bind();
+          }
+          function bind(){
+            stage.querySelectorAll(".drag-item").forEach(function(el){
+              el.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", el.getAttribute("data-fruit")); });
+              el.addEventListener("click", function(){
+                var f = el.getAttribute("data-fruit"); inBasket[f] = !inBasket[f]; render();
+              });
+            });
+          }
+          stage.innerHTML =
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">' + L("বাগান:", "Orchard:") + '</div><div class="drop-zone" id="dzHome"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">' + L("ঝুড়ি 🧺", "Basket 🧺") + '</div><div class="drop-zone" id="dzBasket"></div></div></div>'
+            + '<div class="demo-note" id="dzCount"></div>';
+          [["#dzHome", false], ["#dzBasket", true]].forEach(function(pair){
+            var zone = stage.querySelector(pair[0]);
+            zone.addEventListener("dragover", function(e){ e.preventDefault(); zone.classList.add("over"); });
+            zone.addEventListener("dragleave", function(){ zone.classList.remove("over"); });
+            zone.addEventListener("drop", function(e){
+              e.preventDefault(); zone.classList.remove("over");
+              var f = e.dataTransfer.getData("text/plain");
+              if (f){ inBasket[f] = pair[1]; render(); }
+            });
+          });
+          render();
+        } else if (mode === "storage"){
+          var store = {};
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><input type="text" id="lsName" placeholder="' + L("তোমার নাম লেখো…", "Write your name…") + '" style="flex:1;min-width:160px">'
+            + '<button class="ctl-btn primary" id="lsSave">' + L("সেভ করো (setItem)", "Save (setItem)") + '</button>'
+            + '<button class="ctl-btn" id="lsRefresh">↻ ' + L("পেজ রিফ্রেশের ভান", "Pretend refresh") + '</button>'
+            + '<button class="ctl-btn danger" id="lsDel">' + L("মুছো (removeItem)", "Delete (removeItem)") + "</button></div>"
+            + '<div class="result-panel" id="lsOut"></div>'
+            + '<div class="kv-panel" id="lsPanel" style="margin-top:12px"></div>';
+          function render(msg){
+            stage.querySelector("#lsPanel").textContent = "localStorage = " + JSON.stringify(store, null, 1);
+            stage.querySelector("#lsOut").innerHTML = msg || (store.name
+              ? L("স্বাগতম ফিরে আসায়, ", "Welcome back, ") + "<b>" + esc(store.name) + "</b>! " + L("নামটা storage থেকে পড়া হয়েছে।", "The name was read from storage.")
+              : L("এখনো কিছু সেভ হয়নি — নাম লিখে সেভ করো।", "Nothing saved yet — write a name and save it."));
+          }
+          render();
+          stage.querySelector("#lsSave").addEventListener("click", function(){
+            var v = stage.querySelector("#lsName").value.trim();
+            if (v){ store.name = v; render(L("সেভ হয়ে গেছে! এবার রিফ্রেশের ভান চাপ দাও।", "Saved! Now press pretend refresh.")); }
+          });
+          stage.querySelector("#lsRefresh").addEventListener("click", function(){
+            stage.querySelector("#lsName").value = "";
+            render(store.name ? null : L("রিফ্রেশ হলো — কিছুই সেভ ছিল না।", "Refreshed — nothing had been saved."));
+            if (store.name) render();
+          });
+          stage.querySelector("#lsDel").addEventListener("click", function(){ delete store.name; render(L("মুছে ফেলা হয়েছে।", "Deleted.")); });
+        } else {
+          var phase = 0;
+          stage.innerHTML =
+            '<div class="flow">'
+            + '<div class="flow-node" id="geoN1"><div class="ic">📍</div><div class="fn">' + L("অনুমতি চাওয়া হয়", "Permission is asked") + '</div><div class="fd">' + L("ব্রাউজার ব্যবহারকারীকে জিজ্ঞেস করে", "The browser asks the user") + "</div></div>"
+            + '<div class="flow-arrow">→</div>'
+            + '<div class="flow-node" id="geoN2"><div class="ic">🛰️</div><div class="fn">' + L("অবস্থান পাওয়া যায়", "Position is found") + '</div><div class="fd">coords.latitude / longitude</div></div>'
+            + '<div class="flow-arrow">→</div>'
+            + '<div class="flow-node" id="geoN3"><div class="ic">🗺️</div><div class="fn">' + L("কাজে লাগানো হয়", "It is used") + '</div><div class="fd">' + L("মানচিত্র, ডেলিভারি, কাছের দোকান", "Maps, delivery, nearby shops") + "</div></div></div>"
+            + '<div class="result-panel" id="geoOut" style="margin-top:14px">' + L("বাটন চাপ দিলে ধারাটা চলবে।", "Press the button to run the flow.") + "</div>"
+            + '<div class="controls"><button class="ctl-btn primary" id="geoBtn">📍 ' + L("আমার অবস্থান জানাও", "Find my location") + "</button></div>";
+          stage.querySelector("#geoBtn").addEventListener("click", function(){
+            if (phase) return; phase = 1;
+            var out = stage.querySelector("#geoOut");
+            stage.querySelector("#geoN1").classList.add("hot");
+            out.textContent = L("ব্রাউজার: 'এই সাইট তোমার অবস্থান জানতে চায়' — অনুমতি দেওয়া হলো (ভান)।", "Browser: 'This site wants your location' — permission granted (pretend).");
+            setTimeout(function(){
+              stage.querySelector("#geoN2").classList.add("hot");
+              out.innerHTML = L("পাওয়া গেছে: ", "Found: ") + '<span class="mono">latitude 25.6277, longitude 88.6330</span> ' + L("(দিনাজপুরের কাছাকাছি)", "(near Dinajpur)");
+              setTimeout(function(){
+                stage.querySelector("#geoN3").classList.add("hot");
+                out.innerHTML += "<br>" + L("এবার এই স্থানাঙ্ক মানচিত্রে বা ডেলিভারির হিসাবে ব্যবহার করা যাবে।", "Now these coordinates can be used on a map or for delivery.");
+                phase = 0;
+              }, 900);
+            }, 900);
+          });
+        }
+      };
+    </script>
+    <script>
+      "use strict";
+      /* ================= EXPANSION 3 DEMOS: JavaScript (+ PHP loops) ================= */
+      DEMOS.loopviz = function(stage, opts){
+        var mode = opts.mode || "for", php = opts.lang === "php";
+        var timer = null;
+        var configs = {
+          "for":   { label: php ? "for ($i = 1; $i <= 5; $i++)" : "for (let i = 1; i <= 5; i++)",
+                     steps: [1, 2, 3, 4, 5].map(function(n){ return { big: (php ? "$i = " : "i = ") + n, small: (php ? 'echo "ধাপ ' : 'console.log("ধাপ ') + n + '"' }; }) },
+          "while": { label: php ? "while ($battery > 0) { $battery -= 25; }" : "while (battery > 0) { battery -= 25; }",
+                     steps: [100, 75, 50, 25, 0].map(function(n, i){ return { big: "🔋 " + n + "%", small: i === 4 ? (php ? "// শর্ত মিথ্যা — লুপ শেষ" : "// condition false — loop ends") : (php ? "$battery = " : "battery = ") + n }; }) },
+          "forof": { label: "for (const f of fruits)", steps: ["আম", "কলা", "লিচু", "কমলা"].map(function(f){ return { big: "🍎 " + f, small: "f = \"" + f + "\"" }; }) },
+          "foreach": { label: "foreach ($fruits as $f)", steps: ["আম", "কলা", "লিচু", "কমলা"].map(function(f){ return { big: "🍎 " + f, small: "$f = \"" + f + "\"" }; }) }
+        };
+        var cfg = configs[mode] || configs["for"];
+        var idx = -1;
+        function render(){
+          stage.querySelector("#lvTrack").innerHTML = cfg.steps.map(function(s, i){
+            var st = i <= idx ? (i === idx ? "border-color:var(--accent);background:var(--accent-soft);transform:scale(1.07)" : "border-color:var(--accent)") : "";
+            return '<div class="arr-cell" style="min-width:86px;' + st + '"><span class="val">' + esc(s.big) + '</span><span class="idx">' + esc(s.small) + "</span></div>";
+          }).join("");
+          stage.querySelector("#lvStatus").textContent = idx < 0
+            ? L("প্লে চাপ দাও — লুপ ধাপে ধাপে চলবে।", "Press play — the loop will run step by step.")
+            : (idx >= cfg.steps.length - 1
+                ? L("লুপ শেষ! মোট ", "Loop finished! Total ") + num(cfg.steps.length) + L(" বার ঘুরেছে।", " rounds.")
+                : L("চলছে… ধাপ ", "Running… step ") + num(idx + 1) + " / " + num(cfg.steps.length));
+        }
+        stage.innerHTML =
+          '<div class="data-panel" style="margin-bottom:12px">' + esc(cfg.label) + "</div>"
+          + '<div class="arr-row" id="lvTrack" style="min-height:84px"></div>'
+          + '<div class="demo-note" id="lvStatus"></div>'
+          + '<div class="controls"><button class="ctl-btn primary" id="lvPlay">▶ ' + L("চালাও", "Play") + '</button><button class="ctl-btn" id="lvStep">' + L("এক ধাপ", "One step") + '</button><button class="ctl-btn" id="lvReset">' + L("আবার শুরু", "Reset") + "</button></div>";
+        function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+        function stepOnce(){
+          if (idx < cfg.steps.length - 1){ idx++; render(); }
+          if (idx >= cfg.steps.length - 1) stop();
+        }
+        stage.querySelector("#lvPlay").addEventListener("click", function(){
+          if (timer){ stop(); return; }
+          if (idx >= cfg.steps.length - 1) idx = -1;
+          timer = setInterval(stepOnce, 750); stepOnce();
+        });
+        stage.querySelector("#lvStep").addEventListener("click", function(){ stop(); stepOnce(); });
+        stage.querySelector("#lvReset").addEventListener("click", function(){ stop(); idx = -1; render(); });
+        render();
+      };
+
+      DEMOS.mathplay = function(stage, opts){
+        var mode = opts.mode || "methods";
+        if (mode === "methods"){
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><span class="ctl-label">' + L("সংখ্যা:", "Number:") + '</span><input type="text" id="mpIn" value="3.14159" style="width:130px">'
+            + '<span id="mpBtns">' + ctlBtn("toFixed(2)") + ctlBtn("parseInt") + ctlBtn("Number") + ctlBtn("typeof") + "</span></div>"
+            + '<div class="console" id="mpOut"><span class="dim">// ' + L("একটা বাটন চাপ দাও", "press a button") + "</span></div>";
+          stage.querySelectorAll("#mpBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){
+              var raw = stage.querySelector("#mpIn").value;
+              var out = stage.querySelector("#mpOut"), res;
+              if (i === 0){ var n = parseFloat(raw); res = isNaN(n) ? "NaN" : '"' + n.toFixed(2) + '" (' + L("স্ট্রিং!", "a string!") + ")"; }
+              else if (i === 1){ res = String(parseInt(raw, 10)); }
+              else if (i === 2){ res = String(Number(raw)); }
+              else { res = '"' + (isNaN(Number(raw)) || raw.trim() === "" ? "string" : "number") + '" — ' + L("আসল ইনপুট সবসময় স্ট্রিং থাকে", "raw input is always a string"); }
+              out.innerHTML = '<span class="dim">&gt;</span> ' + esc(res);
+            });
+          });
+        } else if (mode === "dice"){
+          var face = 6;
+          var pips = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+          function render(){
+            var cells = "";
+            for (var i = 0; i < 9; i++) cells += '<span style="width:16px;height:16px;border-radius:50%;background:' + (pips[face].indexOf(i) !== -1 ? "#fff" : "transparent") + '"></span>';
+            stage.querySelector("#dcDie").innerHTML = cells;
+            stage.querySelector("#dcVal").textContent = num(face);
+          }
+          stage.innerHTML =
+            '<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">'
+            + '<div id="dcDie" style="width:92px;height:92px;border-radius:18px;background:var(--accent);display:grid;grid-template-columns:repeat(3,1fr);place-items:center;padding:12px;box-shadow:var(--shadow-lg);transition:transform .3s"></div>'
+            + '<div><div style="font-size:1.1rem">' + L("এসেছে: ", "Rolled: ") + '<b id="dcVal" style="font-size:1.5rem"></b></div>'
+            + '<div class="demo-note mono">Math.floor(Math.random() * 6) + 1</div></div></div>'
+            + '<div class="controls"><button class="ctl-btn primary" id="dcRoll">🎲 ' + L("ছক্কা ফেলো", "Roll the dice") + "</button></div>";
+          render();
+          stage.querySelector("#dcRoll").addEventListener("click", function(){
+            var die = stage.querySelector("#dcDie"), n = 0;
+            die.style.transform = "rotate(" + (Math.random() * 40 - 20) + "deg) scale(1.08)";
+            var iv = setInterval(function(){
+              face = Math.floor(Math.random() * 6) + 1; render(); n++;
+              if (n > 7){ clearInterval(iv); die.style.transform = ""; }
+            }, 70);
+          });
+        } else {
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><input type="text" id="nnA" value="আম" style="width:110px"><span style="font-weight:700">×</span><input type="text" id="nnB" value="2" style="width:80px">'
+            + '<button class="ctl-btn primary" id="nnGo">' + L("হিসাব করো", "Calculate") + '</button>'
+            + '<button class="ctl-btn" id="nnDiv">' + L("১০ ÷ ০ চেষ্টা করো", "Try 10 ÷ 0") + "</button></div>"
+            + '<div class="console" id="nnOut"><span class="dim">// ' + L("ফল এখানে আসবে", "the result appears here") + "</span></div>";
+          function show(expr, val, note){
+            stage.querySelector("#nnOut").innerHTML = '<span class="dim">&gt;</span> ' + esc(expr) + " → <b>" + esc(String(val)) + "</b>" + (note ? '<br><span class="dim">' + esc(note) + "</span>" : "");
+          }
+          stage.querySelector("#nnGo").addEventListener("click", function(){
+            var a = stage.querySelector("#nnA").value, b = stage.querySelector("#nnB").value;
+            var res = a * b;
+            show(a + " * " + b, res, isNaN(res) ? L("সংখ্যা নয় এমন জিনিসে গুণ — তাই NaN। isNaN(res) দিয়ে যাচাই করা যায়।", "Multiplying a non-number gives NaN. Check with isNaN(res).") : L("দুটোই সংখ্যা (বা সংখ্যা-জাতীয়) — হিসাব ঠিকঠাক।", "Both are numbers (or number-like) — the maths works."));
+          });
+          stage.querySelector("#nnDiv").addEventListener("click", function(){ show("10 / 0", 10 / 0, L("শূন্য দিয়ে ভাগে Infinity — ভুল নয়, বিশেষ মান।", "Dividing by zero gives Infinity — not an error, a special value.")); });
+        }
+      };
+
+      DEMOS.dateplay = function(stage, opts){
+        var mode = opts.mode || "now";
+        var daysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+        var daysEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        if (mode === "now"){
+          stage.innerHTML =
+            '<div style="text-align:center;padding:10px 0"><div id="dtClock" style="font-family:\'Baloo Da 2\',sans-serif;font-size:2.6rem;font-weight:800;line-height:1.1"></div>'
+            + '<div id="dtDate" style="color:var(--ink2);font-size:1.05rem"></div></div>'
+            + '<div class="demo-note" style="text-align:center">' + L("এটা আসল ঘড়ি — প্রতি সেকেন্ডে setInterval দিয়ে নতুন Date নেওয়া হচ্ছে।", "This is a real clock — a fresh Date is taken every second with setInterval.") + "</div>";
+          function tick(){
+            var d = new Date();
+            var p = function(n){ return (n < 10 ? "0" : "") + n; };
+            var c = stage.querySelector("#dtClock"); if (!c){ clearInterval(iv); return; }
+            c.textContent = num(p(d.getHours())) + ":" + num(p(d.getMinutes())) + ":" + num(p(d.getSeconds()));
+            stage.querySelector("#dtDate").textContent = (LANG === "bn" ? daysBn[d.getDay()] : daysEn[d.getDay()]) + ", " + num(d.getDate()) + "/" + num(d.getMonth() + 1) + "/" + num(d.getFullYear());
+          }
+          var iv = setInterval(tick, 1000); tick();
+        } else if (mode === "parts"){
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><span class="ctl-label">' + L("একটা তারিখ বাছো:", "Pick a date:") + '</span><input type="date" id="dpIn" value="2005-08-15"></div>'
+            + '<div class="grade-chain" id="dpOut"></div>';
+          function render(){
+            var v = stage.querySelector("#dpIn").value; if (!v) return;
+            var d = new Date(v + "T12:00:00");
+            var rows = [
+              ["getFullYear()", num(d.getFullYear())], ["getMonth()", num(d.getMonth()) + L("  (০ থেকে শুরু! আসল মাস ", "  (starts at 0! real month ") + num(d.getMonth() + 1) + ")"],
+              ["getDate()", num(d.getDate())], ["getDay()", num(d.getDay()) + " — " + (LANG === "bn" ? daysBn[d.getDay()] : daysEn[d.getDay()])]
+            ];
+            stage.querySelector("#dpOut").innerHTML = rows.map(function(r){ return '<div class="grade-row"><span class="mono">' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("");
+          }
+          stage.querySelector("#dpIn").addEventListener("input", render); render();
+        } else {
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><span class="ctl-label">' + L("লক্ষ্য তারিখ:", "Target date:") + '</span><input type="date" id="ddIn">'
+            + '<button class="ctl-btn primary" id="ddGo">' + L("হিসাব করো", "Calculate") + "</button></div>"
+            + '<div class="result-panel" id="ddOut">' + L("পরীক্ষা বা বিশেষ দিনের তারিখ বসাও।", "Set the date of an exam or a special day.") + "</div>";
+          var t = new Date(); t.setDate(t.getDate() + 30);
+          stage.querySelector("#ddIn").value = t.toISOString().slice(0, 10);
+          stage.querySelector("#ddGo").addEventListener("click", function(){
+            var v = stage.querySelector("#ddIn").value; if (!v) return;
+            var target = new Date(v + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
+            var days = Math.round((target - now) / 86400000);
+            stage.querySelector("#ddOut").innerHTML = days > 0
+              ? L("আর মাত্র ", "Only ") + "<b>" + num(days) + L(" দিন", " days") + "</b>" + L(" বাকি!", " left!")
+              : (days === 0 ? L("আজই সেই দিন!", "That day is today!") : "<b>" + num(-days) + L(" দিন", " days") + "</b>" + L(" আগে চলে গেছে।", " ago."));
+          });
+        }
+      };
+
+      DEMOS.jsondemo = function(stage, opts){
+        var mode = opts.mode || "stringify";
+        if (mode === "stringify"){
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><span class="ctl-label">' + L("নাম:", "Name:") + '</span><input type="text" id="jnName" value="বিষ্ণু" style="min-width:130px">'
+            + '<span class="ctl-label">' + L("বয়স:", "Age:") + '</span><input type="number" id="jnAge" value="24" style="width:80px">'
+            + '<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="jnStudent" checked style="width:20px;height:20px"> ' + L("ছাত্র", "Student") + "</label></div>"
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="ctl-label" style="margin-bottom:6px">JavaScript Object</div><div class="kv-panel" id="jnObj"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">JSON.stringify(...)</div><div class="kv-panel" id="jnStr"></div></div></div>';
+          function render(){
+            var obj = { name: stage.querySelector("#jnName").value, age: +stage.querySelector("#jnAge").value || 0, student: stage.querySelector("#jnStudent").checked };
+            stage.querySelector("#jnObj").textContent = "{ name: \"" + obj.name + "\", age: " + obj.age + ", student: " + obj.student + " }";
+            stage.querySelector("#jnStr").textContent = JSON.stringify(obj);
+          }
+          ["jnName", "jnAge", "jnStudent"].forEach(function(id){ stage.querySelector("#" + id).addEventListener("input", render); });
+          render();
+        } else {
+          stage.innerHTML =
+            '<div class="field"><label>JSON:</label><textarea id="jpIn" rows="4" style="font-family:\'JetBrains Mono\',monospace;font-size:.9rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);width:100%">{ "name": "রহিম", "marks": 85, "passed": true }</textarea></div>'
+            + '<div class="controls" style="border:0;padding-top:0;margin-top:0"><button class="ctl-btn primary" id="jpGo">JSON.parse</button>'
+            + (mode === "rules" ? '<button class="ctl-btn danger" id="jpBreak">' + L("ইচ্ছে করে ভাঙো", "Break it on purpose") + "</button>" : "")
+            + '</div><div class="console" id="jpOut"><span class="dim">// parse ' + L("চাপ দাও", "press parse") + "</span></div>";
+          stage.querySelector("#jpGo").addEventListener("click", function(){
+            var txt = stage.querySelector("#jpIn").value, out = stage.querySelector("#jpOut");
+            try {
+              var obj = JSON.parse(txt);
+              var lines = Object.keys(obj).map(function(k){ return "data." + k + " → " + JSON.stringify(obj[k]); }).join("<br>");
+              out.innerHTML = '<span style="color:#7ee2ae">✓ ' + L("সফল! অবজেক্ট তৈরি:", "Success! Object created:") + "</span><br>" + lines;
+            } catch (e) {
+              out.innerHTML = '<span style="color:#ff9a8a">✗ SyntaxError: ' + esc(e.message) + "</span><br><span class='dim'>" + L("নামে ডাবল কোট আছে তো? শেষে বাড়তি কমা নেই তো?", "Double quotes on keys? No trailing comma?") + "</span>";
+            }
+          });
+          var brk = stage.querySelector("#jpBreak");
+          if (brk) brk.addEventListener("click", function(){
+            stage.querySelector("#jpIn").value = "{ 'name': 'রহিম', 'marks': 85, }";
+          });
+        }
+      };
+
+      DEMOS.setmap = function(stage, opts){
+        var mode = opts.mode || "set";
+        if (mode === "set"){
+          var items = [];
+          var pool = [L("আম", "Mango"), L("কলা", "Banana"), L("লিচু", "Lychee")];
+          function render(){
+            stage.querySelector("#smArr").innerHTML = items.map(function(f){ return '<span class="arr-cell"><span class="val">' + esc(f) + "</span></span>"; }).join("") || '<span class="arr-empty">' + L("খালি", "empty") + "</span>";
+            var uniq = []; items.forEach(function(f){ if (uniq.indexOf(f) === -1) uniq.push(f); });
+            stage.querySelector("#smSet").innerHTML = uniq.map(function(f){ return '<span class="arr-cell"><span class="val">' + esc(f) + "</span></span>"; }).join("") || '<span class="arr-empty">' + L("খালি", "empty") + "</span>";
+            stage.querySelector("#smNote").textContent = L("Array-তে ", "In the Array: ") + num(items.length) + L("টা, Set-এ ", " items; in the Set: ") + num(uniq.length) + L("টা — ডুপ্লিকেট নিজে থেকে বাদ!", " — duplicates dropped automatically!");
+          }
+          stage.innerHTML =
+            '<div style="display:grid;gap:10px"><div><div class="ctl-label" style="margin-bottom:5px">Array</div><div class="arr-row" id="smArr" style="min-height:52px"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:5px">Set</div><div class="arr-row" id="smSet" style="min-height:52px"></div></div></div>'
+            + '<div class="demo-note" id="smNote"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("যোগ করো:", "Add:") + '</span><span id="smBtns">' + pool.map(function(f){ return ctlBtn("+ " + f); }).join("") + '</span><button class="ctl-btn" id="smReset">' + L("মুছো", "Clear") + "</button></div>";
+          stage.querySelectorAll("#smBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ items.push(pool[i]); render(); });
+          });
+          stage.querySelector("#smReset").addEventListener("click", function(){ items = []; render(); });
+          render();
+        } else if (mode === "map"){
+          var entries = [["রহিম", 85], ["করিম", 78]];
+          function render(){
+            stage.querySelector("#smMap").innerHTML = entries.map(function(e){
+              return '<div class="grade-row"><span>' + esc(e[0]) + '</span><span class="mono">get("' + esc(e[0]) + '") → ' + num(e[1]) + "</span></div>";
+            }).join("");
+            stage.querySelector("#smSize").textContent = "marks.size = " + num(entries.length);
+          }
+          stage.innerHTML =
+            '<div class="grade-chain" id="smMap"></div><div class="demo-note mono" id="smSize"></div>'
+            + '<div class="controls"><input type="text" id="smName" placeholder="' + L("নাম", "Name") + '" style="width:120px"><input type="number" id="smVal" placeholder="' + L("নম্বর", "Marks") + '" style="width:90px">'
+            + '<button class="ctl-btn primary" id="smSet2">set()</button></div>';
+          stage.querySelector("#smSet2").addEventListener("click", function(){
+            var n = stage.querySelector("#smName").value.trim(), v = +stage.querySelector("#smVal").value;
+            if (!n || isNaN(v)) return;
+            var found = false;
+            entries = entries.map(function(e){ if (e[0] === n){ found = true; return [n, v]; } return e; });
+            if (!found) entries.push([n, v]);
+            render();
+          });
+          render();
+        } else {
+          var cases = [
+            { q: L("বইয়ের তালিকা পরপর সাজিয়ে রাখতে হবে", "Keep a list of books in order"), a: "Array", why: L("ক্রমসহ তালিকা মানেই Array।", "An ordered list means Array.") },
+            { q: L("একজন ছাত্রের নাম, রোল, শ্রেণি রাখতে হবে", "Store one student's name, roll, class"), a: "Object", why: L("নাম-লেবেল দেওয়া তথ্য মানেই Object।", "Labelled information means Object.") },
+            { q: L("অতিথিদের নামে ডুপ্লিকেট থাকা যাবে না", "Guest names must have no duplicates"), a: "Set", why: L("অনন্য মানের সংগ্রহ মানেই Set।", "A collection of unique values means Set.") },
+            { q: L("আইডি নম্বর দিয়ে পণ্য খুঁজতে হবে", "Find products by numeric id"), a: "Map", why: L("সংখ্যা-চাবির অভিধান মানেই Map।", "A dictionary with number keys means Map.") }
+          ];
+          var ci = 0;
+          stage.innerHTML =
+            '<div class="result-panel" id="smQ" style="font-size:1.08rem"></div>'
+            + '<div class="controls"><span id="smOpts">' + ["Array", "Object", "Set", "Map"].map(function(o){ return ctlBtn(o); }).join("") + '</span></div>'
+            + '<div class="demo-note" id="smWhy"></div>'
+            + '<div class="controls"><button class="ctl-btn" id="smNext">' + L("পরের পরিস্থিতি →", "Next situation →") + "</button></div>";
+          function render(){
+            stage.querySelector("#smQ").textContent = "🤔 " + cases[ci].q;
+            stage.querySelector("#smWhy").textContent = "";
+            stage.querySelectorAll("#smOpts .ctl-btn").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+          }
+          stage.querySelectorAll("#smOpts .ctl-btn").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var pick = btn.textContent;
+              stage.querySelector("#smWhy").innerHTML = (pick === cases[ci].a ? "✅ " + L("ঠিক! ", "Right! ") : "❌ " + L("এটা নয় — সঠিকটা ", "Not this one — the right one is ") + "<b>" + cases[ci].a + "</b>। ") + cases[ci].why;
+            });
+          });
+          stage.querySelector("#smNext").addEventListener("click", function(){ ci = (ci + 1) % cases.length; render(); });
+          render();
+        }
+      };
+
+      DEMOS.regexdemo = function(stage, opts){
+        var mode = opts.mode || "test";
+        var text = L("আমার নম্বর 01712-345678, বন্ধুর নম্বর 01999-111222।", "My number is 01712-345678, my friend's is 01999-111222.");
+        if (mode === "flags"){
+          stage.innerHTML =
+            '<div class="result-panel" id="rfOut" style="font-size:1.05rem;line-height:1.9"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("প্যাটার্ন: /cat/", "Pattern: /cat/") + '</span>'
+            + '<button class="ctl-btn" id="rfG" aria-pressed="true">g</button><button class="ctl-btn" id="rfI" aria-pressed="false">i</button>'
+            + '<span class="range-val" id="rfCount"></span></div>';
+          var sample = "Cat cat CAT cat";
+          function render(){
+            var g = stage.querySelector("#rfG").getAttribute("aria-pressed") === "true";
+            var i2 = stage.querySelector("#rfI").getAttribute("aria-pressed") === "true";
+            var re = new RegExp("cat", (g ? "g" : "") + (i2 ? "i" : ""));
+            var matches = sample.match(re) || [];
+            var shown = g || i2 ? sample.replace(new RegExp("cat", "gi"), function(m){ return (i2 || m === "cat") && (g || true) ? "<mark>" + m + "</mark>" : m; }) : sample.replace(/cat/, "<mark>cat</mark>");
+            if (!g && !i2) shown = sample.replace(/cat/, "<mark>cat</mark>");
+            if (!g && i2) shown = sample.replace(/cat/i, function(m){ return "<mark>" + m + "</mark>"; });
+            if (g && !i2) shown = sample.replace(/cat/g, "<mark>cat</mark>");
+            stage.querySelector("#rfOut").innerHTML = shown;
+            stage.querySelector("#rfCount").textContent = L("মিল: ", "Matches: ") + num(matches.length);
+          }
+          ["rfG", "rfI"].forEach(function(id){
+            stage.querySelector("#" + id).addEventListener("click", function(){
+              var b = stage.querySelector("#" + id);
+              b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+              render();
+            });
+          });
+          render();
+          return;
+        }
+        var patterns = [
+          { label: "/\\d+/g", re: /\d+/g },
+          { label: "/[A-Za-z]+/g", re: /[A-Za-z]+/g },
+          { label: "/01\\d{3}/g", re: /01\d{3}/g }
+        ];
+        var pi = 0;
+        stage.innerHTML =
+          '<div class="result-panel" id="rxOut" style="font-size:1.05rem;line-height:1.9"></div>'
+          + '<div class="controls"><span class="ctl-label">' + L("প্যাটার্ন:", "Pattern:") + '</span><span id="rxBtns">' + patterns.map(function(p, i){ return ctlBtn(p.label, i === 0); }).join("") + "</span>"
+          + (mode === "replace" ? '<button class="ctl-btn primary" id="rxHide">' + L("মিলগুলো *** দিয়ে বদলাও", "Replace matches with ***") + "</button>" : "")
+          + '<span class="range-val" id="rxCount"></span></div>';
+        var hidden = false;
+        function render(){
+          var re = patterns[pi].re;
+          var matches = text.match(re) || [];
+          var shown = hidden ? text.replace(re, "***") : text.replace(re, function(m){ return "<mark>" + esc(m) + "</mark>"; });
+          stage.querySelector("#rxOut").innerHTML = shown;
+          stage.querySelector("#rxCount").textContent = L("মিল: ", "Matches: ") + num(matches.length);
+        }
+        stage.querySelectorAll("#rxBtns .ctl-btn").forEach(function(btn, i){
+          btn.addEventListener("click", function(){ pi = i; hidden = false; pressGroup(stage.querySelector("#rxBtns"), btn); render(); });
+        });
+        var hb = stage.querySelector("#rxHide");
+        if (hb) hb.addEventListener("click", function(){ hidden = !hidden; render(); });
+        render();
+      };
+
+      DEMOS.modernjs = function(stage, opts){
+        var mode = opts.mode || "arrow";
+        if (mode === "arrow"){
+          stage.innerHTML =
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+            + '<div class="kv-panel">function double(x) {\n  return x * 2;\n}</div>'
+            + '<div class="kv-panel">const double = (x) =&gt; x * 2;</div></div>'
+            + '<div class="controls"><span class="ctl-label">x =</span><input type="number" id="mjX" value="21" style="width:90px"><button class="ctl-btn primary" id="mjRun">' + L("দুটোই চালাও", "Run both") + '</button></div>'
+            + '<div class="console" id="mjOut"><span class="dim">// ' + L("ফল একই আসবে", "both give the same result") + "</span></div>";
+          stage.querySelector("#mjRun").addEventListener("click", function(){
+            var x = +stage.querySelector("#mjX").value || 0;
+            stage.querySelector("#mjOut").innerHTML = "double(" + x + ") → <b>" + (x * 2) + "</b><br>arrow(" + x + ") → <b>" + (x * 2) + "</b> " + L("— হুবহু একই!", "— exactly the same!");
+          });
+        } else if (mode === "spread"){
+          var b1 = ["আম", "কলা"], b2 = ["লিচু", "কমলা"], joined = false;
+          function chips(arr){ return arr.map(function(f){ return '<span class="arr-cell"><span class="val">' + esc(f) + "</span></span>"; }).join(""); }
+          function render(){
+            stage.querySelector("#mjB1").innerHTML = chips(b1);
+            stage.querySelector("#mjB2").innerHTML = chips(b2);
+            stage.querySelector("#mjAll").innerHTML = joined ? chips(b1.concat(b2)) : '<span class="arr-empty">' + L("এখনো জোড়া হয়নি", "not joined yet") + "</span>";
+            stage.querySelector("#mjCode").textContent = joined ? "const all = [...basket1, ...basket2]; // " + num(b1.length + b2.length) + L("টা ফল", " fruits") : "const all = [...basket1, ...basket2];";
+          }
+          stage.innerHTML =
+            '<div style="display:grid;gap:8px"><div><div class="ctl-label" style="margin-bottom:4px">basket1</div><div class="arr-row" id="mjB1" style="min-height:50px"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:4px">basket2</div><div class="arr-row" id="mjB2" style="min-height:50px"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:4px">all</div><div class="arr-row" id="mjAll" style="min-height:50px"></div></div></div>'
+            + '<div class="demo-note mono" id="mjCode"></div>'
+            + '<div class="controls"><button class="ctl-btn primary" id="mjJoin">' + L("spread দিয়ে জোড়া লাগাও", "Join with spread") + '</button><button class="ctl-btn" id="mjUndo">' + L("আলাদা করো", "Separate") + "</button></div>";
+          stage.querySelector("#mjJoin").addEventListener("click", function(){ joined = true; render(); });
+          stage.querySelector("#mjUndo").addEventListener("click", function(){ joined = false; render(); });
+          render();
+        } else {
+          var user = { name: "বিষ্ণু", age: 24, city: "দিনাজপুর", job: "ডেভেলপার" };
+          var picked = { name: true, city: true, age: false, job: false };
+          function render(){
+            stage.querySelector("#mjDest").innerHTML = Object.keys(picked).filter(function(k){ return picked[k]; }).map(function(k){
+              return '<div class="var-card" style="min-width:130px"><div class="vname">const ' + k + '</div><div class="vval" style="font-size:1.1rem">"' + esc(user[k]) + '"</div></div>';
+            }).join("") || '<span class="arr-empty">' + L("কিছুই বাছাই হয়নি", "nothing picked") + "</span>";
+            var keys = Object.keys(picked).filter(function(k){ return picked[k]; }).join(", ");
+            stage.querySelector("#mjDCode").textContent = "const { " + keys + " } = user;";
+          }
+          stage.innerHTML =
+            '<div class="kv-panel" style="margin-bottom:12px">user = { name: "বিষ্ণু", age: 24, city: "দিনাজপুর", job: "ডেভেলপার" }</div>'
+            + '<div class="var-box" id="mjDest"></div>'
+            + '<div class="demo-note mono" id="mjDCode" style="margin-top:10px"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("কোন মানগুলো বের করবে?", "Which values to unpack?") + '</span><span id="mjPick">'
+            + Object.keys(picked).map(function(k){ return '<button class="ctl-btn" data-k="' + k + '" aria-pressed="' + picked[k] + '">' + k + "</button>"; }).join("") + "</span></div>";
+          stage.querySelectorAll("#mjPick .ctl-btn").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var k = btn.getAttribute("data-k"); picked[k] = !picked[k];
+              btn.setAttribute("aria-pressed", String(picked[k])); render();
+            });
+          });
+          render();
+        }
+      };
+
+      DEMOS.bomtimer = function(stage, opts){
+        var mode = opts.mode || "timeout";
+        if (mode === "timeout"){
+          var tid = null;
+          stage.innerHTML =
+            '<div class="result-panel" id="btOut">' + L("টাইমার থেমে আছে।", "The timer is idle.") + "</div>"
+            + '<div style="height:12px;border-radius:99px;background:var(--surface2);margin-top:12px;overflow:hidden"><div id="btBar" style="height:100%;width:0;background:var(--accent);border-radius:99px"></div></div>'
+            + '<div class="controls"><button class="ctl-btn primary" id="btStart">⏱️ ' + L("৩ সেকেন্ডের টাইমার চালাও", "Start a 3-second timer") + '</button><button class="ctl-btn danger" id="btCancel">clearTimeout</button></div>';
+          stage.querySelector("#btStart").addEventListener("click", function(){
+            if (tid) return;
+            var out = stage.querySelector("#btOut"), bar = stage.querySelector("#btBar");
+            out.textContent = L("টাইমার চলছে… ৩ সেকেন্ড অপেক্ষা করো।", "Timer running… wait 3 seconds.");
+            bar.style.transition = "none"; bar.style.width = "0";
+            requestAnimationFrame(function(){ bar.style.transition = "width 3s linear"; bar.style.width = "100%"; });
+            tid = setTimeout(function(){
+              tid = null;
+              out.innerHTML = "🔔 <b>" + L("সময় শেষ! setTimeout-এর কাজটা এখন চললো।", "Time's up! The setTimeout job just ran.") + "</b>";
+            }, 3000);
+          });
+          stage.querySelector("#btCancel").addEventListener("click", function(){
+            if (tid){ clearTimeout(tid); tid = null; }
+            var bar = stage.querySelector("#btBar");
+            bar.style.transition = "none"; bar.style.width = "0";
+            stage.querySelector("#btOut").textContent = L("টাইমার বাতিল — বার্তাটা আর আসবে না।", "Timer cancelled — the message will never arrive.");
+          });
+        } else if (mode === "interval"){
+          var sec = 0, iid = null;
+          stage.innerHTML =
+            '<div style="text-align:center"><div id="biClock" style="font-family:\'Baloo Da 2\',sans-serif;font-size:2.8rem;font-weight:800">০০:০০</div></div>'
+            + '<div class="controls" style="justify-content:center"><button class="ctl-btn primary" id="biStart">' + L("শুরু", "Start") + '</button><button class="ctl-btn" id="biStop">' + L("থামাও (clearInterval)", "Stop (clearInterval)") + '</button><button class="ctl-btn" id="biReset">' + L("শূন্য করো", "Reset") + "</button></div>";
+          function render(){
+            var m = Math.floor(sec / 60), s = sec % 60;
+            stage.querySelector("#biClock").textContent = num((m < 10 ? "0" : "") + m) + ":" + num((s < 10 ? "0" : "") + s);
+          }
+          stage.querySelector("#biStart").addEventListener("click", function(){
+            if (iid) return;
+            iid = setInterval(function(){ sec++; render(); }, 1000);
+          });
+          stage.querySelector("#biStop").addEventListener("click", function(){ if (iid){ clearInterval(iid); iid = null; } });
+          stage.querySelector("#biReset").addEventListener("click", function(){ if (iid){ clearInterval(iid); iid = null; } sec = 0; render(); });
+          render();
+        } else {
+          stage.innerHTML =
+            '<div class="grade-chain" id="bwRows"></div>'
+            + '<div class="demo-note">' + L("জানালার আকার বদলালে (বা ফোন ঘোরালে) সংখ্যাগুলো নিজে থেকে বদলায় — resize ইভেন্ট শুনে আবার পড়া হচ্ছে।", "Resize the window (or rotate the phone) and the numbers update by themselves — a resize listener re-reads them.") + "</div>";
+          function render(){
+            var rows = [
+              ["window.innerWidth", num(window.innerWidth) + " px"],
+              ["window.innerHeight", num(window.innerHeight) + " px"],
+              ["navigator.language", String(navigator.language || "—")],
+              ["navigator.onLine", navigator.onLine ? L("অনলাইন", "online") : L("অফলাইন", "offline")],
+              ["screen.width", num(window.screen ? window.screen.width : 0) + " px"]
+            ];
+            var el = stage.querySelector("#bwRows"); if (!el){ window.removeEventListener("resize", render); return; }
+            el.innerHTML = rows.map(function(r){ return '<div class="grade-row"><span class="mono">' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></div>"; }).join("");
+          }
+          window.addEventListener("resize", render);
+          render();
+        }
+      };
+    </script>
+    <script>
+      "use strict";
+      /* ================= EXPANSION 3 DEMOS: PHP + React + Vue + CSS 3D ================= */
+      DEMOS.phpsuper = function(stage, opts){
+        var mode = opts.mode || "get";
+        if (mode === "get"){
+          stage.innerHTML =
+            '<div class="url-bar" id="psUrl"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("পণ্যের id:", "Product id:") + '</span><span id="psIds">' + [3, 5, 9].map(function(n, i){ return ctlBtn("id=" + n, i === 1); }).join("") + '</span>'
+            + '<span class="ctl-label">' + L("বিভাগ:", "Category:") + '</span><span id="psCats">' + ["book", "phone"].map(function(c, i){ return ctlBtn("cat=" + c, i === 0); }).join("") + "</span></div>"
+            + '<div class="kv-panel" id="psGet"></div>';
+          var id = 5, cat2 = "book";
+          function render(){
+            stage.querySelector("#psUrl").textContent = "product.php?id=" + id + "&cat=" + cat2;
+            stage.querySelector("#psGet").textContent = '$_GET = [\n  "id" => "' + id + '",\n  "cat" => "' + cat2 + '"\n];';
+          }
+          stage.querySelectorAll("#psIds .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ id = [3, 5, 9][i]; pressGroup(stage.querySelector("#psIds"), btn); render(); });
+          });
+          stage.querySelectorAll("#psCats .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ cat2 = ["book", "phone"][i]; pressGroup(stage.querySelector("#psCats"), btn); render(); });
+          });
+          render();
+        } else if (mode === "server"){
+          var rows = [
+            ["REQUEST_METHOD", '"GET"'], ["PHP_SELF", '"/shop/product.php"'], ["SERVER_NAME", '"amar-shop.com"'],
+            ["REMOTE_ADDR", '"103.44.12.8"'], ["HTTP_USER_AGENT", '"Mozilla/5.0 (Android)…"'], ["REQUEST_TIME", "1795958400"]
+          ];
+          stage.innerHTML =
+            '<div class="grade-chain">' + rows.map(function(r, i){
+              return '<div class="grade-row" data-row="' + i + '"><span class="mono">$_SERVER["' + r[0] + '"]</span><span class="mono">' + esc(r[1]) + "</span></div>";
+            }).join("") + "</div>"
+            + '<div class="demo-note">' + L("প্রতিটা সারিতে চাপ দাও — কোন তথ্য কোথা থেকে এলো জানতে পারবে।", "Press each row — learn where that fact came from.") + '</div><div class="result-panel" id="psInfo"></div>';
+          var infos = [
+            L("অনুরোধটা কোন পদ্ধতিতে এসেছে — ফর্ম পড়া নাকি পাঠানো তা বুঝতে লাগে।", "How the request arrived — tells you whether a form was read or sent."),
+            L("যে PHP ফাইলটা এখন চলছে তার নিজের ঠিকানা — ফর্মের action-এ প্রায়ই লাগে।", "The address of the PHP file now running — often used as a form's action."),
+            L("সাইটের ডোমেইন নাম।", "The site's domain name."),
+            L("দর্শকের IP ঠিকানা — নিরাপত্তা লগে কাজে লাগে।", "The visitor's IP address — useful in security logs."),
+            L("দর্শকের ব্রাউজার ও যন্ত্রের পরিচয়।", "The identity of the visitor's browser and device."),
+            L("অনুরোধের মুহূর্তের Unix timestamp (সেকেন্ডে)।", "The Unix timestamp (in seconds) of the request moment.")
+          ];
+          stage.querySelectorAll("[data-row]").forEach(function(row){
+            row.style.cursor = "pointer";
+            row.addEventListener("click", function(){
+              stage.querySelectorAll("[data-row]").forEach(function(r){ r.classList.remove("hot"); });
+              row.classList.add("hot");
+              stage.querySelector("#psInfo").textContent = infos[+row.getAttribute("data-row")];
+            });
+          });
+        } else {
+          var scope = [
+            { name: "$site", where: L("ফাংশনের বাইরে (global)", "Outside the function (global)"), inside: false },
+            { name: "$title", where: L("ফাংশনের ভেতরে (local)", "Inside the function (local)"), inside: true },
+            { name: "$count (static)", where: L("ভেতরে, তবে মনে থাকে", "Inside, but remembered"), inside: true }
+          ];
+          stage.innerHTML =
+            '<div class="kv-panel" style="margin-bottom:12px">$site = "আমার শপ";\nfunction title() {\n  $title = "স্বাগতম";\n  echo $site;  // ← ' + L("কাজ করবে?", "will this work?") + "\n}</div>"
+            + '<div class="grade-chain">' + scope.map(function(s){
+              return '<div class="grade-row"><span class="mono">' + esc(s.name) + '</span><span>' + esc(s.where) + '</span><span>' + (s.inside ? "✅ " + L("ভেতরে দেখা যায়", "visible inside") : "❌ " + L("ভেতরে দেখা যায় না", "not visible inside")) + "</span></div>";
+            }).join("") + "</div>"
+            + '<div class="demo-note">' + L("তাই echo $site; ভেতরে কাজ করবে না — global $site; লিখে বা $GLOBALS['site'] দিয়ে নিতে হবে।", "So echo $site; fails inside — you must declare global $site; or use $GLOBALS['site'].") + "</div>";
+        }
+      };
+
+      DEMOS.phpdatetime = function(stage, opts){
+        var mode = opts.mode || "format";
+        var now = new Date();
+        function fmtPhp(f, d){
+          var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+          var p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+          var h = d.getHours(), h12 = h % 12 === 0 ? 12 : h % 12;
+          var map = { Y: d.getFullYear(), m: p2(d.getMonth() + 1), d: p2(d.getDate()), H: p2(h), h: p2(h12), i: p2(d.getMinutes()), s: p2(d.getSeconds()), A: h < 12 ? "AM" : "PM", l: days[d.getDay()], F: months[d.getMonth()] };
+          return f.replace(/\\(.)|([YmdHhisAlF])/g, function(m, escCh, ch){ return escCh || map[ch]; });
+        }
+        if (mode === "format"){
+          var formats = ["Y-m-d", "d/m/Y", "l, d F Y", "h:i A", "Y-m-d H:i:s"];
+          var fi = 0;
+          stage.innerHTML =
+            '<div class="result-panel" style="text-align:center"><div class="mono" style="font-size:1.5rem" id="pdOut"></div><div class="demo-note" id="pdFmt"></div></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("ফরম্যাট:", "Format:") + '</span><span id="pdBtns">' + formats.map(function(f, i){ return ctlBtn('date("' + f + '")', i === 0); }).join("") + "</span></div>";
+          function render(){
+            stage.querySelector("#pdOut").textContent = fmtPhp(formats[fi], new Date());
+            stage.querySelector("#pdFmt").textContent = 'date("' + formats[fi] + '")';
+          }
+          stage.querySelectorAll("#pdBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ fi = i; pressGroup(stage.querySelector("#pdBtns"), btn); render(); });
+          });
+          render();
+        } else if (mode === "strtotime"){
+          var phrases = [
+            { p: "+7 days", off: 7 }, { p: "-3 days", off: -3 }, { p: "+1 month", off: 30 }, { p: "next Friday", off: null }
+          ];
+          var pi = 0;
+          stage.innerHTML =
+            '<div class="result-panel" style="text-align:center"><div style="font-size:1.3rem" id="pdSOut"></div></div>'
+            + '<div class="controls"><span class="ctl-label">strtotime(...)</span><span id="pdSBtns">' + phrases.map(function(x, i){ return ctlBtn('"' + x.p + '"', i === 0); }).join("") + "</span></div>";
+          function render(){
+            var d = new Date();
+            if (phrases[pi].off === null){ do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 5); }
+            else d.setDate(d.getDate() + phrases[pi].off);
+            stage.querySelector("#pdSOut").innerHTML = '<span class="mono">strtotime("' + phrases[pi].p + '")</span> → <b>' + fmtPhp("l, d F Y", d) + "</b>";
+          }
+          stage.querySelectorAll("#pdSBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ pi = i; pressGroup(stage.querySelector("#pdSBtns"), btn); render(); });
+          });
+          render();
+        } else {
+          var zones = [
+            { name: "Asia/Dhaka", off: 6, label: L("ঢাকা", "Dhaka") },
+            { name: "UTC", off: 0, label: "UTC" },
+            { name: "America/New_York", off: -5, label: L("নিউ ইয়র্ক", "New York") }
+          ];
+          var zi = 0;
+          stage.innerHTML =
+            '<div class="result-panel" style="text-align:center"><div class="mono" style="font-size:1.6rem" id="pdTOut"></div><div class="demo-note" id="pdTName"></div></div>'
+            + '<div class="controls"><span class="ctl-label">date_default_timezone_set(...)</span><span id="pdTBtns">' + zones.map(function(z, i){ return ctlBtn('"' + z.name + '"', i === 0); }).join("") + "</span></div>"
+            + '<div class="demo-note">' + L("একই মুহূর্ত — শুধু টাইমজোন বদলালেই ঘড়ির কাঁটা বদলে যায়।", "The same moment — only the timezone changed, and the clock hands moved.") + "</div>";
+          function render(){
+            var utc = Date.now() + new Date().getTimezoneOffset() * 60000;
+            var d = new Date(utc + zones[zi].off * 3600000);
+            stage.querySelector("#pdTOut").textContent = fmtPhp("h:i A", d) + " · " + fmtPhp("d F", d);
+            stage.querySelector("#pdTName").textContent = zones[zi].label;
+          }
+          stage.querySelectorAll("#pdTBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ zi = i; pressGroup(stage.querySelector("#pdTBtns"), btn); render(); });
+          });
+          render();
+        }
+      };
+
+      DEMOS.phpjsonerr = function(stage, opts){
+        var mode = opts.mode || "json";
+        if (mode === "json"){
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><span class="ctl-label">' + L("নাম:", "Name:") + '</span><input type="text" id="pjName" value="বিষ্ণু" style="min-width:120px">'
+            + '<span class="ctl-label">' + L("বয়স:", "Age:") + '</span><input type="number" id="pjAge" value="24" style="width:80px"></div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="ctl-label" style="margin-bottom:6px">PHP Array</div><div class="kv-panel" id="pjArr"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">json_encode(...)</div><div class="kv-panel" id="pjJson"></div></div></div>';
+          function render(){
+            var name = stage.querySelector("#pjName").value, age = +stage.querySelector("#pjAge").value || 0;
+            stage.querySelector("#pjArr").textContent = '$user = ["name" => "' + name + '", "age" => ' + age + "];";
+            stage.querySelector("#pjJson").textContent = JSON.stringify({ name: name, age: age });
+          }
+          ["pjName", "pjAge"].forEach(function(id){ stage.querySelector("#" + id).addEventListener("input", render); });
+          render();
+        } else if (mode === "filter"){
+          stage.innerHTML =
+            '<div class="controls" style="border:0;padding-top:0;margin-top:0"><input type="text" id="pfIn" placeholder="email@example.com" style="flex:1;min-width:180px">'
+            + '<button class="ctl-btn primary" id="pfGo">filter_var</button></div>'
+            + '<div class="result-panel" id="pfOut">' + L("একটা ইমেইল লিখে যাচাই করো — ভুল ইমেইলও লিখে দেখো!", "Type an email and validate — try a wrong one too!") + "</div>";
+          stage.querySelector("#pfGo").addEventListener("click", function(){
+            var v = stage.querySelector("#pfIn").value.trim();
+            var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+            stage.querySelector("#pfOut").innerHTML = ok
+              ? "✅ <b>" + esc(v) + "</b> — " + L("সঠিক ইমেইল, ডেটাবেসে রাখা যাবে।", "A valid email — safe to store.")
+              : "❌ <b>" + esc(v || "—") + "</b> — " + L("এটা সঠিক ইমেইল নয়। filter_var false ফেরত দেবে।", "This is not a valid email. filter_var returns false.");
+          });
+        } else {
+          stage.innerHTML =
+            '<div class="flow"><div class="flow-node" id="peT"><div class="ic">🧪</div><div class="fn">try</div><div class="fd">' + L("ভাগের হিসাব চলছে", "the division runs") + '</div></div>'
+            + '<div class="flow-arrow">→</div><div class="flow-node" id="peTh"><div class="ic">💥</div><div class="fn">throw</div><div class="fd">' + L("শূন্য হলে ভুল ছোড়া হয়", "zero throws an error") + '</div></div>'
+            + '<div class="flow-arrow">→</div><div class="flow-node" id="peC"><div class="ic">🛟</div><div class="fn">catch</div><div class="fd">' + L("ভুল ধরে বার্তা দেখায়", "catches and shows a message") + "</div></div></div>"
+            + '<div class="controls"><span class="ctl-label">১০ ÷</span><input type="number" id="peB" value="2" style="width:80px">'
+            + '<button class="ctl-btn primary" id="peGo">' + L("চালাও", "Run") + '</button></div>'
+            + '<div class="console" id="peOut"><span class="dim">// ' + L("ফল এখানে", "result here") + "</span></div>";
+          stage.querySelector("#peGo").addEventListener("click", function(){
+            var b = +stage.querySelector("#peB").value;
+            ["peT", "peTh", "peC"].forEach(function(id){ stage.querySelector("#" + id).classList.remove("hot"); });
+            stage.querySelector("#peT").classList.add("hot");
+            var out = stage.querySelector("#peOut");
+            if (b === 0){
+              stage.querySelector("#peTh").classList.add("hot");
+              stage.querySelector("#peC").classList.add("hot");
+              out.innerHTML = '<span style="color:#ff9a8a">catch:</span> ' + L("শূন্য দিয়ে ভাগ যাবে না — কিন্তু পেজটা বেঁচে গেল!", "Cannot divide by zero — but the page survived!");
+            } else {
+              out.innerHTML = "echo 10 / " + b + " → <b>" + (10 / b) + "</b> " + L("— কোনো ভুল হয়নি, catch লাগেইনি।", "— no error, catch was not needed.");
+            }
+          });
+        }
+      };
+
+      DEMOS.reactform = function(stage, opts){
+        var mode = opts.mode || "controlled";
+        if (mode === "controlled"){
+          stage.innerHTML =
+            '<div class="field"><label>' + L("নাম লেখো:", "Write your name:") + '</label><input type="text" id="rfIn" placeholder="' + L("লিখলেই state বদলাবে…", "Typing updates state…") + '"></div>'
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="state-box"><div style="font-size:.85rem;color:var(--ink2)">state: name</div><div class="sv" id="rfState" style="font-size:1.3rem">""</div></div>'
+            + '<div class="profile-card" style="max-width:none"><div class="pname" id="rfPrev">' + L("(নাম নেই)", "(no name)") + '</div><div class="prole">' + L("লাইভ প্রিভিউ", "Live preview") + "</div></div></div>";
+          stage.querySelector("#rfIn").addEventListener("input", function(e){
+            var v = e.target.value;
+            var st = stage.querySelector("#rfState");
+            st.textContent = '"' + v + '"';
+            st.parentElement.classList.remove("flash"); void st.offsetWidth; st.parentElement.classList.add("flash");
+            stage.querySelector("#rfPrev").textContent = v || L("(নাম নেই)", "(no name)");
+          });
+        } else if (mode === "multi"){
+          stage.innerHTML =
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div>'
+            + '<div class="field"><label>' + L("নাম", "Name") + '</label><input type="text" data-f="name"></div>'
+            + '<div class="field"><label>' + L("শহর", "City") + '</label><input type="text" data-f="city"></div>'
+            + '<div class="field"><label>' + L("পেশা", "Job") + '</label><input type="text" data-f="job"></div></div>'
+            + '<div><div class="ctl-label" style="margin-bottom:6px">state (একটাই অবজেক্ট)</div><div class="kv-panel" id="rfObj"></div></div></div>';
+          var form = { name: "", city: "", job: "" };
+          function render(){ stage.querySelector("#rfObj").textContent = JSON.stringify(form, null, 1); }
+          stage.querySelectorAll("[data-f]").forEach(function(inp){
+            inp.addEventListener("input", function(){ form[inp.getAttribute("data-f")] = inp.value; render(); });
+          });
+          render();
+        } else {
+          stage.innerHTML =
+            '<form id="rfForm"><div class="field"><label>' + L("নাম *", "Name *") + '</label><input type="text" id="rfName"></div>'
+            + '<div class="field"><label>' + L("ইমেইল *", "Email *") + '</label><input type="text" id="rfMail"></div>'
+            + '<div class="demo-note" id="rfErr" style="color:#c0453a;font-weight:600"></div>'
+            + '<div class="controls" style="border:0"><button class="ctl-btn primary" type="submit">' + L("জমা দাও", "Submit") + "</button></div></form>"
+            + '<div class="result-panel" id="rfDone" style="display:none"></div>';
+          stage.querySelector("#rfForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            var n = stage.querySelector("#rfName").value.trim(), m = stage.querySelector("#rfMail").value.trim();
+            var err = stage.querySelector("#rfErr"), done = stage.querySelector("#rfDone");
+            if (!n){ err.textContent = "⚠ " + L("নাম দেওয়া বাধ্যতামূলক।", "Name is required."); done.style.display = "none"; return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ err.textContent = "⚠ " + L("সঠিক ইমেইল দাও।", "Give a valid email."); done.style.display = "none"; return; }
+            err.textContent = "";
+            done.style.display = "";
+            done.innerHTML = "✅ " + L("ধন্যবাদ, ", "Thank you, ") + "<b>" + esc(n) + "</b>! " + L("তথ্য জমা হয়েছে (preventDefault-এর জন্য পেজ রিফ্রেশ হয়নি)।", "Data submitted (no page refresh, thanks to preventDefault).");
+          });
+        }
+      };
+
+      DEMOS.reactmemo = function(stage, opts){
+        var mode = opts.mode || "problem";
+        var parentRenders = 1, childRenders = 1, memoOn = mode !== "problem", cbStable = mode === "callback";
+        stage.innerHTML =
+          '<div class="tree" style="text-align:center"><span class="node hot">Parent <span class="mono" style="font-size:.8rem">(render ×<span id="rmP">1</span>)</span></span>'
+          + '<div class="vline"></div><div class="kids"><span class="node" id="rmChild">HeavyChild <span class="mono" style="font-size:.8rem">(render ×<span id="rmC">1</span>)</span></span></div></div>'
+          + '<div class="demo-note" id="rmNote" style="text-align:center;margin-top:12px"></div>'
+          + '<div class="controls" style="justify-content:center"><button class="ctl-btn primary" id="rmBtn">' + L("কাউন্টার বাড়াও (state বদল)", "Raise counter (change state)") + "</button>"
+          + (mode === "memo" ? '<button class="ctl-btn" id="rmToggle" aria-pressed="false">React.memo ' + L("চালু করো", "turn on") + "</button>" : "")
+          + (mode === "callback" ? '<span class="range-val">' + L("ফাংশন props: ", "Function prop: ") + '<span id="rmFn">' + L("প্রতিবার নতুন", "new every time") + "</span></span>" : "")
+          + "</div>";
+        function render(){
+          stage.querySelector("#rmP").textContent = num(parentRenders);
+          stage.querySelector("#rmC").textContent = num(childRenders);
+          var fnEl = stage.querySelector("#rmFn");
+          if (fnEl) fnEl.textContent = cbStable ? L("useCallback-এ স্থির ✓", "stable via useCallback ✓") : L("প্রতিবার নতুন", "new every time");
+          stage.querySelector("#rmNote").innerHTML = mode === "problem"
+            ? L("Parent বদলালেই HeavyChild-ও আবার রেন্ডার হচ্ছে — অথচ তার কিছুই বদলায়নি!", "Every Parent change re-renders HeavyChild too — though nothing changed for it!")
+            : (memoOn
+                ? (mode === "callback" && !cbStable
+                    ? L("memo আছে, কিন্তু ফাংশন props প্রতিবার নতুন — তাই চাইল্ড আবার রেন্ডার হচ্ছে! useCallback লাগবে। (এই ডেমোতে ফাংশন স্থির ধরা হয়েছে — নোট পড়ো)", "memo is on, but the function prop is new each time — so the child re-renders! It needs useCallback.")
+                    : "✅ " + L("memo কাজ করছে: props বদলায়নি বলে HeavyChild আর রেন্ডার হচ্ছে না।", "memo is working: props did not change, so HeavyChild no longer re-renders."))
+                : L("memo বন্ধ — চাইল্ড প্রতিবার রেন্ডার হচ্ছে। memo চালু করে দেখো।", "memo is off — the child renders every time. Turn memo on and see."));
+          var ch = stage.querySelector("#rmChild");
+          ch.classList.remove("flash"); void ch.offsetWidth; ch.classList.add("flash");
+        }
+        if (mode === "callback"){ memoOn = true; cbStable = true; }
+        stage.querySelector("#rmBtn").addEventListener("click", function(){
+          parentRenders++;
+          if (!memoOn || (mode === "callback" && !cbStable)) childRenders++;
+          render();
+        });
+        var tg = stage.querySelector("#rmToggle");
+        if (tg) tg.addEventListener("click", function(){
+          memoOn = !memoOn; tg.setAttribute("aria-pressed", String(memoOn));
+          tg.textContent = memoOn ? "React.memo " + L("চালু ✓", "on ✓") : "React.memo " + L("চালু করো", "turn on");
+          render();
+        });
+        render();
+      };
+
+      DEMOS.reactstyle = function(stage, opts){
+        var mode = opts.mode || "inline";
+        if (mode === "inline"){
+          stage.innerHTML =
+            '<div style="display:grid;place-items:center;padding:12px"><div id="rsBox" style="width:170px;height:120px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:700;transition:.2s;background:#0b7a5c">' + L("বাক্স", "Box") + "</div></div>"
+            + '<div class="kv-panel" id="rsObj"></div>'
+            + '<div class="controls"><span class="ctl-label">' + L("আকার (fontSize):", "Size (fontSize):") + '</span><input type="range" id="rsSize" min="12" max="34" value="18"><span class="range-val" id="rsSizeV"></span>'
+            + '<span class="ctl-label">' + L("গোল (borderRadius):", "Roundness (borderRadius):") + '</span><input type="range" id="rsRad" min="0" max="60" value="16"><span class="range-val" id="rsRadV"></span></div>';
+          function render(){
+            var s = +stage.querySelector("#rsSize").value, r = +stage.querySelector("#rsRad").value;
+            var box = stage.querySelector("#rsBox");
+            box.style.fontSize = s + "px"; box.style.borderRadius = r + "px";
+            stage.querySelector("#rsSizeV").textContent = s + "px"; stage.querySelector("#rsRadV").textContent = r + "px";
+            stage.querySelector("#rsObj").textContent = 'style={{ background: "#0b7a5c", fontSize: ' + s + ", borderRadius: " + r + " }}";
+          }
+          ["rsSize", "rsRad"].forEach(function(id){ stage.querySelector("#" + id).addEventListener("input", render); });
+          render();
+        } else if (mode === "class"){
+          var dark = false;
+          stage.innerHTML =
+            '<div id="rsCard" style="border:1.5px solid var(--line);border-radius:14px;padding:22px;text-align:center;transition:.3s;background:var(--surface)">'
+            + '<div style="font-size:1.25rem;font-weight:700">' + L("প্রোফাইল কার্ড", "Profile card") + '</div><div style="color:var(--ink2)">' + L("className বদলালেই থিম বদলায়", "Change className, change the theme") + "</div></div>"
+            + '<div class="demo-note mono" id="rsCls"></div>'
+            + '<div class="controls"><button class="ctl-btn primary" id="rsToggle">' + L("থিম বদলাও", "Switch theme") + "</button></div>";
+          function render(){
+            var card = stage.querySelector("#rsCard");
+            card.style.background = dark ? "#17201c" : "var(--surface)";
+            card.style.color = dark ? "#e8f0ea" : "var(--ink)";
+            stage.querySelector("#rsCls").textContent = 'className={dark ? "card dark" : "card"}  →  "' + (dark ? "card dark" : "card") + '"';
+          }
+          stage.querySelector("#rsToggle").addEventListener("click", function(){ dark = !dark; render(); });
+          render();
+        } else {
+          stage.innerHTML =
+            '<div class="grade-chain">'
+            + '<div class="grade-row"><span class="mono">Card.css → .title</span><span>⚠️ ' + L("অন্য ফাইলের .title দিয়ে ঢাকা পড়তে পারে", "can be overridden by another file's .title") + "</span></div>"
+            + '<div class="grade-row"><span class="mono">Other.css → .title</span><span>⚠️ ' + L("একই নাম — সংঘর্ষ!", "same name — clash!") + "</span></div>"
+            + '<div class="grade-row hot"><span class="mono">Card.module.css → .title_x7k2</span><span>✅ ' + L("অদ্বিতীয় নাম — সংঘর্ষ অসম্ভব", "unique name — clash impossible") + "</span></div></div>"
+            + '<div class="demo-note">' + L("CSS Modules বিল্ডের সময় প্রতিটা ক্লাসের নামের শেষে এলোমেলো চিহ্ন জুড়ে দেয় — তাই দুটো কম্পোনেন্টে একই নাম ব্যবহার করলেও কেউ কাউকে ঢাকতে পারে না।", "CSS Modules appends a random suffix to every class name at build time — so two components can use the same name and never override each other.") + "</div>";
+        }
+      };
+
+      DEMOS.vuewatch = function(stage, opts){
+        var mode = opts.mode || "basic";
+        if (mode === "basic"){
+          var log = [];
+          stage.innerHTML =
+            '<div class="field"><label>' + L("খোঁজো:", "Search:") + '</label><input type="text" id="vwIn" placeholder="' + L("লিখলেই watcher চলবে…", "Typing runs the watcher…") + '"></div>'
+            + '<div class="console" id="vwLog" style="max-height:170px;overflow:auto"><span class="dim">// watcher log</span></div>';
+          stage.querySelector("#vwIn").addEventListener("input", function(e){
+            log.push('watch: query বদলেছে → "' + e.target.value + '" ' + L("দিয়ে খুঁজছি…", "— searching…"));
+            if (log.length > 6) log.shift();
+            stage.querySelector("#vwLog").innerHTML = log.map(function(l){ return '<div class="log-line">' + esc(l) + "</div>"; }).join("");
+          });
+        } else if (mode === "oldnew"){
+          var price = 500;
+          stage.innerHTML =
+            '<div class="state-vis"><div class="state-box"><div style="font-size:.85rem;color:var(--ink2)">' + L("আগের দাম (oldVal)", "Old price (oldVal)") + '</div><div class="sv" id="vwOld" style="font-size:1.4rem">—</div></div>'
+            + '<div style="font-size:1.4rem">→</div><div class="state-box"><div style="font-size:.85rem;color:var(--ink2)">' + L("নতুন দাম (newVal)", "New price (newVal)") + '</div><div class="sv" id="vwNew" style="font-size:1.4rem">৫০০</div></div>'
+            + '<div class="result-panel" id="vwTrend" style="min-width:130px;text-align:center">' + L("বদলাও দেখো", "Change it") + "</div></div>"
+            + '<div class="controls" style="justify-content:center"><button class="ctl-btn" id="vwUp">+ ৫০</button><button class="ctl-btn" id="vwDown">− ৫০</button></div>';
+          function change(d){
+            var old = price; price = Math.max(50, price + d);
+            stage.querySelector("#vwOld").textContent = num(old);
+            stage.querySelector("#vwNew").textContent = num(price);
+            stage.querySelector("#vwTrend").innerHTML = price > old ? "📈 " + L("দাম বেড়েছে", "Price went up") : (price < old ? "📉 " + L("দাম কমেছে", "Price went down") : L("একই আছে", "Unchanged"));
+          }
+          stage.querySelector("#vwUp").addEventListener("click", function(){ change(50); });
+          stage.querySelector("#vwDown").addEventListener("click", function(){ change(-50); });
+        } else {
+          var deep = false, user = { name: "বিষ্ণু", address: { city: "দিনাজপুর" } };
+          var hits = 0;
+          stage.innerHTML =
+            '<div class="kv-panel" id="vdObj"></div>'
+            + '<div class="demo-note" id="vdNote"></div>'
+            + '<div class="controls"><button class="ctl-btn" id="vdCity">' + L("ভেতরের শহর বদলাও", "Change the nested city") + '</button>'
+            + '<button class="ctl-btn" id="vdDeep" aria-pressed="false">deep: true ' + L("করো", "enable") + '</button>'
+            + '<span class="range-val">' + L("watcher চলেছে: ", "Watcher ran: ") + '<span id="vdHits">০</span>' + L(" বার", " times") + "</span></div>";
+          function render(){
+            stage.querySelector("#vdObj").textContent = "user = " + JSON.stringify(user);
+            stage.querySelector("#vdHits").textContent = num(hits);
+            stage.querySelector("#vdNote").textContent = deep
+              ? L("deep চালু — ভেতরের বদলও watcher ধরতে পারছে।", "deep is on — the watcher catches nested changes too.")
+              : L("deep ছাড়া ভেতরের (nested) বদল watcher টের পায় না!", "Without deep, the watcher cannot feel nested changes!");
+          }
+          stage.querySelector("#vdCity").addEventListener("click", function(){
+            user.address.city = user.address.city === "দিনাজপুর" ? "রংপুর" : "দিনাজপুর";
+            if (deep) hits++;
+            render();
+          });
+          stage.querySelector("#vdDeep").addEventListener("click", function(){
+            deep = !deep;
+            stage.querySelector("#vdDeep").setAttribute("aria-pressed", String(deep));
+            render();
+          });
+          render();
+        }
+      };
+
+      DEMOS.vuelife = function(stage, opts){
+        var mode = opts.mode || "mount";
+        if (mode === "mount"){
+          var stages4 = ["created", "beforeMount", "mounted", "beforeUpdate", "updated", "unmounted"];
+          var lit = -1, timer = null;
+          stage.innerHTML =
+            '<div class="flow" id="vlFlow">' + stages4.map(function(s, i){
+              return (i ? '<div class="flow-arrow">→</div>' : "") + '<div class="flow-node" data-ls="' + i + '"><div class="fn mono" style="font-size:.85rem">' + s + '</div><div class="fd">' + [L("তৈরি হলো", "created"), L("বসার আগে", "about to mount"), L("পর্দায় উঠলো ✓", "on screen ✓"), L("বদলের আগে", "before change"), L("বদলে গেল", "changed"), L("মুছে গেল", "removed")][i] + "</div></div>";
+            }).join("") + "</div>"
+            + '<div class="controls"><button class="ctl-btn primary" id="vlPlay">▶ ' + L("জীবনচক্র চালাও", "Run the lifecycle") + "</button></div>";
+          stage.querySelector("#vlPlay").addEventListener("click", function(){
+            if (timer) return;
+            lit = -1;
+            stage.querySelectorAll("[data-ls]").forEach(function(n){ n.classList.remove("hot"); });
+            timer = setInterval(function(){
+              lit++;
+              if (lit >= stages4.length){ clearInterval(timer); timer = null; return; }
+              stage.querySelector('[data-ls="' + lit + '"]').classList.add("hot");
+            }, 650);
+          });
+        } else if (mode === "update"){
+          var msgs = [L("প্রথম বার্তা", "First message")], updates = 0;
+          stage.innerHTML =
+            '<ul class="list-demo" id="vlList"></ul>'
+            + '<div class="demo-note mono" id="vlLog"></div>'
+            + '<div class="controls"><button class="ctl-btn primary" id="vlAdd">+ ' + L("বার্তা যোগ করো", "Add a message") + "</button></div>";
+          function render(){
+            stage.querySelector("#vlList").innerHTML = msgs.map(function(m){ return "<li>💬 " + esc(m) + "</li>"; }).join("");
+            stage.querySelector("#vlLog").textContent = "onUpdated চলেছে: " + num(updates) + L(" বার", " times");
+          }
+          stage.querySelector("#vlAdd").addEventListener("click", function(){
+            msgs.push(L("বার্তা ", "Message ") + num(msgs.length + 1));
+            updates++; render();
+          });
+          render();
+        } else {
+          var secs = 0, iid = null, alive = true;
+          stage.innerHTML =
+            '<div id="vlComp" style="border:2px dashed var(--accent);border-radius:14px;padding:18px;text-align:center">'
+            + '<div style="font-weight:700">' + L("ঘড়ি কম্পোনেন্ট", "Clock component") + '</div><div style="font-family:\'Baloo Da 2\',sans-serif;font-size:2rem;font-weight:800" id="vlSecs">০</div>'
+            + '<div style="color:var(--ink2);font-size:.88rem">setInterval ' + L("চলছে…", "running…") + "</div></div>"
+            + '<div class="demo-note" id="vlNote"></div>'
+            + '<div class="controls"><button class="ctl-btn danger" id="vlKill">' + L("কম্পোনেন্ট মুছে দাও (unmount)", "Remove component (unmount)") + '</button><button class="ctl-btn" id="vlBack">' + L("ফিরিয়ে আনো", "Bring it back") + "</button></div>";
+          function start(){
+            if (iid) return;
+            iid = setInterval(function(){ secs++; var el = stage.querySelector("#vlSecs"); if (el) el.textContent = num(secs); }, 1000);
+          }
+          start();
+          stage.querySelector("#vlKill").addEventListener("click", function(){
+            if (!alive) return; alive = false;
+            if (iid){ clearInterval(iid); iid = null; }
+            stage.querySelector("#vlComp").style.opacity = ".35";
+            stage.querySelector("#vlNote").innerHTML = "✅ onUnmounted → clearInterval চলেছে। " + L("টাইমার থেমে গেছে — মেমরি লিক হয়নি। পরিষ্কার না করলে অদৃশ্য টাইমার চলতেই থাকত!", "The timer stopped — no memory leak. Without cleanup, the invisible timer would run forever!");
+          });
+          stage.querySelector("#vlBack").addEventListener("click", function(){
+            if (alive) return; alive = true; secs = 0;
+            stage.querySelector("#vlComp").style.opacity = "";
+            stage.querySelector("#vlSecs").textContent = "০";
+            stage.querySelector("#vlNote").textContent = "";
+            start();
+          });
+        }
+      };
+
+      DEMOS.vueslot = function(stage, opts){
+        var mode = opts.mode || "slot";
+        if (mode === "slot"){
+          stage.innerHTML =
+            '<div class="profile-card" style="max-width:340px"><div class="avatar" style="background:#149a6c">কা</div>'
+            + '<div class="pname" id="vsSlot">' + L("আমার নিজের লেখা এখানে", "My own content goes here") + '</div>'
+            + '<div class="prole">' + L("↑ এই অংশটা slot দিয়ে এসেছে", "↑ this part came through the slot") + "</div></div>"
+            + '<div class="controls"><input type="text" id="vsIn" value="' + L("আমার নিজের লেখা এখানে", "My own content goes here") + '" style="flex:1;min-width:180px"></div>';
+          stage.querySelector("#vsIn").addEventListener("input", function(e){
+            stage.querySelector("#vsSlot").textContent = e.target.value || "…";
+          });
+        } else if (mode === "named"){
+          stage.innerHTML =
+            '<div style="border:2px solid var(--line);border-radius:14px;overflow:hidden">'
+            + '<div style="background:var(--accent-soft);padding:12px 16px;font-weight:700" id="vsHead">📌 ' + L("শিরোনাম", "Header") + '</div>'
+            + '<div style="padding:16px" id="vsBody">' + L("মূল লেখা এখানে বসবে।", "The main content sits here.") + "</div>"
+            + '<div style="background:var(--surface2);padding:10px 16px;color:var(--ink2);font-size:.9rem" id="vsFoot">' + L("ফুটার · ২০২৬", "Footer · 2026") + "</div></div>"
+            + '<div class="controls"><span id="vsBtns">' + ctlBtn("#header", true) + ctlBtn("#default", false) + ctlBtn("#footer", false) + '</span><input type="text" id="vsTxt" value="' + L("শিরোনাম", "Header") + '" style="flex:1;min-width:150px"></div>';
+          var slot = "header";
+          var targets = { header: "#vsHead", "default": "#vsBody", footer: "#vsFoot" };
+          var prefixes = { header: "📌 ", "default": "", footer: "" };
+          stage.querySelectorAll("#vsBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){
+              slot = ["header", "default", "footer"][i];
+              pressGroup(stage.querySelector("#vsBtns"), btn);
+              stage.querySelector("#vsTxt").value = stage.querySelector(targets[slot]).textContent.replace("📌 ", "");
+            });
+          });
+          stage.querySelector("#vsTxt").addEventListener("input", function(e){
+            stage.querySelector(targets[slot]).textContent = prefixes[slot] + e.target.value;
+          });
+        } else {
+          var show = true;
+          stage.innerHTML =
+            '<div style="min-height:120px;display:grid;place-items:center"><div id="vsBox" class="fade-box" style="background:var(--accent);color:#fff;font-weight:700;border-radius:14px;padding:26px 34px;font-size:1.15rem;box-shadow:var(--shadow-lg)">' + L("হ্যালো! আমি Transition-এ মোড়া", "Hello! I am wrapped in a Transition") + "</div></div>"
+            + '<div class="controls" style="justify-content:center"><button class="ctl-btn primary" id="vsToggle">' + L("লুকাও / দেখাও", "Hide / show") + '</button>'
+            + '<span id="vsMode">' + ctlBtn("fade", true) + ctlBtn("slide", false) + "</span></div>";
+          var animMode = "fade";
+          stage.querySelectorAll("#vsMode .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ animMode = i === 1 ? "slide" : "fade"; pressGroup(stage.querySelector("#vsMode"), btn); });
+          });
+          stage.querySelector("#vsToggle").addEventListener("click", function(){
+            show = !show;
+            var box = stage.querySelector("#vsBox");
+            box.style.transition = "all .45s cubic-bezier(.22,.8,.3,1)";
+            if (!show){
+              box.style.opacity = "0";
+              box.style.transform = animMode === "slide" ? "translateY(26px) scale(.94)" : "scale(.92)";
+              box.style.pointerEvents = "none";
+            } else {
+              box.style.opacity = "1"; box.style.transform = ""; box.style.pointerEvents = "";
+            }
+          });
+        }
+      };
+
+      DEMOS.cube3d = function(stage, opts){
+        var mode = opts.mode || "rotate";
+        var faces = [
+          { label: L("সামনে", "front"), bg: "#0b7a5c", tf: "rotateY(0deg) translateZ(59px)" },
+          { label: L("পেছনে", "back"), bg: "#1c6fd9", tf: "rotateY(180deg) translateZ(59px)" },
+          { label: L("ডানে", "right"), bg: "#f59e0b", tf: "rotateY(90deg) translateZ(59px)" },
+          { label: L("বামে", "left"), bg: "#c0453a", tf: "rotateY(-90deg) translateZ(59px)" },
+          { label: L("উপরে", "top"), bg: "#7c5cd6", tf: "rotateX(90deg) translateZ(59px)" },
+          { label: L("নিচে", "bottom"), bg: "#0e7490", tf: "rotateX(-90deg) translateZ(59px)" }
+        ];
+        stage.innerHTML =
+          '<div class="cube-scene" id="cbScene"><div class="cube" id="cbCube">'
+          + faces.map(function(f){ return '<div class="face" style="background:' + f.bg + ";transform:" + f.tf + '">' + esc(f.label) + "</div>"; }).join("")
+          + "</div></div>"
+          + (mode === "rotate"
+              ? '<div class="controls"><span class="ctl-label">rotateY:</span><input type="range" id="cbY" min="-180" max="180" value="35"><span class="range-val" id="cbYv"></span><span class="ctl-label">rotateX:</span><input type="range" id="cbX" min="-90" max="90" value="-20"><span class="range-val" id="cbXv"></span></div>'
+              : mode === "persp"
+              ? '<div class="controls"><span class="ctl-label">perspective:</span><input type="range" id="cbP" min="250" max="1400" value="720" step="10"><span class="range-val" id="cbPv"></span></div><div class="demo-note">' + L("মান কমালে মনে হবে খুব কাছ থেকে দেখছো — গভীরতা নাটকীয় হয়।", "Lower values feel like standing very close — the depth turns dramatic.") + "</div>"
+              : '<div class="controls" style="justify-content:center"><button class="ctl-btn primary" id="cbSpin">' + L("ঘূর্ণন চালু করো", "Start spinning") + "</button></div>");
+        var cube = stage.querySelector("#cbCube");
+        if (mode === "rotate"){
+          function render(){
+            var y = +stage.querySelector("#cbY").value, x = +stage.querySelector("#cbX").value;
+            cube.style.transform = "rotateX(" + x + "deg) rotateY(" + y + "deg)";
+            stage.querySelector("#cbYv").textContent = y + "°";
+            stage.querySelector("#cbXv").textContent = x + "°";
+          }
+          ["cbY", "cbX"].forEach(function(id){ stage.querySelector("#" + id).addEventListener("input", render); });
+          cube.style.transform = "rotateX(-20deg) rotateY(35deg)";
+          render();
+        } else if (mode === "persp"){
+          cube.style.transform = "rotateX(-20deg) rotateY(35deg)";
+          stage.querySelector("#cbP").addEventListener("input", function(e){
+            stage.querySelector("#cbScene").style.perspective = e.target.value + "px";
+            stage.querySelector("#cbPv").textContent = e.target.value + "px";
+          });
+          stage.querySelector("#cbPv").textContent = "720px";
+        } else {
+          cube.style.transform = "rotateX(-18deg) rotateY(30deg)";
+          var spinning = false;
+          stage.querySelector("#cbSpin").addEventListener("click", function(){
+            spinning = !spinning;
+            cube.classList.toggle("spinning", spinning);
+            if (!spinning) cube.style.transform = "rotateX(-18deg) rotateY(30deg)";
+            stage.querySelector("#cbSpin").textContent = spinning ? L("ঘূর্ণন থামাও", "Stop spinning") : L("ঘূর্ণন চালু করো", "Start spinning");
+          });
         }
       };
     </script>
