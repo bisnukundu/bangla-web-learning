@@ -496,7 +496,7 @@
       .side-tool-btn:hover{border-color:var(--accent);color:var(--ink)}
       .cat-head{flex-wrap:nowrap;min-width:0}
       .cat-head .cat-name{white-space:nowrap;flex:none}
-      .cat-head .cat-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;
+      .cat-head .cat-tag{white-space:normal;overflow:visible;min-width:0;flex:1;line-height:1.35;
         font-weight:500;color:var(--ink2);font-size:.82rem}
       .cat-head .cat-prog{flex:none;font-size:.78rem;font-weight:700;color:var(--accent);
         background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
@@ -538,12 +538,98 @@
         font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.9;min-height:150px;white-space:pre-wrap;word-break:break-word}
       .term .cmd{color:#ffd479}
     </style>
+    <style>
+      /* ================= P1/P2 FIXES: share, exercises, a11y demos, mobile ================= */
+      .share-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;
+        background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+        padding:6px 14px;font-size:.92rem;font-weight:600;color:var(--ink);min-height:36px;cursor:pointer;
+        transition:transform .18s, box-shadow .18s}
+      .share-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(15,35,28,.4)}
+      .share-btn.small{min-height:34px;padding:4px 12px;font-size:.85rem}
+      .lesson-share-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+      .lesson-share-row .share-note{font-size:.85rem;color:var(--ink2)}
+      .skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);
+        padding:10px 18px;border-radius:0 0 12px 0;font-weight:700;z-index:99}
+      .skip-link:focus{left:0}
+      /* exercise demo */
+      .ex-intro{font-size:1rem;margin:0 0 12px}
+      .ex-task{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);
+        background:var(--surface);color:var(--ink);border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:.96rem;min-height:46px;cursor:pointer}
+      .ex-task .box{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-weight:800;color:var(--accent);margin-top:1px}
+      .ex-task.done{border-color:var(--accent);background:var(--accent-soft)}
+      .ex-task .ex-hint{display:block;font-size:.86rem;color:var(--ink2);margin-top:2px}
+      .ex-starter{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;
+        font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin-top:12px}
+      /* a11y demos */
+      .a11y-stage{border:2px dashed var(--line);border-radius:12px;padding:16px;background:var(--surface2)}
+      .a11y-good{border-color:var(--good)!important}
+      .sr-announce{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:12px 16px;
+        font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.7;margin-top:12px;min-height:52px}
+      .contrast-chip{display:inline-block;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1.05rem;border:1.5px solid var(--line)}
+      .kbd-focus-demo{display:flex;gap:8px;flex-wrap:wrap}
+      .kbd-focus-demo button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 16px;font-weight:600;min-height:42px}
+      .kbd-focus-demo button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+      /* footer polish */
+      footer .foot-cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      footer .foot-cats button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;min-height:34px;cursor:pointer}
+      footer .foot-cats button:hover{border-color:var(--accent)}
+      .to-top{margin-top:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:10px;padding:8px 16px;font-weight:700;min-height:40px;cursor:pointer}
+      .to-top:hover{border-color:var(--accent)}
+      /* ---------- mobile: real reflow, no sideways scroll ---------- */
+      html,body{overflow-x:hidden}
+      img,svg,canvas,video{max-width:100%}
+      .tbl td,.tbl th{word-break:break-word}
+      @media (max-width:900px){
+        aside{position:sticky;top:57px;z-index:30;background:var(--bg);max-height:44vh;overflow:auto;
+          border-bottom:1px solid var(--line);padding:10px 12px 14px}
+        .cat-head .cat-tag{white-space:normal}
+        .toolbar{gap:8px;padding:8px 10px}
+        .brand{font-size:.98rem}
+        .progress-chip{order:5;width:100%;text-align:center}
+        .stage-card,.explain-card{padding:16px 14px;border-radius:16px}
+        .stage{min-height:0}
+        pre{font-size:.8rem;padding:13px 12px}
+        .controls{gap:6px}
+        .ctl-btn{padding:7px 11px;font-size:.88rem}
+        input[type="text"],input[type="number"],input[type="search"],select{max-width:100%}
+        .step-nav{gap:8px}
+        .step-nav .nav-btn{flex:1;padding:10px 8px;font-size:.92rem}
+        .step-nav .next-lesson{margin-left:0;width:100%}
+        .complete-btn{width:100%}
+        .var-box{flex-direction:column}
+        .console{min-width:0;width:100%}
+        .profile-card{max-width:100%}
+        .bm{transform-origin:top center}
+        .cube-scene{min-height:200px}
+        .hero-stat{padding:7px 12px;font-size:.86rem}
+        footer{padding:18px 16px 30px}
+        .quiz-q{padding:13px 12px}
+        .flow-node{min-width:0}
+      }
+      @media (max-width:480px){
+        body{font-size:16px}
+        h1.lesson-title{font-size:1.32rem}
+        .step-dots button{width:34px;height:34px}
+        .hero-inner{padding:24px 16px}
+        .hero h1{font-size:1.65rem}
+        .lang-toggle button{padding:6px 11px}
+        .theme-btn,.share-btn{padding:6px 10px;font-size:.85rem}
+        .brand .mark{width:30px;height:30px}
+        .arr-cell{min-width:48px;padding:8px 10px}
+        .play-item{min-width:44px;min-height:44px}
+        .stack-card{width:118px;height:82px;font-size:.85rem}
+      }
+    </style>
+
   </head>
   <body>
     <div class="toolbar">
       <div class="brand"><span class="mark">&lt;/&gt;</span><span id="brandName">বাংলা ওয়েব লার্নিং ল্যাব</span></div>
       <div class="spacer"></div>
       <span class="progress-chip" id="progressChip"></span>
+      <button class="share-btn" id="shareBtn" type="button" aria-label="Copy link to this lesson"><span aria-hidden="true">🔗</span><span id="shareLbl">লিংক কপি</span></button>
       <button class="theme-btn" id="themeBtn" aria-label="Theme"><span class="ticon" id="themeIcon">🌓</span><span id="themeLbl">থিম: অটো</span></button>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="langBn" aria-pressed="true">বাংলা</button>
@@ -584,6 +670,565 @@
       var LANG = "bn";
       function L(bn, en){ return LANG === "bn" ? bn : en; }
       function T(o){ return o[LANG] || o.bn; }
+
+      /* ---- English mode: translate Bengali strings & comments inside code blocks ---- */
+      var CODE_EN = [
+        ["ডুপ্লিকেট সরানোর এক লাইনের কৌশল","one-line trick to remove duplicates"],
+        ["সার্ভার  ──HTML পেজ──▶  ব্রাউজার","Server  ──HTML page──▶  Browser"],
+        ["ব্রাউজার  ──অনুরোধ──▶  সার্ভার","Browser  ──request──▶  Server"],
+        ["ডেটাবেস_থেকে_আনো","fetch_from_database"],
+        ["কুইজে ভুল করা মানেই শেখার সুযোগ ✓","a wrong quiz answer is a chance to learn ✓"],
+        ["দ্রুত বদলানো ছবি → Canvas","fast-changing images → Canvas"],
+        ["আইকন → SVG","icons → SVG"],
+        ["সার্ভার থেকে আসা JSON","JSON from the server"],
+        ["৭ দিনের জন্য cookie বসানো","set a cookie for 7 days"],
+        ["৩ সেকেন্ড হয়ে গেছে","3 seconds have passed"],
+        ["এক দিনের মিলিসেকেন্ড","milliseconds in one day"],
+        ["একই কম্পোনেন্ট, তিনবার","the same component, three times"],
+        ["দেখতে HTML, কিন্তু এটা JS ফাইলের ভেতরে","looks like HTML, but it lives in a JS file"],
+        ["div দিয়েও হয়, কিন্তু","you can do it with div too, but"],
+        ["মানেই \"আসল অংশ\" — সবাই বোঝে","means the main part — everyone understands it"],
+        ["React টের পায় না","React does not notice"],
+        ["শুধু number বদলালে আবার","only when the number changes, again"],
+        ["ডেটা না বদলালে cache থেকে","if the data did not change, from cache"],
+        ["data বদলালেই input-ও বদলায়","when the data changes, the input changes too"],
+        ["তালিকা বদলালেই পেজ বদলায়","when the list changes, the page changes"],
+        ["key সবসময় আলাদা ও স্থির হবে","key must always be unique and stable"],
+        ["ক্লাসের চেয়েও শক্তিশালী","stronger than a class"],
+        ["মূল আকারের দ্বিগুণ","twice the root size"],
+        ["false — ধরন আলাদা","false — the types differ"],
+        ["undefined — দেখা যায় না","undefined — not visible"],
+        ["এটাই জিতবে","this one wins"],
+        ["বেশি নির্দিষ্ট","more specific"],
+        ["সবার ঊর্ধ্বে","above everything"],
+        ["সবার উপরে, সবসময়","at the very top, always"],
+        ["সবার উপরে","at the very top"],
+        ["সবার আগে","before everything"],
+        ["সবসময় চলবে","runs every time"],
+        ["শুধু প্রথমবার","only the first time"],
+        ["শুধু এই ফাংশনে","only inside this function"],
+        ["শুধু সরাসরি সন্তান","only direct children"],
+        ["ভেতরের সব p","every p inside"],
+        ["চলতি পেজে ক্লাস","class on the current page"],
+        ["আগের রীতি","the old way"],
+        ["অ্যারো রীতি","the arrow way"],
+        ["আগের ধরন","the previous type"],
+        ["let বাইরের","let outside"],
+        ["let ভেতরের","let inside"],
+        ["ছেলে কম্পোনেন্টে","in the child component"],
+        ["প্রতিটা কম্পোনেন্ট নিজেই জানে","each component knows by itself"],
+        ["যেকোনো কম্পোনেন্ট","any component"],
+        ["কম্পোনেন্ট পর্দায়","component on screen"],
+        ["পর্দা আবার আঁকা হলো","the screen was drawn again"],
+        ["render হয় না","does not render"],
+        ["পুরো reload হয়","a full reload happens"],
+        ["reload ছাড়া","without a reload"],
+        ["স্মৃতি মোছা হলো","memory cleared"],
+        ["ফাইল তৈরি হয়ে গেছে","the file has been created"],
+        ["ডেটা এসেছে","data has arrived"],
+        ["সময় লাগা কাজ…","a slow task…"],
+        ["ভারী কাজ…","heavy work…"],
+        ["ভারী কাজ","heavy work"],
+        ["চলছে…","running…"],
+        ["খুঁজছি","searching"],
+        ["আরো লিখুন…","keep writing…"],
+        ["শূন্য দিয়ে ভাগ যাবে না","cannot divide by zero"],
+        ["বাড়তি কমা","an extra comma"],
+        ["বয়স ১ বাড়ল","age went up by 1"],
+        ["১ থেকে ৬","1 to 6"],
+        ["১০ এবং ১০","10 and 10"],
+        ["১০০ — জয়ী","100 — the winner"],
+        ["২ — মনে রেখেছে","2 — remembered"],
+        ["৩ বার","3 times"],
+        ["৩টাই","all 3"],
+        ["৫০০ মাত্র","only 500"],
+        ["মাত্র ১০","only 10"],
+        ["মোটই 200px","200px in total"],
+        ["একটি লাল গোলাপ ফুল","a red rose"],
+        ["আমার প্রথম পেজ","My first page"],
+        ["আমার প্রথম ব্লগ","My first blog"],
+        ["আমার প্রথম ওয়েব পেজ।","my first web page."],
+        ["এটা আমার প্রথম ওয়েব পেজ।","This is my first web page."],
+        ["আমি প্রতিদিন একটু একটু করে","I am learning a little every day"],
+        ["ওয়েব ডেভেলপমেন্ট শিখছি।","learning web development."],
+        ["সবচেয়ে বড় শিরোনাম","The biggest heading"],
+        ["মাঝারি শিরোনাম","A medium heading"],
+        ["আরেকটু ছোট","A little smaller"],
+        ["আগামী শুক্রবার","next Friday"],
+        ["সকাল দশটায় শুরু হবে।","starts at ten in the morning."],
+        ["সকাল","morning"],
+        ["দশটায়","at ten"],
+        ["পরীক্ষা","The exam"],
+        ["গুগলে যাও","Go to Google"],
+        ["আমার উপর মাউস রাখো","Hover over me"],
+        ["আমি একটা টুলটিপ","I am a tooltip"],
+        ["প্রথম নোট","First note"],
+        ["দ্বিতীয় নোট","Second note"],
+        ["একমাত্র বিশেষ লেখা","The one special text"],
+        ["রঙিন বড় লেখা","Colourful big text"],
+        ["তোমার নাম","Your name"],
+        ["জমা দাও","Submit"],
+        ["লোগো ও মেনু","Logo and menu"],
+        ["লিংকের তালিকা","List of links"],
+        ["আসল বিষয়বস্তু","The real content"],
+        ["কপিরাইট ও তথ্য","Copyright and info"],
+        ["কপিরাইট","Copyright"],
+        ["লোগো","Logo"],
+        ["আসল লেখা বা ছবি","the real text or image"],
+        ["ভেতরের ফাঁক","inner space"],
+        ["বাইরের ফাঁক","outer space"],
+        ["সব অনুচ্ছেদ","every paragraph"],
+        ["আমার নাম","My name"],
+        ["আমার লেখা","My writing"],
+        ["আমার শপ","My shop"],
+        ["আমার সম্পর্কে","About me"],
+        ["নাম ও পরিচয়","Name and intro"],
+        ["পণ্য পেজে","on the product page"],
+        ["আমি PHP শিখছি","I am learning PHP"],
+        ["আজ PHP শিখলাম","I learned PHP today"],
+        ["আমি শিখছি","I am learning"],
+        ["স্বাগতম ফিরে আসায়!","Welcome back!"],
+        ["স্বাগতম ফিরে আসায়","Welcome back"],
+        ["দয়া করে লগইন করুন","Please log in"],
+        ["লগইন করুন","Log in"],
+        ["লগআউট","Log out"],
+        ["স্বাগতম!","Welcome!"],
+        ["স্বাগতম,","Welcome,"],
+        ["স্বাগতম","Welcome"],
+        ["হ্যালো!","Hello!"],
+        ["হ্যালো","Hello"],
+        ["শক্তিশালী ✓","Strong ✓"],
+        ["আরো অপেক্ষা করো","Wait a bit more"],
+        ["ভোট দিতে পারবে","can vote"],
+        ["প্রাপ্তবয়স্ক","Adult"],
+        ["অপ্রাপ্তবয়স্ক","Not an adult"],
+        ["বদলে গেছি!","I have changed!"],
+        ["বদলে গেছি","I have changed"],
+        ["শেষেরটা গেল","the last one is gone"],
+        ["প্রথমটা গেল","the first one is gone"],
+        ["বদলে গেল!","it changed!"],
+        ["বদলে গেল","it changed"],
+        ["ডাকলেই চলবে","just call it and it runs"],
+        ["নতুন শিরোনাম","New heading"],
+        ["প্রথম সংস্করণ","First version"],
+        ["পোর্টফোলিও তৈরি","Portfolio ready"],
+        ["প্রজেক্টের নিয়ম:","Project rules:"],
+        ["ছোট শুরু","start small"],
+        ["আগে শেষ করা","finish first"],
+        ["তারপর সাজানো","then polish"],
+        ["GitHub রিপোতে:","In the GitHub repo:"],
+        ["GitHub রিপো Import","Import the GitHub repo"],
+        ["Vercel অটো-ডেপ্লয়","Vercel auto-deploy"],
+        ["ডেপ্লয় → লাইভ","Deploy → Live"],
+        ["লাইভ:","Live:"],
+        ["লাইভ! 🎉","Live! 🎉"],
+        ["লাইভ","Live"],
+        ["পেজের আসল অংশ","The main part of the page"],
+        ["আসল অংশ","the main part"],
+        ["নাম:","Name:"],
+        ["নাম দাও","Enter a name"],
+        ["খোঁজো…","Search…"],
+        ["ক্লিক করো","Click me"],
+        ["ক্লিক","Click"],
+        ["বাড়াও","increase"],
+        ["থিম বদলাও","Change the theme"],
+        ["রঙ বাছো","Pick a colour"],
+        ["আয়ত আঁকা","draw a rectangle"],
+        ["ঠিক আছে ✓","All good ✓"],
+        ["ঠিক আছে","Okay"],
+        ["ঠিক:","Correct:"],
+        ["ঠিক","correct"],
+        ["ভুল ইমেইল","Invalid email"],
+        ["ভুল:","Wrong:"],
+        ["ভুল","wrong"],
+        ["বানান ভুল — বাদ যাবে","spelling mistake — it will be dropped"],
+        ["এটা চলবে","this will work"],
+        ["দুঃখিত","Sorry"],
+        ["আবার চেষ্টা করো","Try again"],
+        ["দুটো আলাদা — মিলবে না","two separate ones — they will not match"],
+        ["কেউ পাবে না","nobody gets it"],
+        ["সবাই দেখতে পায়","everyone can see it"],
+        ["সবাই দেখতে পারে","everyone can see it"],
+        ["সবাই পাবে","everyone gets it"],
+        ["তবু পাঠায়","sends it anyway"],
+        ["হতে হবে","is required"],
+        ["হেডারে","in the header"],
+        ["টেমপ্লেটে","in the template"],
+        ["অন্য পেজেও","on other pages too"],
+        ["পড়া","reading"],
+        ["পরে লেখা","written later"],
+        ["ভেতরের","inner"],
+        ["ভেতরে","inside"],
+        ["কিন্তু","but"],
+        ["কাঠামো","structure"],
+        ["কার্ড","card"],
+        ["বাক্স","box"],
+        ["ঝুড়ি","basket"],
+        ["গেম","game"],
+        ["গোপন","secret"],
+        ["কোট","quote"],
+        ["সাজ","style"],
+        ["দাম","price"],
+        ["বার্তা","message"],
+        ["বাড়ি","home"],
+        ["মা","mother"],
+        ["এ কিছু দেখা যায় না","nothing is visible here"],
+        ["এ dark রেখে দিলে","if you keep it dark here"],
+        ["জানালার প্রস্থ","window width"],
+        ["বর্তমান ঠিকানা","current address"],
+        ["ঢাকার সময়","Dhaka time"],
+        ["থামাতে","to stop"],
+        ["আসবে","will come"],
+        ["যাবে","will go"],
+        ["লাগে না","not needed"],
+        ["পায় ✓","it does ✓"],
+        ["পাস","Pass"],
+        ["ফেল","Fail"],
+        ["জয়ী","winner"],
+        ["সেরা","best"],
+        ["স্বচ্ছ","transparent"],
+        ["কমেছে","decreased"],
+        ["বেড়েছে","increased"],
+        ["বদল","change"],
+        ["মোছা","delete"],
+        ["মোট:","Total:"],
+        ["মোট","Total"],
+        ["ধাপ","step"],
+        ["বছর।","years old."],
+        ["বছর","years"],
+        ["বয়স","age"],
+        ["নম্বর","Marks"],
+        ["নাম","Name"],
+        ["শিরোনাম","Heading"],
+        ["লেখা পুরো গাঢ়","text fully bold"],
+        ["লেখা","Text"],
+        ["লিংক","Link"],
+        ["যোগাযোগ","Contact"],
+        ["প্রজেক্ট","Projects"],
+        ["সম্পর্কে","About"],
+        ["ব্যবহার","usage"],
+        ["ভাগশেষ","remainder"],
+        ["শিখ","learn"],
+        ["শুক্র","Friday"],
+        ["সোমবার","Monday"],
+        ["ঢাকা","Dhaka"],
+        ["দিনাজপুর","Dinajpur"],
+        ["বাংলা","Bangla"],
+        ["ইমেইল","Email"],
+        ["পাসওয়ার্ড","Password"],
+        ["ছেলে","Male"],
+        ["ছাত্র","Student"],
+        ["শিক্ষক","Teacher"],
+        ["ডাক্তার","Doctor"],
+        ["রহিম","Rahim"],
+        ["করিম","Karim"],
+        ["সুমি","Sumi"],
+        ["বিষ্ণু","Bishnu"],
+        ["চাল","Rice"],
+        ["ডাল","Lentils"],
+        ["তেল","Oil"],
+        ["আম","Mango"],
+        ["কলা","Banana"],
+        ["লিচু","Lychee"],
+        ["কাঁঠাল","Jackfruit"],
+        ["খারাপ","bad"],
+        ["টাকা","taka"],
+        ["আমি","I"],
+        ["← বন্ধ আছে","← it is off"],
+        ["→ রহিম","→ Rahim"],
+        ["প্রতিবার নতুন হিসাব","recalculated every time"],
+        ["এর মধ্যে এলোমেলো সংখ্যা","a random number in between"],
+        ["দুটো আলাদা স্মৃতি","two separate memories"],
+        ["বন্ধ হলে ফোকাস আগের বাটনে ফেরে","when it closes, focus returns to the previous button"],
+        ["একই কম্পোনেন্টে","in the same component"],
+        ["ফোকাস ভেতরে যায়","focus moves inside"],
+        ["গাঢ় লেখা সাদা পেছনে","dark text on a white background"],
+        ["— সবাই বোঝে","— everyone understands it"],
+        ["React আবার আঁকে","React draws again"],
+        ["আমার নম্বর 01712","my number is 01712"],
+        ["আসল নাম হয়","the real name"],
+        ["টার্মিনালে:","in the terminal:"],
+        ["টার্মিনালে","in the terminal"],
+        ["কখনো নয়:","never:"],
+        ["কখনো নয়","never"],
+        ["হালকা ধূসর","pale grey"],
+        ["শুরু হবে।","will start."],
+        ["নব্বই","ninety"],
+        ["পঁচিশ","twenty-five"],
+        ["প্রতিবার","every time"],
+        ["মেনু","Menu"],
+        ["নতুন","new"],
+        ["হ্যাঁ","yes"],
+        ["বদলালে","when it changes"],
+        ["বদলায়","changes"],
+        ["বদলানো","to change"],
+        ["অংশ","part"],
+        ["অটো","auto"],
+        ["অনুচ্ছেদ","paragraph"],
+        ["অনুরোধ","request"],
+        ["অন্য","other"],
+        ["অপেক্ষা","wait"],
+        ["অ্যারো","arrow"],
+        ["আঁকা","drawn"],
+        ["আঁকে","draws"],
+        ["আইকন","icon"],
+        ["আকারের","of the size"],
+        ["আগামী","next"],
+        ["আগে","before"],
+        ["আগের","previous"],
+        ["আছে","is there"],
+        ["আজ","today"],
+        ["আনো","fetch"],
+        ["আবার","again"],
+        ["আমার","my"],
+        ["আয়ত","rectangle"],
+        ["আরেকটু","a little more"],
+        ["আরো","more"],
+        ["আলাদা","separate"],
+        ["আসল","real"],
+        ["আসা","coming"],
+        ["আসায়","on returning"],
+        ["উপর","on top of"],
+        ["উপরে","above"],
+        ["ঊর্ধ্বে","above"],
+        ["এ","this"],
+        ["এই","this"],
+        ["এক","one"],
+        ["একই","the same"],
+        ["একটা","one"],
+        ["একটি","one"],
+        ["একটু","a little"],
+        ["একমাত্র","the only"],
+        ["এটা","this"],
+        ["এটাই","this very one"],
+        ["এবং","and"],
+        ["এর","of"],
+        ["এলোমেলো","random"],
+        ["এসেছে","has come"],
+        ["ও","and"],
+        ["ওয়েব","web"],
+        ["কখনো","ever"],
+        ["কমা","comma"],
+        ["কম্পোনেন্ট","component"],
+        ["কম্পোনেন্টে","in the component"],
+        ["করা","doing"],
+        ["করুন","do"],
+        ["করে","by doing"],
+        ["করো","do"],
+        ["কাজ","work"],
+        ["কিছু","something"],
+        ["কুইজে","in the quiz"],
+        ["কেউ","anyone"],
+        ["কৌশল","trick"],
+        ["ক্লাস","class"],
+        ["ক্লাসের","of the class"],
+        ["খোঁজো","search"],
+        ["গাঢ়","dark"],
+        ["গুগলে","to Google"],
+        ["গেছি","I have become"],
+        ["গেছে","has gone"],
+        ["গেল","went"],
+        ["গোলাপ","rose"],
+        ["চলছে","is running"],
+        ["চলতি","current"],
+        ["চলবে","will run"],
+        ["চেয়েও","even more than"],
+        ["চেষ্টা","try"],
+        ["ছবি","image"],
+        ["ছাড়া","without"],
+        ["ছোট","small"],
+        ["জন্য","for"],
+        ["জমা","submit"],
+        ["জানালার","of the window"],
+        ["জানে","knows"],
+        ["জিতবে","will win"],
+        ["টুলটিপ","tooltip"],
+        ["টেবিল","table"],
+        ["টের","notice"],
+        ["ঠিকানা","address"],
+        ["ডাকলেই","as soon as called"],
+        ["ডুপ্লিকেট","duplicate"],
+        ["ডেটা","data"],
+        ["ডেটাবেস","database"],
+        ["ডেপ্লয়","deploy"],
+        ["ডেভেলপমেন্ট","development"],
+        ["ঢাকার","of Dhaka"],
+        ["তথ্য","info"],
+        ["তবু","still"],
+        ["তারপর","then"],
+        ["তালিকা","list"],
+        ["তিনবার","three times"],
+        ["তৈরি","ready"],
+        ["তোমার","your"],
+        ["থিম","theme"],
+        ["থেকে","from"],
+        ["দয়া","please"],
+        ["দাও","give"],
+        ["দিতে","to give"],
+        ["দিনের","of the day"],
+        ["দিয়ে","with"],
+        ["দিয়েও","even with"],
+        ["দিলে","if given"],
+        ["দুটো","two"],
+        ["দেখতে","to look"],
+        ["দেখা","seen"],
+        ["দ্বিগুণ","double"],
+        ["দ্বিতীয়","second"],
+        ["দ্রুত","fast"],
+        ["ধরন","type"],
+        ["ধূসর","grey"],
+        ["নয়","is not"],
+        ["না","no"],
+        ["নিজেই","itself"],
+        ["নিয়ম","rule"],
+        ["নির্দিষ্ট","specific"],
+        ["নোট","note"],
+        ["পণ্য","product"],
+        ["পরিচয়","identity"],
+        ["পরে","later"],
+        ["পর্দা","screen"],
+        ["পর্দায়","on screen"],
+        ["পাঠায়","sends"],
+        ["পাবে","will get"],
+        ["পায়","gets"],
+        ["পারবে","will be able"],
+        ["পারে","can"],
+        ["পুরো","whole"],
+        ["পেছনে","background"],
+        ["পেজ","page"],
+        ["পেজে","on the page"],
+        ["পেজেও","on the page too"],
+        ["পেজের","of the page"],
+        ["পোর্টফোলিও","portfolio"],
+        ["প্রজেক্টের","of the project"],
+        ["প্রতিটা","each"],
+        ["প্রতিদিন","every day"],
+        ["প্রথম","first"],
+        ["প্রথমটা","the first one"],
+        ["প্রথমবার","the first time"],
+        ["প্রস্থ","width"],
+        ["ফাঁক","space"],
+        ["ফাংশনে","in the function"],
+        ["ফাইল","file"],
+        ["ফাইলের","of the file"],
+        ["ফিরে","back"],
+        ["ফুল","flower"],
+        ["ফেরে","returns"],
+        ["ফোকাস","focus"],
+        ["বড়","big"],
+        ["বদলাও","change"],
+        ["বদলালেই","as soon as it changes"],
+        ["বদলে","changed"],
+        ["বন্ধ","closed"],
+        ["বর্তমান","current"],
+        ["বসানো","placed"],
+        ["বা","or"],
+        ["বাইরের","outer"],
+        ["বাছো","pick"],
+        ["বাটনে","on the button"],
+        ["বাড়তি","extra"],
+        ["বাড়ল","increased"],
+        ["বাদ","dropped"],
+        ["বানান","spelling"],
+        ["বার","times"],
+        ["বিশেষ","special"],
+        ["বিষয়বস্তু","content"],
+        ["বেশি","more"],
+        ["বোঝে","understands"],
+        ["ব্রাউজার","browser"],
+        ["ব্লগ","blog"],
+        ["ভাগ","division"],
+        ["ভারী","heavy"],
+        ["ভোট","vote"],
+        ["মধ্যে","inside"],
+        ["মনে","in mind"],
+        ["মাউস","mouse"],
+        ["মাঝারি","medium"],
+        ["মাত্র","only"],
+        ["মানেই","means"],
+        ["মিলবে","will match"],
+        ["মিলিসেকেন্ড","milliseconds"],
+        ["মূল","root"],
+        ["মোটই","in total"],
+        ["যাও","go"],
+        ["যায়","goes"],
+        ["যেকোনো","any"],
+        ["র","r"],
+        ["রঙ","colour"],
+        ["রঙিন","colourful"],
+        ["রাখো","keep"],
+        ["রিপো","repo"],
+        ["রিপোতে","in the repo"],
+        ["রীতি","way"],
+        ["রেখে","keeping"],
+        ["রেখেছে","has kept"],
+        ["লগইন","login"],
+        ["লাইনের","of the line"],
+        ["লাগা","taking"],
+        ["লাগে","takes"],
+        ["লাল","red"],
+        ["লিংকের","of the link"],
+        ["লিখুন","write"],
+        ["লেখায়","in the text"],
+        ["শক্তিশালী","strong"],
+        ["শপ","shop"],
+        ["শিখছি","I am learning"],
+        ["শিখলাম","I learned"],
+        ["শুক্রবার","Friday"],
+        ["শুধু","only"],
+        ["শুরু","start"],
+        ["শূন্য","zero"],
+        ["শেখার","of learning"],
+        ["শেষ","last"],
+        ["শেষেরটা","the last one"],
+        ["সংখ্যা","number"],
+        ["সংস্করণ","version"],
+        ["সন্তান","child"],
+        ["সব","all"],
+        ["সবচেয়ে","the most"],
+        ["সবসময়","always"],
+        ["সবাই","everyone"],
+        ["সবার","of everyone"],
+        ["সময়","time"],
+        ["সরানোর","to remove"],
+        ["সরাসরি","direct"],
+        ["সাজানো","arranged"],
+        ["সাদা","white"],
+        ["সার্ভার","server"],
+        ["সুযোগ","chance"],
+        ["সেকেন্ড","seconds"],
+        ["স্থির","stable"],
+        ["স্মৃতি","memory"],
+        ["হতে","to be"],
+        ["হবে","will be"],
+        ["হয়","is"],
+        ["হয়ে","having become"],
+        ["হলে","if it is"],
+        ["হলো","became"],
+        ["হালকা","pale"],
+        ["হিসাব","calculation"],
+        ["হয়","is"]
+      ];
+      function translateCodeEn(str){
+        var out = String(str);
+        var sortedPairs = CODE_EN.slice().sort(function(a, b){ return b[0].length - a[0].length; });
+        /* 1) whole phrases first (entries containing a space) — they are complete units */
+        sortedPairs.forEach(function(pair){
+          if (pair[0].indexOf(" ") !== -1) out = out.split(pair[0]).join(pair[1]);
+        });
+        /* 2) then whole Bengali words only — never inside a word, so nothing is half-replaced */
+        var wordMap = {};
+        CODE_EN.forEach(function(pair){ if (pair[0].indexOf(" ") === -1) wordMap[pair[0]] = pair[1]; });
+        out = out.replace(/[\u0980-\u09FF]+/g, function(tok){
+          if (wordMap[tok]) return wordMap[tok];
+          return tok.replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); });
+        });
+        out = out.replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); });
+        /* 3) safety net: transliterate any leftover Bengali letters to Latin script */
+        var TR = {"অ":"o","আ":"a","ই":"i","ঈ":"ee","উ":"u","ঊ":"oo","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou","ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"ph","ব":"b","ভ":"bh","ম":"m","য":"j","র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","া":"a","ি":"i","ী":"ee","ু":"u","ূ":"oo","ে":"e","ৈ":"oi","ো":"o","ৌ":"ou","ং":"ng","ঃ":":","ঁ":"","্":"","ৎ":"t","য়":"y","ড়":"r","ঢ়":"rh"};
+        out = out.replace(/[\u0980-\u09FF]/g, function(ch){ return TR[ch] !== undefined ? TR[ch] : ""; });
+        return out;
+      }
       var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
       function num(n){ if(LANG !== "bn") return String(n); return String(n).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; }); }
 
@@ -619,7 +1264,12 @@
         completedBtn:{bn:"✓ শেষ হয়েছে — বাতিল করতে চাপ দাও", en:"✓ Completed — tap to undo"},
         themeAuto:  {bn:"থিম: অটো", en:"Theme: Auto"},
         themeDay:   {bn:"থিম: দিন", en:"Theme: Day"},
-        themeNight: {bn:"থিম: রাত", en:"Theme: Night"}
+        themeNight: {bn:"থিম: রাত", en:"Theme: Night"},
+        share:      {bn:"লিংক কপি", en:"Copy link"},
+        shared:     {bn:"কপি হয়েছে ✓", en:"Link copied ✓"},
+        shareNote:  {bn:"এই পাঠের লিংক — বন্ধুকে পাঠালে সে সরাসরি এই পাঠেই আসবে।", en:"This lesson's link — send it to a friend and they land right on this lesson."},
+        exerciseLbl:{bn:"হাতে-কলমে অনুশীলন", en:"Hands-on exercise"},
+        tryInEditor:{bn:"নিজের এডিটরে (VS Code) ফাইল বানিয়ে কাজগুলো সত্যি সত্যি করে দেখো — শুধু পড়লে হবে না, লিখলেই শেখা পাকা হয়।", en:"Make a real file in your own editor (VS Code) and actually do the tasks — reading alone is not enough; writing is what makes it stick."}
       };
     </script>
     <script>
@@ -3043,6 +3693,7 @@
         return "";
       }
 
+      var _lastSidebarKey = "";
       function renderLesson(){
         var cat = CATS[cur.cat], les = cat.lessons[cur.lesson], step = les.steps[cur.step];
         var key = lessonKey(cur.cat, cur.lesson);
@@ -3056,7 +3707,7 @@
         });
 
         var rawCode = step.code;
-        if (LANG === "en") rawCode = rawCode.replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); });
+        if (LANG === "en") rawCode = translateCodeEn(rawCode);
         var codeHtml = esc(rawCode)
           .replace(/(\/\/[^\n]*|&lt;!--[^\n]*)/g, '<span class="cm">$1</span>');
 
@@ -3066,6 +3717,7 @@
           '<div class="crumb"><span class="tag" style="background:' + cat.color + '">' + esc(T(cat.name)) + '</span>'
           + '<span>' + esc(T(cat.tag)) + '</span></div>'
           + '<h1 class="lesson-title">' + esc(T(les.title)) + '</h1>'
+          + '<div class="lesson-share-row"><button class="share-btn small" id="lessonShareBtn" type="button">🔗 ' + esc(T(UI.share)) + '</button><span class="share-note">' + esc(T(UI.shareNote)) + '</span></div>' 
           + '<div class="step-meta">' + (LANG === "bn"
               ? num(les.steps.length) + "টি ধাপের মধ্যে ধাপ " + num(cur.step + 1)
               : "Step " + (cur.step + 1) + " of " + les.steps.length) + "</div>"
@@ -3120,13 +3772,45 @@
           renderLesson();
         });
 
+
+        /* share: copy this lesson's public link (canonical live site + lesson hash) */
+        function shareLesson(btn){
+          var url = "https://bangla-web-learning.vercel.app/" + lessonHash();
+          var doneShare = function(){
+            if (!btn) return;
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ " + esc(T(UI.shared));
+            setTimeout(function(){ btn.innerHTML = old; }, 1800);
+          };
+          if (navigator.share){
+            navigator.share({ title: document.title, url: url }).then(doneShare, function(){ copyShareUrl(url, doneShare); });
+          } else copyShareUrl(url, doneShare);
+        }
+        function copyShareUrl(url, doneShare){
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url).then(doneShare, function(){ fallbackShareCopy(url, doneShare); });
+          } else fallbackShareCopy(url, doneShare);
+        }
+        function fallbackShareCopy(url, doneShare){
+          var ta = document.createElement("textarea");
+          ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); doneShare(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        var lessonShareBtn = document.getElementById("lessonShareBtn");
+        if (lessonShareBtn) lessonShareBtn.addEventListener("click", function(){ shareLesson(lessonShareBtn); });
         syncHash();
         saveState();
         var stage = document.getElementById("stage");
+        /* performance: only the current lesson's demo is mounted — the previous
+           stage is discarded with main.innerHTML above, never kept alive. */
+        stage.innerHTML = "";
         var renderer = DEMOS[step.demo];
         if (renderer) renderer(stage, step.opts || {}, cat);
         attachTilt(main.querySelector(".stage-card"));
-        renderSidebar();
+        var sbKey = LANG + "|" + cur.cat + ":" + cur.lesson + "|" + Object.keys(completed).length + "|" + searchQuery;
+        if (sbKey !== _lastSidebarKey){ _lastSidebarKey = sbKey; renderSidebar(); }
         renderProgress();
       }
 
@@ -3158,12 +3842,21 @@
         var foot = document.getElementById("pageFoot");
         if (!foot) return;
         foot.innerHTML = "<div>" + esc(T(UI.foot)) + "</div>"
+          + '<div class="foot-cats">' + CATS.map(function(c, ci){
+              return '<button type="button" data-footcat="' + ci + '">' + esc(T(c.name)) + "</button>";
+            }).join("") + "</div>"
           + '<div class="foot-links">'
           + "<span>" + (LANG === "bn" ? "তৈরি করেছেন: বিষ্ণু কুন্ডু (Bishnu Kundu)" : "Created by Bishnu Kundu") + "</span>"
           + '<a href="https://github.com/bisnukundu/bangla-web-learning" target="_blank" rel="noopener">GitHub: bisnukundu/bangla-web-learning</a>'
           + '<a href="https://bangla-web-learning.vercel.app" target="_blank" rel="noopener">' + (LANG === "bn" ? "লাইভ সাইট: bangla-web-learning.vercel.app" : "Live site: bangla-web-learning.vercel.app") + "</a>"
           + "<span>© 2026 Bangla Web Learning Lab</span>"
-          + "</div>";
+          + "</div>"
+          + '<button type="button" class="to-top" id="toTopBtn">' + (LANG === "bn" ? "↑ উপরে যাও" : "↑ Back to top") + "</button>";
+        foot.querySelectorAll("[data-footcat]").forEach(function(btn){
+          btn.addEventListener("click", function(){ goToLesson(+btn.getAttribute("data-footcat"), 0); });
+        });
+        var tt = document.getElementById("toTopBtn");
+        if (tt) tt.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
       }
 
       function setLang(l){
@@ -3172,6 +3865,7 @@
         document.getElementById("langBn").setAttribute("aria-pressed", String(l === "bn"));
         document.getElementById("langEn").setAttribute("aria-pressed", String(l === "en"));
         document.getElementById("brandName").textContent = T(UI.brand);
+        var shl = document.getElementById("shareLbl"); if (shl) shl.textContent = T(UI.share);
         document.getElementById("heroTitle").innerHTML = T(UI.heroTitle);
         document.getElementById("heroSub").textContent = T(UI.heroSub);
         document.getElementById("heroCta").textContent = T(UI.heroCta);
@@ -3195,6 +3889,15 @@
         updateThemeBtn();
         renderAll();
       }
+      var toolbarShare = document.getElementById("shareBtn");
+      if (toolbarShare) toolbarShare.addEventListener("click", function(){
+        var url = "https://bangla-web-learning.vercel.app/" + lessonHash();
+        var lbl = document.getElementById("shareLbl");
+        var doneT = function(){ if (lbl){ var o = lbl.textContent; lbl.textContent = T(UI.shared); setTimeout(function(){ lbl.textContent = T(UI.share); }, 1800); } };
+        if (navigator.share) navigator.share({ title: document.title, url: url }).then(doneT, function(){
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(doneT, doneT); });
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(doneT, doneT);
+      });
       document.getElementById("langBn").addEventListener("click", function(){ setLang("bn"); });
       document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
 
@@ -3223,6 +3926,7 @@
       var sideSearchEl = document.getElementById("sideSearch");
       if (sideSearchEl) sideSearchEl.addEventListener("input", function(){
         searchQuery = sideSearchEl.value;
+        _lastSidebarKey = "__search__";
         renderSidebar();
         var asideEl = document.getElementById("sidebar");
         if (asideEl) asideEl.scrollTop = 0;
@@ -10936,6 +11640,462 @@
         }
         ]
       });
+    </script>
+
+
+    <script>
+      "use strict";
+      /* ================= P1/P2 ADDITIONS: useState deep-dive, TypeScript, Node/npm,
+           accessibility lessons, hands-on exercises for every category ================= */
+
+      /* ---- generic hands-on exercise demo: real tasks to do in your own editor ---- */
+      DEMOS.exercise = function(stage, opts){
+        var tasks = opts.tasks || [];
+        var doneMap = {};
+        function render(){
+          var doneN = Object.keys(doneMap).length;
+          var html = '<p class="ex-intro">' + esc(T(UI.tryInEditor)) + "</p>";
+          html += '<div class="cap-bar"><i style="width:' + (tasks.length ? Math.round(doneN / tasks.length * 100) : 0) + '%"></i></div>';
+          tasks.forEach(function(tk, i){
+            html += '<button type="button" class="ex-task' + (doneMap[i] ? " done" : "") + '" data-i="' + i + '"><span class="box">' + (doneMap[i] ? "✓" : "") + '</span><span>' + esc(T(tk.task)) + (tk.hint ? '<span class="ex-hint">' + esc(T(tk.hint)) + "</span>" : "") + "</span></button>";
+          });
+          html += '<div class="demo-note">' + num(doneN) + " / " + num(tasks.length) + " " + L("কাজ শেষ", "tasks done") + (doneN === tasks.length && tasks.length ? " — " + L("দারুণ! এবার কুইজে নিজেকে যাচাই করো। 🎉", "Great! Now check yourself with the quiz. 🎉") : "") + "</div>";
+          if (opts.starter) html += '<div class="ex-starter">' + esc(LANG === "en" ? translateCodeEn(opts.starter) : opts.starter) + "</div>";
+          stage.innerHTML = html;
+          stage.querySelectorAll(".ex-task").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var i = +btn.getAttribute("data-i");
+              if (doneMap[i]) delete doneMap[i]; else doneMap[i] = true;
+              render();
+            });
+          });
+        }
+        render();
+      };
+      function EX(taskBn, taskEn, hintBn, hintEn){
+        return { task:{bn:taskBn, en:taskEn}, hint: hintBn ? {bn:hintBn, en:hintEn} : null };
+      }
+      function exerciseLesson(catId, titleBn, titleEn, introBn, introEn, tasks, starter){
+        return { id: catId + "-exercise",
+          title:{bn:titleBn, en:titleEn},
+          steps:[{ demo:"exercise", opts:{tasks:tasks, starter:starter},
+            t:{bn:"নিজে হাতে করে দেখো", en:"Do it with your own hands"},
+            b:{bn:introBn, en:introEn},
+            code: starter || "// নিজের এডিটরে নতুন ফাইল বানিয়ে শুরু করো" }] };
+      }
+
+      /* ---- React useState deep-dive demo ---- */
+      DEMOS.usestateDeep = function(stage, opts){
+        var mode = opts.mode || "counter";
+        if (mode === "counter"){
+          var n = 0, renders = 1;
+          function render(){
+            stage.innerHTML = '<div class="state-vis"><div class="state-box"><div style="font-size:.85rem;color:var(--ink2)">useState</div><div class="sv">' + num(n) + '</div><div class="mono" style="font-size:.82rem">const [count, setCount] = useState(0)</div></div>'
+              + '<div style="text-align:center"><div style="font-size:1.6rem;font-weight:800">' + num(n) + '</div><div style="color:var(--ink2);font-size:.88rem">' + L("পর্দায় যা দেখা যাচ্ছে", "what the screen shows") + '</div><div style="color:var(--ink2);font-size:.85rem">' + L("re-render হয়েছে: ", "re-renders: ") + num(renders) + L(" বার", " times") + "</div></div></div>"
+              + '<div class="controls"><button type="button" class="ctl-btn primary" id="usPlus">' + L("setCount(count + 1)", "setCount(count + 1)") + '</button><button type="button" class="ctl-btn" id="usMinus">' + L("setCount(count − 1)", "setCount(count − 1)") + '</button><button type="button" class="ctl-btn" id="usWrong">' + L("count++ (ভুল উপায়)", "count++ (the wrong way)") + '</button><button type="button" class="ctl-btn" id="usReset">' + L("রিসেট", "Reset") + "</button></div>"
+              + '<div class="demo-note" id="usNote"></div>';
+            stage.querySelector("#usPlus").addEventListener("click", function(){ n++; renders++; render(); note(L("setCount ডাকলেই React আবার আঁকে — পর্দা আর state সবসময় মিলে যায়।", "Calling setCount makes React draw again — screen and state always match.")); });
+            stage.querySelector("#usMinus").addEventListener("click", function(){ n--; renders++; render(); note(L("মান কমলো, সঙ্গে সঙ্গে পর্দাও বদলালো — এটাই state-এর জাদু।", "The value dropped and the screen changed at once — that is the magic of state.")); });
+            stage.querySelector("#usReset").addEventListener("click", function(){ n = 0; renders++; render(); note(L("আবার useState(0)-এর শুরুর মানে ফিরে গেলে।", "Back to the starting value of useState(0).")); });
+            stage.querySelector("#usWrong").addEventListener("click", function(){ n++; var el = stage.querySelector("#usNote"); if (el) el.textContent = L("⚠ ভেতরে মান বদলেছে (" + "count = " + n + ") কিন্তু setCount ডাকা হয়নি বলে React আবার আঁকেনি — পর্দা পুরনোই রয়ে গেছে! এজন্যই সরাসরি বদলানো যায় না।", "⚠ The value changed inside (count = " + n + ") but setCount was never called, so React did not redraw — the screen stayed stale! That is why you never mutate state directly."); });
+            function note(msg){ var el = stage.querySelector("#usNote"); if (el) el.textContent = msg; }
+          }
+          render(); return;
+        }
+        if (mode === "toggle"){
+          var on = false, likes = 12, liked = false;
+          function render(){
+            stage.innerHTML = '<div style="display:grid;gap:14px;justify-items:center;text-align:center">'
+              + '<div style="font-size:2.2rem">' + (liked ? "❤️" : "🤍") + '</div>'
+              + '<div style="font-weight:700;font-size:1.15rem">' + num(likes) + " " + L("লাইক", "likes") + " · " + (on ? L("বিস্তারিত খোলা আছে", "details are open") : L("বিস্তারিত লুকানো", "details are hidden")) + "</div>"
+              + (on ? '<div class="result-panel" style="width:100%">' + L("একটা কম্পোনেন্টে একাধিক useState থাকতে পারে — প্রতিটা নিজের মান নিজে মনে রাখে।", "One component can hold many useState values — each remembers its own value.") + "</div>" : "")
+              + '<div class="controls" style="justify-content:center"><button type="button" class="ctl-btn primary" id="usLike">' + (liked ? L("লাইক তুলে নাও", "Unlike") : L("❤️ লাইক দাও", "❤️ Like")) + '</button><button type="button" class="ctl-btn" id="usToggle">' + (on ? L("বিস্তারিত লুকাও", "Hide details") : L("বিস্তারিত দেখাও", "Show details")) + "</button></div></div>";
+            stage.querySelector("#usLike").addEventListener("click", function(){ liked = !liked; likes += liked ? 1 : -1; render(); });
+            stage.querySelector("#usToggle").addEventListener("click", function(){ on = !on; render(); });
+          }
+          render(); return;
+        }
+        /* form mode: state holding text + an object */
+        var name = "", city = "ঢাকা";
+        function render(){
+          stage.innerHTML = '<div class="field"><label for="usName">' + L("তোমার নাম (state-তে আছে)", "Your name (held in state)") + '</label><input type="text" id="usName" value="' + esc(name) + '" placeholder="' + L("এখানে লেখো…", "Type here…") + '"></div>'
+            + '<div class="field"><label for="usCity">' + L("শহর", "City") + '</label><select id="usCity"><option' + (city === "ঢাকা" ? " selected" : "") + '>ঢাকা</option><option' + (city === "দিনাজপুর" ? " selected" : "") + '>দিনাজপুর</option><option' + (city === "চট্টগ্রাম" ? " selected" : "") + '>চট্টগ্রাম</option></select></div>'
+            + '<div class="result-panel">' + (name ? L("স্বাগতম, ", "Welcome, ") + esc(name) + L("! তুমি ", "! You picked ") + esc(city) + L(" বেছে নিয়েছো।", ".") : L("নাম লিখলেই এখানে সাথে সাথে দেখা যাবে — কারণ প্রতিটা অক্ষর state-তে যাচ্ছে।", "Type a name and it appears here at once — every letter goes into state.")) + "</div>"
+            + '<div class="demo-note mono">const [form, setForm] = useState({ name: "", city: "ঢাকা" })</div>';
+          var inp = stage.querySelector("#usName");
+          inp.addEventListener("input", function(){ name = inp.value; var pos = inp.selectionStart; render(); var ni = stage.querySelector("#usName"); ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (e) {} });
+          stage.querySelector("#usCity").addEventListener("change", function(e){ city = e.target.value; render(); });
+        }
+        render();
+      };
+
+      /* ---- TypeScript playground demo ---- */
+      DEMOS.tsdemo = function(stage, opts){
+        var mode = opts.mode || "types";
+        var SNIPS = {
+          types: [
+            { code:'let age: number = 25;', ok:true, msg:{bn:"✓ ঠিক — number-এ সংখ্যাই বসেছে।", en:"✓ Correct — a number went into a number."} },
+            { code:'let age: number = "পঁচিশ";', ok:false, msg:{bn:"✗ TypeScript এরর: string, number-এর জায়গায় বসতে পারে না — কোড চালানোর আগেই ধরা পড়লো!", en:"✗ TypeScript error: a string cannot go where a number belongs — caught before the code even runs!"} },
+            { code:'let name: string = "রহিম";', ok:true, msg:{bn:"✓ ঠিক — string-এ লেখাই বসেছে।", en:"✓ Correct — text went into a string."} },
+            { code:'let ok: boolean = "হ্যাঁ";', ok:false, msg:{bn:"✗ এরর: boolean মানে শুধু true/false — লেখা বসবে না।", en:"✗ Error: a boolean means only true/false — text will not fit."} }
+          ],
+          iface: [
+            { code:'const user: User = { name: "রহিম", age: 15 };', ok:true, msg:{bn:"✓ interface User-এর সব ঘর পূরণ হয়েছে।", en:"✓ Every field of the User interface is filled."} },
+            { code:'const user: User = { name: "রহিম" };', ok:false, msg:{bn:"✗ এরর: age ঘরটা নেই — interface যা চেয়েছে, সব দিতেই হবে।", en:"✗ Error: the age field is missing — an interface demands everything it declares."} },
+            { code:'function greet(u: User): string {\n  return "স্বাগতম, " + u.name;\n}', ok:true, msg:{bn:"✓ ফাংশনের ইনপুট আর রিটার্ন — দুটোরই type লেখা আছে।", en:"✓ Both the function's input and its return have types written."} }
+          ],
+          generic: [
+            { code:'let marks: number[] = [85, 90, 78];', ok:true, msg:{bn:"✓ number[] মানে শুধু সংখ্যার অ্যারে।", en:"✓ number[] means an array of numbers only."} },
+            { code:'let marks: number[] = [85, "নব্বই"];', ok:false, msg:{bn:"✗ এরর: অ্যারের ভেতরে লেখা ঢুকে গেছে — TypeScript আটকে দিলো।", en:"✗ Error: text slipped into the array — TypeScript stopped it."} },
+            { code:'function first<T>(arr: T[]): T {\n  return arr[0];\n}', ok:true, msg:{bn:"✓ Generic <T>: একই ফাংশন যেকোনো type-এর অ্যারেতে চলে, তবু type-নিরাপদ।", en:"✓ Generic <T>: one function works on any array type, yet stays type-safe."} }
+          ]
+        };
+        var list = SNIPS[mode] || SNIPS.types;
+        var idx = 0;
+        function render(){
+          var it = list[idx];
+          stage.innerHTML = '<div class="data-panel" style="white-space:pre-wrap">' + esc(LANG === "en" ? translateCodeEn(it.code) : it.code) + "</div>"
+            + '<div class="result-panel" style="margin-top:12px;' + (it.ok ? "" : "background:#fbe7e4;color:#8c2f26") + '">' + esc(T(it.msg)) + "</div>"
+            + '<div class="controls"><span class="ctl-label">' + L("উদাহরণ:", "Example:") + "</span><span id=\"tsBtns\">" + list.map(function(x, i){ return ctlBtn(num(i + 1), i === idx); }).join("") + "</span></div>";
+          stage.querySelectorAll("#tsBtns .ctl-btn").forEach(function(btn, i){
+            btn.addEventListener("click", function(){ idx = i; render(); });
+          });
+        }
+        render();
+      };
+
+      /* ---- Node / npm terminal demo ---- */
+      DEMOS.nodedemo = function(stage, opts){
+        var mode = opts.mode || "node";
+        var SETS = {
+          node: [
+            ["node --version", "v20.11.0 — " + L("Node.js বসানো আছে ✓", "Node.js is installed ✓")],
+            ["node hello.js", L("হ্যালো! — hello.js ফাইলের console.log চললো, ব্রাউজার ছাড়াই।", "Hello! — hello.js's console.log ran, with no browser at all.")],
+            ["node -e \"console.log(2 + 3)\"", "5 — " + L("এক লাইনের হিসাবও সরাসরি চলে।", "even a one-line calculation runs directly.")]
+          ],
+          npm: [
+            ["npm init -y", "package.json " + L("তৈরি হলো — প্রজেক্টের পরিচয়পত্র।", "created — the project's identity card.")],
+            ["npm install lodash", "added 1 package — node_modules " + L("ফোল্ডারে প্যাকেজ নেমে এলো।", "folder received the package.")],
+            ["npm run dev", L("ডেভ সার্ভার চালু: http://localhost:5173 — বদলালেই পেজ নিজে থেকে রিফ্রেশ।", "Dev server running: http://localhost:5173 — the page refreshes itself on every change.")]
+          ],
+          pkg: [
+            ["\"scripts\": { \"dev\": \"vite\" }", L("npm run dev লিখলেই vite চলবে — লম্বা কমান্ড মনে রাখতে হয় না।", "Typing npm run dev runs vite — no long command to memorise.")],
+            ["\"dependencies\": { \"react\": \"^19.0.0\" }", L("এই প্রজেক্টের চলতে যা যা লাগে, তার তালিকা — অন্য কেউ npm install দিলেই সব নেমে আসে।", "The list of everything this project needs to run — anyone typing npm install gets it all.")],
+            ["node_modules/ (git-এ ওঠে না)", L("প্যাকেজগুলো ভারী, তাই GitHub-এ ওঠে না — package.json দেখেই আবার নামানো যায়।", "Packages are heavy, so they never go to GitHub — package.json alone can bring them back.")]
+          ]
+        };
+        var lines = SETS[mode] || SETS.node;
+        var shown = 0;
+        stage.innerHTML = '<div class="term" id="ndTerm"></div><div class="controls"><button type="button" class="ctl-btn primary" id="ndNext"></button><button type="button" class="ctl-btn" id="ndReset">' + L("আবার শুরু", "Start again") + "</button></div>";
+        function render(){
+          var html = "";
+          for (var i = 0; i < shown; i++) html += '<div><span class="cmd">$ ' + esc(lines[i][0]) + "</span></div><div>" + esc(lines[i][1]) + "</div>";
+          stage.querySelector("#ndTerm").innerHTML = html || '<span style="opacity:.65">' + L("টার্মিনাল তৈরি — একটা একটা করে কমান্ড চালাও।", "Terminal ready — run the commands one by one.") + "</span>";
+          var b = stage.querySelector("#ndNext");
+          b.textContent = shown >= lines.length ? L("সব কমান্ড শেষ ✓", "All commands done ✓") : L("পরের কমান্ড চালাও →", "Run the next command →");
+          b.disabled = shown >= lines.length;
+        }
+        stage.querySelector("#ndNext").addEventListener("click", function(){ if (shown < lines.length){ shown++; render(); } });
+        stage.querySelector("#ndReset").addEventListener("click", function(){ shown = 0; render(); });
+        render();
+      };
+
+      /* ---- Accessibility demos ---- */
+      DEMOS.a11yhtml = function(stage, opts){
+        var mode = opts.mode || "label";
+        if (mode === "label"){
+          var good = false;
+          function render(){
+            stage.innerHTML = '<div class="a11y-stage">'
+              + (good
+                ? '<div class="field"><label for="aName">' + L("তোমার নাম", "Your name") + '</label><input type="text" id="aName" placeholder="' + L("নাম লেখো", "Type your name") + '"></div>'
+                : '<div class="field"><span style="font-weight:600">' + L("তোমার নাম", "Your name") + '</span><input type="text" placeholder="' + L("নাম লেখো", "Type your name") + '"></div>')
+              + '<div class="sr-announce">🔊 ' + L("স্ক্রিন রিডার বলবে: ", "The screen reader says: ") + (good ? L("“এডিট টেক্সট: তোমার নাম” — লেবেল শুনেই বোঝা যাবে কোথায় কী লিখতে হবে।", "“Edit text: Your name” — hearing the label tells you exactly what to type.") : L("“এডিট টেক্সট” — শুধু এটুকুই! লেবেল না থাকায় অন্ধ ব্যবহারকারী জানেন না এখানে কী লিখতে হবে।", "“Edit text” — that is all! With no label, a blind user has no idea what belongs here.")) + "</div></div>"
+              + '<div class="controls"><button type="button" class="ctl-btn" id="aTgl" aria-pressed="' + good + '">' + (good ? L("label ছাড়া দেখাও", "Show without a label") : L("label যোগ করো", "Add the label")) + "</button></div>";
+            stage.querySelector("#aTgl").addEventListener("click", function(){ good = !good; render(); });
+          }
+          render(); return;
+        }
+        if (mode === "alt"){
+          var withAlt = true;
+          stage.innerHTML = '<div class="a11y-stage" style="text-align:center"><div style="font-size:3rem" role="img" aria-label="rose">🌹</div>'
+            + '<div class="sr-announce">🔊 ' + L("স্ক্রিন রিডার বলবে: ", "The screen reader says: ") + '<span id="altSay"></span></div></div>'
+            + '<div class="controls"><span class="ctl-label">alt:</span><span id="altBtns">' + ctlBtn('alt="একটি লাল গোলাপ ফুল"', true) + ctlBtn('alt="" (সাজসজ্জার ছবি)', false) + ctlBtn(L("alt নেই", "no alt"), false) + "</span></div>";
+          var say = stage.querySelector("#altSay");
+          function setSay(i){
+            say.textContent = [L("“ছবি: একটি লাল গোলাপ ফুল” ✓", "“Image: a red rose” ✓"), L("(কিছু বলবে না — সাজসজ্জার ছবি ইচ্ছে করেই এড়িয়ে যাবে) ✓", "(says nothing — decorative images are skipped on purpose) ✓"), L("“ছবি: IMG_2041.jpg” ✗ — ফাইলের নাম শুনে কিছুই বোঝা যায় না!", "“Image: IMG_2041.jpg” ✗ — a file name tells you nothing!")][i];
+          }
+          setSay(0);
+          stage.querySelectorAll("#altBtns .ctl-btn").forEach(function(btn, i){ btn.addEventListener("click", function(){ pressGroup(stage.querySelector("#altBtns"), btn); setSay(i); }); });
+          return;
+        }
+        /* aria mode */
+        var expanded = false;
+        function render(){
+          stage.innerHTML = '<div class="a11y-stage"><button type="button" class="ctl-btn" id="ariaBtn" aria-expanded="' + expanded + '">' + L("মেনু ", "Menu ") + (expanded ? "▾" : "▸") + '</button>'
+            + (expanded ? '<div style="margin-top:10px;display:grid;gap:6px"><span>· ' + L("বাড়ি", "Home") + "</span><span>· " + L("পাঠসমূহ", "Lessons") + "</span><span>· " + L("যোগাযোগ", "Contact") + "</span></div>" : "")
+            + '<div class="sr-announce">🔊 ' + L("স্ক্রিন রিডার বলবে: ", "The screen reader says: ") + L("“বাটন: মেনু, ", "“Button: Menu, ") + (expanded ? L("খোলা আছে” — aria-expanded অবস্থাটা জানিয়ে দেয়।", "expanded” — aria-expanded announces the state.") : L("বন্ধ আছে” — চোখে না দেখলেও অবস্থা জানা যায়।", "collapsed” — the state is known without seeing it.")) + "</div></div>";
+          stage.querySelector("#ariaBtn").addEventListener("click", function(){ expanded = !expanded; render(); });
+        }
+        render();
+      };
+      DEMOS.a11ycss = function(stage, opts){
+        var mode = opts.mode || "contrast";
+        if (mode === "contrast"){
+          var pairs = [
+            { fg:"#9aa5a0", bg:"#ffffff", ratio:"2.4 : 1", ok:false },
+            { fg:"#46564e", bg:"#ffffff", ratio:"7.4 : 1", ok:true },
+            { fg:"#ffffff", bg:"#0b7a5c", ratio:"5.1 : 1", ok:true },
+            { fg:"#ffd479", bg:"#ffffff", ratio:"1.4 : 1", ok:false }
+          ];
+          var idx = 1;
+          function render(){
+            var pr = pairs[idx];
+            stage.innerHTML = '<div style="text-align:center"><span class="contrast-chip" style="color:' + pr.fg + ";background:" + pr.bg + '">' + L("এই লেখাটা পড়তে পারছো?", "Can you read this text?") + "</span></div>"
+              + '<div class="result-panel" style="margin-top:12px">' + L("কনট্রাস্ট অনুপাত: ", "Contrast ratio: ") + "<strong>" + pr.ratio + "</strong> — " + (pr.ok ? L("✓ WCAG AA পাস (কমপক্ষে 4.5:1 লাগে)।", "✓ Passes WCAG AA (needs at least 4.5:1).") : L("✗ ফেল — হালকা ধূসর লেখা সুন্দর লাগলেও অনেকে পড়তে পারে না।", "✗ Fails — pale grey text may look pretty, but many people cannot read it.")) + "</div>"
+              + '<div class="controls"><span class="ctl-label">' + L("জুটি:", "Pair:") + '</span><span id="ccBtns">' + pairs.map(function(x, i){ return ctlBtn(num(i + 1), i === idx); }).join("") + "</span></div>";
+            stage.querySelectorAll("#ccBtns .ctl-btn").forEach(function(btn, i){ btn.addEventListener("click", function(){ idx = i; render(); }); });
+          }
+          render(); return;
+        }
+        if (mode === "focus"){
+          stage.innerHTML = '<p style="margin-top:0">' + L("কিবোর্ডে Tab চাপ দিয়ে বাটনগুলো ঘুরে দেখো — যেটায় ফোকাস, তার চারপাশে স্পষ্ট রিং দেখা যাবে। এই রিংটাই কিবোর্ড-ব্যবহারকারীর চোখ। outline: none দিয়ে এটা মুছে ফেলা মারাত্মক ভুল!", "Press Tab on your keyboard and move through the buttons — the one in focus gets a clear ring. That ring is the keyboard user's eyes. Removing it with outline: none is a serious mistake!") + '</p><div class="kbd-focus-demo"><button type="button">' + L("বাড়ি", "Home") + '</button><button type="button">' + L("পাঠ", "Lessons") + '</button><button type="button">' + L("কুইজ", "Quiz") + '</button><button type="button">' + L("লগইন", "Log in") + "</button></div>"
+            + '<div class="demo-note mono">:focus-visible { outline: 3px solid var(--accent); }</div>';
+          return;
+        }
+        /* motion mode */
+        var calm = false;
+        function render(){
+          stage.innerHTML = '<div class="anim-track"><div class="anim-ball" id="aBall">●</div></div>'
+            + '<div class="controls"><span class="ctl-label">prefers-reduced-motion:</span><button type="button" class="ctl-btn" id="aCalm" aria-pressed="' + calm + '">' + (calm ? L("চালু — গতি থেমেছে", "On — motion stopped") : L("বন্ধ — বল লাফাচ্ছে", "Off — the ball is bouncing")) + "</button></div>"
+            + '<div class="demo-note">' + (calm ? L("যাদের মাথা ঘোরে বা মোশন-সিকনেস আছে, তাদের ব্রাউজার এই সেটিং পাঠায় — সাইটের উচিত গতি কমিয়ে দেওয়া। এই সাইট নিজেও এটা মানে।", "People prone to dizziness or motion sickness send this setting from their browser — a site should calm its motion down. This site honours it too.") : L("অ্যানিমেশন মজার, কিন্তু সবার জন্য নয় — পাশের বাটনে সেটিংটা চালু করে দেখো।", "Animation is fun, but not for everyone — turn the setting on with the button.")) + "</div>";
+          var ball = stage.querySelector("#aBall");
+          ball.style.animation = calm ? "none" : "lab-bounce 1.1s ease-in-out infinite";
+          stage.querySelector("#aCalm").addEventListener("click", function(){ calm = !calm; render(); });
+        }
+        render();
+      };
+      DEMOS.a11yjs = function(stage, opts){
+        var mode = opts.mode || "focusmgmt";
+        if (mode === "skip"){
+          stage.innerHTML = '<div class="a11y-stage"><a href="#aMain" style="font-weight:700;color:var(--accent)">' + L("সরাসরি আসল লেখায় যাও (Skip link)", "Skip straight to the main content") + '</a><nav style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap"><span>মেনু ১</span><span>মেনু ২</span><span>মেনু ৩</span><span>মেনু ৪</span><span>মেনু ৫</span></nav><div id="aMain" tabindex="-1" style="border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)">' + L("আসল লেখা এখানে। Skip link না থাকলে কিবোর্ড-ব্যবহারকারীকে প্রতিটা পেজে পাঁচটা মেনু Tab করে পার হতে হয়!", "The main content is here. Without a skip link, a keyboard user must Tab through five menu items on every single page!") + "</div></div>";
+          return;
+        }
+        /* dialog focus management */
+        var open = false;
+        function render(){
+          stage.innerHTML = '<div class="a11y-stage">' + (open
+            ? '<div role="dialog" aria-modal="true" aria-label="confirm" style="border:2px solid var(--accent);border-radius:12px;padding:16px;background:var(--surface)"><strong>' + L("মুছে ফেলতে চাও?", "Delete this?") + '</strong><p style="margin:6px 0 12px">' + L("ডায়ালগ খুললেই ফোকাস ভেতরে চলে এসেছে, আর Esc চাপলে বন্ধ হয়ে ফোকাস আগের বাটনে ফিরে যাবে।", "When the dialog opened, focus moved inside it — and pressing Esc closes it and returns focus to the button before.") + '</p><div style="display:flex;gap:8px"><button type="button" class="ctl-btn danger" id="aDel">' + L("মুছে ফেলো", "Delete") + '</button><button type="button" class="ctl-btn" id="aCancel">' + L("বাতিল", "Cancel") + "</button></div></div>"
+            : '<button type="button" class="ctl-btn danger" id="aOpen">' + L("মুছে ফেলার ডায়ালগ খোলো", "Open the delete dialog") + "</button>")
+            + "</div>";
+          var op = stage.querySelector("#aOpen");
+          if (op) op.addEventListener("click", function(){ open = true; render(); var d = stage.querySelector("#aDel"); if (d) d.focus(); });
+          var ca = stage.querySelector("#aCancel"), de = stage.querySelector("#aDel");
+          function close(){ open = false; render(); var o2 = stage.querySelector("#aOpen"); if (o2) o2.focus(); }
+          if (ca) ca.addEventListener("click", close);
+          if (de) de.addEventListener("click", close);
+        }
+        render();
+      };
+
+      /* ---- new lessons: React useState (standalone) ---- */
+      catById("react").lessons.push({
+        id:"react-usestate",
+        title:{bn:"useState গভীরভাবে: React-এর স্মৃতি", en:"useState in depth: React's memory"},
+        steps:[
+          { demo:"usestateDeep", opts:{mode:"counter"},
+            t:{bn:"setCount ছাড়া পর্দা বদলায় না", en:"Without setCount, the screen never changes"},
+            b:{bn:"useState দুটো জিনিস দেয়: বর্তমান মান (count) আর মান বদলানোর একমাত্র বৈধ উপায় (setCount)। সরাসরি count++ করলে ভেতরে মান বদলায়, কিন্তু React টের পায় না — পর্দা পুরনোই থাকে। উপরে ভুল বাটনটা চেপে নিজে দেখো, তারপর ঠিক বাটনগুলো দিয়ে গোনো। re-render গুনতিটা খেয়াল করো — প্রতিবার setCount মানেই একবার নতুন করে আঁকা।",
+               en:"useState gives you two things: the current value (count) and the only valid way to change it (setCount). Doing count++ directly changes the value inside, but React never notices — the screen stays stale. Press the wrong button above and see for yourself, then count with the right ones. Watch the re-render counter — every setCount means one fresh draw."},
+            code:"const [count, setCount] = useState(0);\n// ✓ setCount(count + 1) → React আবার আঁকে\n// ✗ count++ → React টের পায় না" },
+          { demo:"usestateDeep", opts:{mode:"toggle"},
+            t:{bn:"এক কম্পোনেন্টে অনেকগুলো useState", en:"Many useState values in one component"},
+            b:{bn:"লাইকের জন্য একটা state, বিস্তারিত খোলা/বন্ধের জন্য আরেকটা — যত দরকার তত useState ডাকা যায়, প্রতিটা নিজের মান আলাদা করে মনে রাখে। তবে নিয়ম একটাই: hooks সবসময় কম্পোনেন্টের সবার উপরে, একই ক্রমে ডাকতে হয় — শর্তের (if) ভেতরে কখনো নয়। উপরে দুটো state একসাথে চালিয়ে দেখো।",
+               en:"One state for the like, another for open/closed details — you can call useState as many times as you need, and each remembers its own value separately. But there is one rule: hooks always go at the very top of the component, in the same order — never inside a condition (if). Run both states together above."},
+            code:"const [liked, setLiked] = useState(false);\nconst [open, setOpen] = useState(false);\n// দুটো আলাদা স্মৃতি, একই কম্পোনেন্টে" },
+          { demo:"usestateDeep", opts:{mode:"form"},
+            t:{bn:"ফর্মের state: লেখা আর অবজেক্ট", en:"Form state: text and objects"},
+            b:{bn:"ইনপুটের লেখা state-তে রাখলে প্রতিটা অক্ষর সাথে সাথে বাকি পেজে ব্যবহার করা যায় — একেই বলে controlled input। অনেক ঘরের ফর্মে একটা অবজেক্ট state-ই যথেষ্ট: setForm({ ...form, name: value }) — আগের সব রেখে শুধু একটা ঘর বদলানো। উপরে নাম লিখে আর শহর বেছে দেখো।",
+               en:"Keeping an input's text in state means every letter is instantly usable across the page — that is a controlled input. For a many-field form, one object state is enough: setForm({ ...form, name: value }) — keep everything, change just one field. Type a name and pick a city above."},
+            code:'const [form, setForm] = useState({ name: "", city: "ঢাকা" });\nconst change = e => setForm({\n  ...form, [e.target.name]: e.target.value\n});' }
+        ]
+      });
+
+      /* ---- new lessons: TypeScript + Node/npm (in the JavaScript category) ---- */
+      catById("js").lessons.push({
+        id:"js-typescript",
+        title:{bn:"TypeScript পরিচিতি: type-সহ JavaScript", en:"TypeScript intro: JavaScript with types"},
+        steps:[
+          { demo:"tsdemo", opts:{mode:"types"},
+            t:{bn:"Type লেখা মানে ভুল আগে ধরা", en:"Writing types means catching mistakes early"},
+            b:{bn:"TypeScript হলো JavaScript-এর উপর type-এর পোশাক: কোন ভেরিয়েবলে কী ধরনের মান যাবে, আগে থেকে লিখে দেওয়া হয়। ভুল ধরনের মান বসালেই কোড চালানোর আগেই এডিটর লাল দাগ দিয়ে দেয় — ব্রাউজারে গিয়ে ভাঙার অপেক্ষা করতে হয় না। উপরে উদাহরণগুলো ঘুরিয়ে দেখো কোনটা পাস, কোনটা এরর। শেষে TypeScript আবার সাধারণ JavaScript-এ বদলে (compile) ব্রাউজারে চলে।",
+               en:"TypeScript is JavaScript wearing a coat of types: you write in advance what kind of value each variable may hold. Put the wrong kind in and the editor underlines it in red before the code ever runs — no waiting for it to break in the browser. Cycle through the examples above to see which pass and which error. In the end TypeScript compiles back down to plain JavaScript for the browser."},
+            code:'let age: number = 25;\nlet name: string = "রহিম";\nlet age2: number = "পঁচিশ"; // ✗ এরর!' },
+          { demo:"tsdemo", opts:{mode:"iface"},
+            t:{bn:"interface: অবজেক্টের আকৃতি ঠিক করা", en:"interface: fixing an object's shape"},
+            b:{bn:"interface দিয়ে বলে দেওয়া যায় একটা অবজেক্টে ঠিক কোন কোন ঘর থাকতেই হবে আর সেগুলোর type কী। ঘর কম পড়লেই এরর — বানান ভুল বা ঘর ভুলে যাওয়ার ভুলগুলো তাই শুরুতেই ধরা পড়ে। বড় প্রজেক্টে, বিশেষ করে React-এ props-এর আকৃতি ঠিক রাখতে interface প্রতিদিনের কাজ। উপরে মিলিয়ে দেখো।",
+               en:"An interface declares exactly which fields an object must have and what type each one is. Miss a field and you get an error — so typos and forgotten fields are caught at the very start. In big projects, especially for React props, interfaces are everyday work. Match them up above."},
+            code:'interface User {\n  name: string;\n  age: number;\n}\nconst user: User = { name: "রহিম", age: 15 };' },
+          { demo:"tsdemo", opts:{mode:"generic"},
+            t:{bn:"অ্যারের type আর Generic-এর ঝলক", en:"Array types and a glimpse of generics"},
+            b:{bn:"number[] মানে শুধু সংখ্যার অ্যারে — ভুল করে লেখা ঢুকলেই এরর। আর Generic (<T>) হলো type-এর জন্য প্লেসহোল্ডার: একটা ফাংশন যেকোনো ধরনের ডেটায় চলবে, তবু শেষ পর্যন্ত type-নিরাপদ থাকবে। TypeScript শেখার পরের ধাপ: React-এ .tsx ফাইলে props-এর interface লেখা অনুশীলন করো। উপরে দুটোই চেখে দেখো।",
+               en:"number[] means an array of numbers only — slip text in and you get an error. A generic (<T>) is a placeholder for a type: one function works on any kind of data yet stays type-safe to the end. Your next step after this intro: practise writing prop interfaces in React .tsx files. Taste both above."},
+            code:'let marks: number[] = [85, 90, 78];\nfunction first<T>(arr: T[]): T {\n  return arr[0];\n}' }
+        ]
+      });
+      catById("js").lessons.push({
+        id:"js-node",
+        title:{bn:"Node.js ও npm পরিচিতি: ব্রাউজারের বাইরে JS", en:"Node.js & npm intro: JS outside the browser"},
+        steps:[
+          { demo:"nodedemo", opts:{mode:"node"},
+            t:{bn:"Node.js: JavaScript এখন কম্পিউটারেও চলে", en:"Node.js: JavaScript now runs on your computer too"},
+            b:{bn:"Node.js হলো ব্রাউজারের বাইরে JavaScript চালানোর ইঞ্জিন — নিজের কম্পিউটারে বা সার্ভারে। node hello.js লিখলেই ফাইলটা চলে, ফাইল পড়া-লেখা, সার্ভার বানানো — সবই JavaScript দিয়ে। React/Vue-র ডেভ সার্ভার, বিল্ড টুল — সবকিছুর নিচে এই Node-ই বসে আছে। উপরে টার্মিনালে কমান্ডগুলো চালাও।",
+               en:"Node.js is the engine that runs JavaScript outside the browser — on your own computer or a server. Type node hello.js and the file runs: reading and writing files, building servers, all in JavaScript. The React/Vue dev server and every build tool sit on top of Node. Run the commands in the terminal above."},
+            code:'// hello.js\nconsole.log("হ্যালো!");\n// টার্মিনালে: node hello.js' },
+          { demo:"nodedemo", opts:{mode:"npm"},
+            t:{bn:"npm: প্যাকেজ আনা আর ডেভ সার্ভার", en:"npm: fetching packages and the dev server"},
+            b:{bn:"npm হলো Node-এর প্যাকেজ ম্যানেজার — অন্যের বানানো তৈরি লাইব্রেরি (যেমন React নিজেই) এক কমান্ডে প্রজেক্টে নামিয়ে আনে। npm init দিয়ে প্রজেক্ট শুরু, npm install দিয়ে প্যাকেজ আনা, npm run dev দিয়ে ডেভ সার্ভার চালু — এই তিনটে কমান্ডেই প্রতিদিনের কাজের বেশিরভাগ। উপরে একটা একটা করে চালাও।",
+               en:"npm is Node's package manager — it downloads ready-made libraries others built (React itself included) into your project with one command. npm init starts a project, npm install fetches a package, npm run dev starts the dev server — most daily work is these three commands. Run them one by one above."},
+            code:"npm init -y\nnpm install react\nnpm run dev" },
+          { demo:"nodedemo", opts:{mode:"pkg"},
+            t:{bn:"package.json: প্রজেক্টের পরিচয়পত্র", en:"package.json: the project's identity card"},
+            b:{bn:"প্রতিটা Node প্রজেক্টের মূলে থাকে package.json — নাম, স্ক্রিপ্ট আর কোন কোন প্যাকেজ লাগবে (dependencies) তার তালিকা। এই ফাইলটা থাকলেই যেকোনো কম্পিউটারে npm install লিখে পুরো প্রজেক্ট আবার দাঁড় করানো যায়; ভারী node_modules ফোল্ডারটা তাই GitHub-এ ওঠে না। উপরে ঘরগুলো চিনে নাও।",
+               en:"At the root of every Node project sits package.json — the name, the scripts, and the list of packages it needs (dependencies). With this one file, npm install on any computer rebuilds the whole project; that is why the heavy node_modules folder never goes to GitHub. Get to know its parts above."},
+            code:'{\n  "scripts": { "dev": "vite" },\n  "dependencies": { "react": "^19.0.0" }\n}' }
+        ]
+      });
+
+      /* ---- new lessons: accessibility across HTML, CSS and JavaScript ---- */
+      catById("html").lessons.push({
+        id:"html-a11y",
+        title:{bn:"অ্যাক্সেসিবিলিটি (HTML): সবার জন্য পেজ", en:"Accessibility (HTML): a page for everyone"},
+        steps:[
+          { demo:"a11yhtml", opts:{mode:"label"},
+            t:{bn:"label: ফর্মের ঘরের নাম", en:"label: naming a form field"},
+            b:{bn:"যাঁরা চোখে দেখতে পান না, তাঁরা স্ক্রিন রিডার দিয়ে পেজ শোনেন। ইনপুটের সঙ্গে <label for> জুড়ে দিলে রিডার ঘরটার নাম বলে দেয় — না দিলে শুধু 'এডিট টেক্সট' শোনা যায়, কী লিখতে হবে বোঝার উপায় নেই। লেবেলে চাপ দিলে ইনপুটে ফোকাস যাওয়াটাও বাড়তি সুবিধা। উপরে চালু-বন্ধ করে রিডারের ঘোষণা শোনো (পড়ো)।",
+               en:"People who cannot see listen to a page through a screen reader. Tie a <label for> to an input and the reader announces the field's name — without it, all they hear is 'edit text', with no way to know what belongs there. Clicking the label focusing the input is a bonus. Toggle it above and read what the reader announces."},
+            code:'<label for="nm">তোমার নাম</label>\n<input id="nm" type="text">' },
+          { demo:"a11yhtml", opts:{mode:"alt"},
+            t:{bn:"ছবির alt: চোখে না দেখলে কী শুনবে?", en:"Image alt: what is heard when it cannot be seen?"},
+            b:{bn:"ছবি লোড না হলে বা স্ক্রিন রিডারে ছবির বদলে alt লেখাটাই পড়া হয়। নিয়ম সহজ: ছবিটা যা বোঝায় তা এক লাইনে লেখো; সাজসজ্জার ছবি হলে alt=\"\" (খালি) রাখো যাতে রিডার এড়িয়ে যায়; আর alt না দেওয়া সবচেয়ে খারাপ — রিডার তখন ফাইলের নাম পড়ে শোনায়। উপরে তিনটে অবস্থাই শুনে দেখো।",
+               en:"If an image fails to load — or in a screen reader — the alt text is read instead of the picture. The rule is simple: describe what the image means in one line; for a purely decorative image use alt=\"\" (empty) so the reader skips it; and no alt at all is the worst — the reader then reads out the file name. Hear all three cases above."},
+            code:'<img src="golap.jpg" alt="একটি লাল গোলাপ ফুল">\n<img src="border.png" alt="">' },
+          { demo:"a11yhtml", opts:{mode:"aria"},
+            t:{bn:"ARIA: যা চোখে দেখা যায়, তা শোনানো", en:"ARIA: announcing what the eyes can see"},
+            b:{bn:"মেনু খোলা আছে না বন্ধ — চোখে দেখলে বোঝা যায়, কিন্তু রিডারে? aria-expanded, aria-label, role-এর মতো ARIA অ্যাট্রিবিউট সেই অবস্থাটা শোনার ভাষায় বলে দেয়। তবে সোনালি নিয়ম: আগে ঠিকঠাক HTML ট্যাগ (button, nav, main) ব্যবহার করো — ARIA হলো ঘাটতি পূরণের জন্য, HTML-এর বদলি নয়। উপরে মেনু খুলে-বন্ধ করে ঘোষণা দেখো।",
+               en:"Whether a menu is open or closed is obvious to the eye — but in a reader? ARIA attributes like aria-expanded, aria-label and role announce that state in words. The golden rule, though: use the right HTML tags first (button, nav, main) — ARIA fills gaps; it is not a substitute for HTML. Open and close the menu above and watch the announcement."},
+            code:'<button aria-expanded="false"\n        aria-controls="menu">মেনু</button>' }
+        ]
+      });
+      catById("css").lessons.push({
+        id:"css-a11y",
+        title:{bn:"অ্যাক্সেসিবিলিটি (CSS): রং, ফোকাস আর গতি", en:"Accessibility (CSS): colour, focus and motion"},
+        steps:[
+          { demo:"a11ycss", opts:{mode:"contrast"},
+            t:{bn:"কনট্রাস্ট: হালকা লেখা মানেই হারিয়ে যাওয়া লেখা", en:"Contrast: pale text is lost text"},
+            b:{bn:"লেখা আর পেছনের রঙের পার্থক্য (কনট্রাস্ট) কম হলে কম-দৃষ্টি বা বয়স্ক পাঠক পড়তেই পারেন না। WCAG নিয়মে সাধারণ লেখার জন্য কমপক্ষে 4.5:1 অনুপাত লাগে। হালকা ধূসর লেখা দেখতে 'মিনিমাল' লাগলেও সেটা অনেকের জন্য অদৃশ্য। উপরে জুটিগুলো বদলে পাস-ফেল নিজে যাচাই করো।",
+               en:"When the difference between text and its background (contrast) is low, low-vision and older readers simply cannot read it. WCAG rules demand at least a 4.5:1 ratio for normal text. Pale grey text may look 'minimal', but to many people it is invisible. Switch the pairs above and check pass or fail yourself."},
+            code:"/* ✓ পাস: গাঢ় লেখা সাদা পেছনে */\ncolor: #46564e; /* 7.4:1 */\n/* ✗ ফেল: হালকা ধূসর */\ncolor: #9aa5a0; /* 2.4:1 */" },
+          { demo:"a11ycss", opts:{mode:"focus"},
+            t:{bn:"ফোকাস রিং: কিবোর্ড-ব্যবহারকারীর চোখ", en:"The focus ring: the keyboard user's eyes"},
+            b:{bn:"অনেকে মাউস ব্যবহার করতে পারেন না — Tab চাপ দিয়ে পেজে ঘোরেন। কোন জায়গায় আছেন, তা একমাত্র ফোকাস রিং দেখেই বোঝা যায়। তাই outline: none দিয়ে রিং মোছা মারাত্মক ভুল; বরং :focus-visible দিয়ে নিজের ডিজাইনের সঙ্গে মিলিয়ে সুন্দর রিং দাও। এই পেজের প্রতিটা বাটনেই সেই রিং আছে — উপরে Tab চেপে পরীক্ষা করো।",
+               en:"Many people cannot use a mouse — they travel the page by pressing Tab. The only way they know where they are is the focus ring. So erasing it with outline: none is a serious mistake; instead, style a beautiful ring of your own with :focus-visible. Every button on this page has one — press Tab above and test it."},
+            code:":focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n}\n/* কখনো নয়: outline: none; */" },
+          { demo:"a11ycss", opts:{mode:"motion"},
+            t:{bn:"prefers-reduced-motion: গতি কমানোর সম্মান", en:"prefers-reduced-motion: respecting calmer motion"},
+            b:{bn:"কারো কারো ক্ষেত্রে বেশি নড়াচড়া মাথা-ঘোরা বা বমি ভাব ডেকে আনে। তাঁদের অপারেটিং সিস্টেমের 'reduce motion' সেটিং ব্রাউজার @media (prefers-reduced-motion) দিয়ে সাইটকে জানিয়ে দেয় — সাইটের কাজ হলো অ্যানিমেশন কমিয়ে বা থামিয়ে দেওয়া। এই লার্নিং ল্যাব নিজেও পুরোপুরি এই নিয়ম মানে। উপরে সেটিংটা চালু করে বলটা থামিয়ে দেখো।",
+               en:"For some people, lots of movement brings dizziness or nausea. Their operating system's 'reduce motion' setting reaches your site through the browser as @media (prefers-reduced-motion) — and your job is to cut or stop the animation. This learning lab fully honours that rule itself. Turn the setting on above and stop the ball."},
+            code:"@media (prefers-reduced-motion: reduce) {\n  * { animation: none !important;\n      transition: none !important; }\n}" }
+        ]
+      });
+      catById("js").lessons.push({
+        id:"js-a11y",
+        title:{bn:"অ্যাক্সেসিবিলিটি (JavaScript): ফোকাসের যত্ন", en:"Accessibility (JavaScript): caring for focus"},
+        steps:[
+          { demo:"a11yjs", opts:{mode:"skip"},
+            t:{bn:"Skip link: মেনু এড়িয়ে সোজা লেখায়", en:"Skip link: past the menu, straight to content"},
+            b:{bn:"কিবোর্ড-ব্যবহারকারীকে প্রতিটা পেজে লম্বা মেনু Tab করে পার হতে হলে সময় নষ্ট হয়। পেজের একদম প্রথম লিংকটা রাখো 'আসল লেখায় যাও' — চাপ দিলেই ফোকাস সোজা main অংশে। এই পেজের উপরেও এমন একটা লিংক আছে (Tab চাপলেই দেখা যাবে)। উপরের ডেমোতে লিংকটার কাজ দেখো।",
+               en:"A keyboard user who must Tab through a long menu on every page wastes a lot of time. Make the very first link on the page 'Skip to content' — pressing it sends focus straight to the main section. This page has one too (press Tab and it appears). See the link at work above."},
+            code:'<a href="#main">আসল লেখায় যাও</a>\n<main id="main" tabindex="-1">…</main>' },
+          { demo:"a11yjs", opts:{mode:"dialog"},
+            t:{bn:"ডায়ালগে ফোকাস ধরা আর ফেরত দেওয়া", en:"Trapping focus in a dialog — and giving it back"},
+            b:{bn:"পপ-আপ (ডায়ালগ) খুললে ফোকাস তার ভেতরে নিয়ে যাও, বন্ধ হলে আগের জায়গায় ফেরত দাও — নইলে কিবোর্ড-ব্যবহারকারী পেজে 'হারিয়ে' যান। Esc দিয়ে বন্ধ হওয়াটাও প্রত্যাশিত আচরণ। উপরে ডায়ালগ খুলে দেখো: ফোকাস নিজে থেকে ভেতরে গেছে, বন্ধ করলে আগের বাটনেই ফিরে এসেছে।",
+               en:"When a pop-up (dialog) opens, move focus inside it; when it closes, return focus to where it was — otherwise the keyboard user gets 'lost' on the page. Closing with Esc is expected behaviour too. Open the dialog above: focus went inside by itself, and closing returns it to the same button."},
+            code:"function openDialog() {\n  dialog.showModal(); // ফোকাস ভেতরে যায়\n}\n// বন্ধ হলে ফোকাস আগের বাটনে ফেরে" }
+        ]
+      });
+
+      /* ---- hands-on exercise / project lesson for EVERY category (next to its quiz) ---- */
+      catById("html").lessons.push(exerciseLesson("html",
+        "HTML অনুশীলন: নিজের প্রোফাইল পেজ", "HTML exercise: your own profile page",
+        "শেখা পাকা হয় নিজে লিখলে। নিচের কাজগুলো নিজের এডিটরে একটা profile.html ফাইলে সত্যি সত্যি করো — প্রতিটা শেষ হলে টিক দাও।",
+        "Learning sticks when you write it yourself. Do the tasks below for real, in a profile.html file in your own editor — tick each one as you finish it.",
+        [ EX("DOCTYPE, html, head, body দিয়ে পুরো কাঠামো বানাও", "Build the full skeleton with DOCTYPE, html, head and body", "title-এ নিজের নাম বসাও", "Put your own name in the title"),
+          EX("h1-এ নাম, তার নিচে p দিয়ে দুই লাইনের পরিচিতি লেখো", "Write your name in an h1 and a two-line intro in a p below it"),
+          EX("পছন্দের ৫টা খাবারের ul তালিকা আর সেরা ৩টা বইয়ের ol তালিকা বানাও", "Make a ul of 5 favourite foods and an ol of your top 3 books"),
+          EX("একটা ছবি বসাও ঠিকঠাক alt লিখে, আর GitHub প্রোফাইলে যাওয়ার a লিংক দাও", "Add one image with a proper alt, and an a link to your GitHub profile"),
+          EX("header, main, footer — semantic ট্যাগে পেজটা সাজাও", "Arrange the page with semantic tags: header, main, footer") ],
+        "<!DOCTYPE html>\n<html lang=\"bn\">\n<head><title>আমার নাম</title></head>\n<body>\n  <!-- এখান থেকে শুরু করো -->\n</body>\n</html>"));
+      catById("css").lessons.push(exerciseLesson("css",
+        "CSS অনুশীলন: প্রোফাইল পেজ সাজাও", "CSS exercise: style the profile page",
+        "আগের HTML প্রোফাইল পেজটাকেই এবার CSS দিয়ে প্রাণ দাও। style.css আলাদা ফাইলে রেখে link দিয়ে জুড়ে দাও।",
+        "Now bring the HTML profile page from before to life with CSS. Keep it in a separate style.css file, joined with a link tag.",
+        [ EX("body-র ফন্ট, পেছনের রং আর লেখার রং বদলাও — কনট্রাস্ট যেন 4.5:1-এর কম না হয়", "Change the body's font, background and text colour — keep contrast at least 4.5:1"),
+          EX("প্রোফাইল কার্ডে padding, border আর border-radius দিয়ে বাক্স-মডেল অনুশীলন করো", "Practise the box model on a profile card: padding, border and border-radius"),
+          EX("Flexbox দিয়ে মেনুর লিংকগুলো পাশাপাশি সাজাও (justify-content: space-between)", "Lay the menu links side by side with Flexbox (justify-content: space-between)"),
+          EX("Grid দিয়ে ৩টা প্রজেক্ট কার্ডের গ্যালারি বানাও", "Build a gallery of 3 project cards with Grid"),
+          EX("@media দিয়ে মোবাইলে গ্যালারিটা এক কলামে ভেঙে দাও", "Use @media to collapse the gallery to one column on mobile") ],
+        "/* style.css */\nbody { font-family: sans-serif; }\n.card { /* এখানে তোমার স্টাইল */ }"));
+      catById("js").lessons.push(exerciseLesson("js",
+        "JavaScript অনুশীলন: ছোট ক্যালকুলেটর ও কাউন্টার", "JavaScript exercise: a mini calculator & counter",
+        "দুটো ছোট প্রজেক্ট — একটা কাউন্টার, একটা হিসাব। দুটোই একটা script.js ফাইলে লিখে ব্রাউজারে চালিয়ে দেখো।",
+        "Two small projects — a counter and a calculator. Write both in one script.js file and run them in the browser.",
+        [ EX("let/const দিয়ে নিজের নাম, বয়স আর শহর রাখো, console.log-এ ছাপাও", "Store your name, age and city with let/const and print them with console.log"),
+          EX("যোগ-বিয়োগের add(a, b) ও sub(a, b) ফাংশন লিখে ডেকে দেখো", "Write add(a, b) and sub(a, b) functions and call them"),
+          EX("+ / − বাটনসহ একটা কাউন্টার বানাও — সংখ্যা কখনো ০-এর নিচে যাবে না (if দিয়ে আটকাও)", "Build a counter with + / − buttons — the number never goes below 0 (guard it with if)"),
+          EX("পছন্দের ফলের অ্যারে বানিয়ে for লুপে একটা একটা করে পেজে দেখাও", "Make an array of favourite fruits and show them one by one on the page with a for loop"),
+          EX("বাটনে addEventListener দিয়ে ক্লিকের হিসাব রাখো", "Keep a click count with addEventListener on a button") ],
+        "// script.js\nlet count = 0;\n// এখান থেকে শুরু করো"));
+      catById("php").lessons.push(exerciseLesson("php",
+        "PHP অনুশীলন: নাম-স্বাগতম আর নম্বরের হিসাব", "PHP exercise: a greeter & a marks calculator",
+        "XAMPP চালু করে htdocs ফোল্ডারে ফাইল রেখে অনুশীলন করো — মনে রেখো, PHP সার্ভারে চলে, তাই ব্রাউজারে সরাসরি ফাইল খুললে চলবে না।",
+        "Practise with XAMPP running and your file in the htdocs folder — remember, PHP runs on a server, so opening the file directly in a browser will not work.",
+        [ EX("$name আর $age ভেরিয়েবলে মান রেখে echo দিয়ে স্বাগতম বার্তা ছাপাও", "Put values in $name and $age and print a welcome message with echo"),
+          EX("if/else দিয়ে নম্বর ৩৩+ হলে 'পাস', নইলে 'ফেল' ছাপাও", "With if/else, print 'Pass' when marks are 33+, otherwise 'Fail'"),
+          EX("৫ জন ছাত্রের নম্বরের অ্যারে বানিয়ে foreach দিয়ে সব ছাপাও", "Make an array of 5 students' marks and print them all with foreach"),
+          EX("GET ফর্ম থেকে নাম নিয়ে 'স্বাগতম, নাম!' ছাপাও (isset দিয়ে যাচাই করে)", "Take a name from a GET form and print 'Welcome, name!' (check it with isset first)"),
+          EX("যোগফল বের করার total($marks) ফাংশন লিখে ব্যবহার করো", "Write and use a total($marks) function that sums marks") ],
+        "<?php\n  $name = 'তোমার নাম';\n  // এখান থেকে শুরু করো\n?>"));
+      catById("react").lessons.push(exerciseLesson("react",
+        "React অনুশীলন: লাইক বাটন ও তালিকা অ্যাপ", "React exercise: a like button & list app",
+        "Vite দিয়ে নতুন React প্রজেক্ট বানিয়ে (npm create vite@latest) এই কাজগুলো App.jsx-এ করো।",
+        "Create a fresh React project with Vite (npm create vite@latest) and do these tasks in App.jsx.",
+        [ EX("নিজের নাম ও পরিচিতি দেখানো ProfileCard কম্পোনেন্ট বানাও, props দিয়ে নাম বদলাও", "Build a ProfileCard component showing your name and intro; change the name via props"),
+          EX("useState দিয়ে লাইক বাটন বানাও — চাপলেই সংখ্যা বাড়ে, আবার চাপলে কমে", "Build a like button with useState — press to increase, press again to decrease"),
+          EX("useState-র অ্যারেতে নতুন আইটেম যোগ করার ছোট তালিকা অ্যাপ বানাও", "Build a tiny list app that adds new items into a useState array"),
+          EX("লগইন থাকলে স্বাগতম, না থাকলে লগইন বাটন — শর্ত দিয়ে দেখাও", "Show a welcome message when logged in and a login button when not, using a condition"),
+          EX("map দিয়ে তালিকা আঁকো — প্রতিটা আইটেমে আলাদা key দিতে ভুলো না", "Draw the list with map — do not forget a unique key on every item") ],
+        "function App() {\n  const [likes, setLikes] = useState(0);\n  // এখান থেকে শুরু করো\n}"));
+      catById("vue").lessons.push(exerciseLesson("vue",
+        "Vue অনুশীলন: প্রতিক্রিয়াশীল প্রোফাইল কার্ড", "Vue exercise: a reactive profile card",
+        "একটা HTML ফাইলে Vue CDN বসিয়ে এই কাজগুলো করো — ডেটা বদলালেই পেজ নিজে থেকে বদলায় কিনা, চোখে দেখে যাচাই করো।",
+        "Put the Vue CDN in one HTML file and do these tasks — verify with your own eyes that the page changes by itself when the data changes.",
+        [ EX("{{ }} দিয়ে নিজের নাম আর শহর দেখাও, data বদলে পেজ বদলায় কিনা দেখো", "Show your name and city with {{ }}; change the data and watch the page follow"),
+          EX("v-model দিয়ে ইনপুট বাঁধো — লিখলেই নিচে সাথে সাথে দেখা যাবে", "Bind an input with v-model — typing shows up below at once"),
+          EX("v-if দিয়ে পাসওয়ার্ড ৮ অক্ষরের বেশি হলে 'শক্তিশালী' লেখা দেখাও", "With v-if, show 'Strong' when a password is longer than 8 characters"),
+          EX("v-for দিয়ে বইয়ের তালিকা আঁকো, বাটনে চাপলে নতুন বই যোগ হয়", "Draw a book list with v-for; a button adds a new book"),
+          EX("computed দিয়ে তালিকার মোট সংখ্যা নিজে থেকে হিসাব করে দেখাও", "Use a computed value to show the list's total count automatically") ],
+        "<div id=\"app\">\n  <p>{{ name }}</p>\n  <!-- এখান থেকে শুরু করো -->\n</div>"));
+      catById("deploy").lessons.push(exerciseLesson("deploy",
+        "প্রজেক্ট অনুশীলন: সব শেখা একসাথে", "Project exercise: everything together",
+        "ক্যাপস্টোনের পরের ধাপ — আগের সব অনুশীলনের পেজগুলো একত্র করে একটা আসল সাইট বানিয়ে লাইভ করো।",
+        "The step after the capstone — combine all the earlier exercise pages into one real site and take it live.",
+        [ EX("HTML প্রোফাইল, CSS গ্যালারি আর JS কাউন্টার — তিনটে এক পেজে জোড়া দাও", "Join the HTML profile, CSS gallery and JS counter into one page"),
+          EX("মোবাইলে খুলে ভাঙা জায়গাগুলো ঠিক করো (রেসপন্সিভ যাচাই)", "Open it on a phone and fix whatever breaks (responsive check)"),
+          EX("label, alt আর ফোকাস রিং — অ্যাক্সেসিবিলিটি যাচাই করে ঠিক করো", "Check and fix accessibility: labels, alt text and the focus ring"),
+          EX("git init → commit → GitHub-এ push করো", "Run git init → commit → push to GitHub"),
+          EX("Vercel বা GitHub Pages-এ লাইভ করে লিংকটা এই পেজের শেয়ার বাটনের মতো বন্ধুকে পাঠাও", "Take it live on Vercel or GitHub Pages and send the link to a friend, just like this page's share button") ],
+        "git init\ngit add .\ngit commit -m \"আমার প্রথম লাইভ সাইট\"\ngit push"));
     </script>
 
     <script>
