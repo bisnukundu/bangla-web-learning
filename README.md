@@ -9,12 +9,13 @@ Algo Lab-এর স্টাইলে তৈরি, বাংলায় ভি
 - PHP
 - React
 - Vue
+- Git, হোস্টিং ও প্রজেক্ট
 
 WordPress আপাতত নেই।
 
 ## কাঠামো
-- ৬টি ক্যাটাগরি, ১২৫টি পাঠ, ৩৭৫টি ধাপ (W3Schools সিলেবাস ধরে)
-- CSS: W3Schools-এর ক্রমে ৪৭টি পাঠ — Introduction/Syntax/How To থেকে HSL, backgrounds, borders, outline, combinators, pseudo-class/element, nav/dropdown, gallery/sprites, attribute selector, counters, units/specificity/!important, calc/clamp, gradients, shadows, 3D transforms, object-fit/masking, @property, flex/grid items, 12-column, @supports ও RWD পর্যন্ত
+- ৭টি ক্যাটাগরি, ১৩৩টি পাঠ, ৩৮৪টি ধাপ (W3Schools / MDN-এর টপিক তালিকা অনুসরণ করে)
+- CSS: W3Schools-এর ক্রমে ৪৯টি পাঠ (কুইজসহ) — Introduction/Syntax/How To থেকে HSL, backgrounds, borders, outline, combinators, pseudo-class/element, nav/dropdown, gallery/sprites, attribute selector, counters, units/specificity/!important, calc/clamp, gradients, shadows, 3D transforms, object-fit/masking, @property, flex/grid items, 12-column, @supports ও RWD পর্যন্ত
 - HTML: অ্যাট্রিবিউট, টেবিল, ফর্ম, সিম্যান্টিক ট্যাগ, মিডিয়া, Canvas, SVG, iframe/sandbox, Entities, ইনপুটের আরও ধরন, Drag-Drop, Web Storage, Geolocation
 - JavaScript: variable থেকে Promise/async-await, fetch/API, Class, Scope/Closure, error handling পর্যন্ত
 - PHP: স্ট্রিং, অ্যারে, $_GET/$_POST, ফাংশন/include, OOP, MySQL, Session/Cookie, File handling, লুপ, Superglobals, তারিখ-সময়, JSON/Filter/Exception
@@ -30,3 +31,11 @@ WordPress আপাতত নেই।
 
 - থিম: অটো → দিন (Day/Light) → রাত (Dark) টগল; সাইডবারে ক্লিক করলে ছেড়ে যাওয়া ধাপ থেকেই খোলে
 - ইন্টারেক্টিভ: Algo Lab-স্টাইল স্টেপ অ্যানিমেশন, ডেমো কার্ডে 3D tilt, CSS-এ ঘূর্ণায়মান 3D কিউব
+
+## ১ ডিসেম্বরের অডিট-ফিক্স
+- প্রগ্রেস, থিম, ভাষা, বর্তমান পাঠ localStorage-এ সেভ হয় — রিলোড দিলেও ফিরে আসে; প্রগ্রেস শুধু "পাঠ শেষ করেছি" চাপলেই বাড়ে
+- সাইডবারে লাইভ সার্চ/ফিল্টার; প্রতিটা পাঠের নিজস্ব হ্যাশ URL (যেমন #/css/css-flex)
+- প্রতিটা কোড ব্লকে কপি বাটন; ৬ ক্যাটাগরিতেই ৩ প্রশ্নের ইন্টারেক্টিভ কুইজ
+- English মোডে সব অঙ্ক লাতিন; ডুপ্লিকেট পাঠ মিলিয়ে দেওয়া হয়েছে
+- ফুটারে লেখক, GitHub রিপো ও Vercel লাইভ লিংক; meta description ও Open Graph ট্যাগ
+- লাইভ সাইট: https://bangla-web-learning.vercel.app
