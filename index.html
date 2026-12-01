@@ -6,6 +6,15 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>বাংলা ওয়েব লার্নিং ল্যাব</title>
+    <meta name="description" content="বাংলায় ইন্টার‌্যাক্টিভ ডেমোসহ HTML, CSS, JavaScript, PHP, React ও Vue শেখার ফ্রি ল্যাব — ১৩০+ পাঠ, লাইভ ডেমো, কুইজ ও ক্যাপস্টোন প্রজেক্ট।" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="বাংলা ওয়েব লার্নিং ল্যাব" />
+    <meta property="og:description" content="দেখে দেখে, চাপ দিয়ে দিয়ে ওয়েব ডেভেলপমেন্ট শেখো — HTML, CSS, JavaScript, PHP, React ও Vue-র ইন্টার‌্যাক্টিভ বাংলা পাঠ, কুইজ ও প্রজেক্ট।" />
+    <meta property="og:url" content="https://bangla-web-learning.vercel.app" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="বাংলা ওয়েব লার্নিং ল্যাব" />
+    <meta name="twitter:description" content="বাংলায় ইন্টার‌্যাক্টিভ ডেমোসহ HTML, CSS, JavaScript, PHP, React ও Vue শেখার ফ্রি ল্যাব।" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Baloo+Da+2:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet" />
@@ -476,6 +485,59 @@
         .cube.spinning{animation:none!important}
       }
     </style>
+
+    <style>
+      /* ================= AUDIT FIXES: search, progress, copy, quiz, footer ================= */
+      .side-tools{padding:2px 2px 12px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+      .side-tools input[type="search"]{width:100%;min-height:42px}
+      .side-tools-row{display:flex;gap:8px;margin-top:8px}
+      .side-tool-btn{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);
+        border-radius:9px;padding:7px 8px;font-size:.85rem;font-weight:600;min-height:36px}
+      .side-tool-btn:hover{border-color:var(--accent);color:var(--ink)}
+      .cat-head{flex-wrap:nowrap;min-width:0}
+      .cat-head .cat-name{white-space:nowrap;flex:none}
+      .cat-head .cat-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;
+        font-weight:500;color:var(--ink2);font-size:.82rem}
+      .cat-head .cat-prog{flex:none;font-size:.78rem;font-weight:700;color:var(--accent);
+        background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+      .cat-head .chev{flex:none}
+      .no-results{padding:16px 10px;color:var(--ink2);font-size:.93rem}
+      .copy-btn{margin-left:auto;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);
+        color:#dcebe0;border-radius:8px;padding:5px 13px;font-size:.8rem;font-weight:600;min-height:32px;cursor:pointer}
+      .copy-btn:hover{background:rgba(255,255,255,.18)}
+      .complete-btn{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);
+        border-radius:10px;padding:10px 18px;font-weight:700;font-size:.95rem;min-height:46px}
+      .complete-btn.done{background:var(--accent);color:var(--accent-ink)}
+      .quiz-q{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;background:var(--surface)}
+      .quiz-q h3{margin:0 0 10px;font-size:1.02rem;line-height:1.5}
+      .quiz-opts{display:grid;gap:8px}
+      .quiz-opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;
+        padding:9px 14px;text-align:left;font-size:.95rem;min-height:42px;width:100%}
+      .quiz-opt:hover:not(:disabled){border-color:var(--accent)}
+      .quiz-opt.right{border-color:var(--good);background:var(--accent-soft);font-weight:700}
+      .quiz-opt.wrong{border-color:#c0453a;background:#fbe7e4;color:#8c2f26}
+      .quiz-why{margin-top:10px;font-size:.92rem;color:var(--ink2);display:none}
+      .quiz-why.show{display:block}
+      .quiz-score{font-weight:700;font-size:1.05rem;margin-bottom:14px}
+      .sim-note{background:#fdf3e3;border:1.5px solid #e8b34b;color:#6b4e12;border-radius:10px;
+        padding:10px 14px;margin-top:12px;font-size:.93rem}
+      @media (prefers-color-scheme: dark){ .sim-note{background:#3d2c10;color:#f0cd8a;border-color:#8a6a1f} }
+      html[data-theme="dark"] .sim-note{background:#3d2c10;color:#f0cd8a;border-color:#8a6a1f}
+      html[data-theme="light"] .sim-note{background:#fdf3e3;color:#6b4e12;border-color:#e8b34b}
+      footer .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+      footer a{color:var(--accent);font-weight:600}
+      .cube .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;
+        text-shadow:0 1px 3px rgba(0,0,0,.45);font-size:1rem;letter-spacing:.02em}
+      .cap-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);
+        background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.95rem;min-height:44px}
+      .cap-item .box{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-weight:800;color:var(--accent)}
+      .cap-item.done{border-color:var(--accent);background:var(--accent-soft)}
+      .cap-bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:12px 0}
+      .cap-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+      .term{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px 18px;
+        font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.9;min-height:150px;white-space:pre-wrap;word-break:break-word}
+      .term .cmd{color:#ffd479}
+    </style>
   </head>
   <body>
     <div class="toolbar">
@@ -497,13 +559,22 @@
         <div class="hero-stats">
           <span class="hero-stat"><b id="heroLessons">–</b><span id="heroLessonsLbl">টি পাঠ</span></span>
           <span class="hero-stat"><b id="heroSteps">–</b><span id="heroStepsLbl">টি ইন্টার‌্যাক্টিভ ধাপ</span></span>
-          <span class="hero-stat"><b>৬</b><span id="heroCatsLbl">টি বিষয়</span></span>
+          <span class="hero-stat"><b id="heroCats">–</b><span id="heroCatsLbl">টি বিষয়</span></span>
         </div>
         <button class="hero-cta" id="heroCta">শেখা শুরু করো →</button>
       </div>
     </section>
     <div class="layout">
-      <aside id="sidebar" aria-label="Lessons"></aside>
+      <aside id="sidebar" aria-label="Lessons">
+        <div class="side-tools">
+          <input type="search" id="sideSearch" placeholder="পাঠ খোঁজো… যেমন: flexbox" aria-label="Search lessons" />
+          <div class="side-tools-row">
+            <button class="side-tool-btn" id="collapseAllBtn">সব বন্ধ করো</button>
+            <button class="side-tool-btn" id="expandAllBtn">সব খোলো</button>
+          </div>
+        </div>
+        <div id="sideList"></div>
+      </aside>
       <main id="main"></main>
     </div>
     <footer id="pageFoot"></footer>
@@ -526,7 +597,7 @@
         nextLesson: {bn:"পরের পাঠ:", en:"Next lesson:"},
         prevLesson: {bn:"← আগের পাঠ", en:"← Previous lesson"},
         finished:   {bn:"সব পাঠ শেষ! অভিনন্দন — এবার নিজে কোড লিখে অনুশীলন করো।", en:"All lessons complete! Congratulations — now practise by writing your own code."},
-        progress:   {bn:"পাঠ দেখা হয়েছে", en:"lessons viewed"},
+        progress:   {bn:"পাঠ শেষ হয়েছে", en:"lessons completed"},
         sideNote:   {bn:"টিপ: কিবোর্ডের ← → চাপলেও ধাপ বদলাতে পারো। প্রতিটি ডেমোতে বাটন ও স্লাইডার চাপ দিয়ে নিজে পরীক্ষা করে দেখো — ভুল করলেও কিছু হবে না!",
                      en:"Tip: use the ← → arrow keys to change steps. Press the buttons and sliders in every demo and experiment — nothing can break!"},
         foot:       {bn:"বাংলা ওয়েব লার্নিং ল্যাব — দেখে, চাপ দিয়ে আর বদলে বদলে ওয়েব ডেভেলপমেন্ট শেখার জায়গা। সব উদাহরণ ব্রাউজারেই চলে, কিছু ইনস্টল করতে হয় না।",
@@ -538,6 +609,14 @@
         heroLessonsLbl: {bn:"টি পাঠ", en:"lessons"},
         heroStepsLbl:   {bn:"টি ইন্টার‌্যাক্টিভ ধাপ", en:"interactive steps"},
         heroCatsLbl:    {bn:"টি বিষয়", en:"subjects"},
+        searchPh:   {bn:"পাঠ খোঁজো… যেমন: flexbox", en:"Search lessons… e.g. flexbox"},
+        collapseAll:{bn:"সব বন্ধ করো", en:"Collapse all"},
+        expandAll:  {bn:"সব খোলো", en:"Expand all"},
+        noResults:  {bn:"কোনো পাঠ মিললো না — অন্য শব্দে খুঁজে দেখো।", en:"No lessons matched — try another word."},
+        copy:       {bn:"কপি", en:"Copy"},
+        copied:     {bn:"কপি হয়েছে ✓", en:"Copied ✓"},
+        complete:   {bn:"✓ পাঠ শেষ করেছি", en:"✓ Mark lesson complete"},
+        completedBtn:{bn:"✓ শেষ হয়েছে — বাতিল করতে চাপ দাও", en:"✓ Completed — tap to undo"},
         themeAuto:  {bn:"থিম: অটো", en:"Theme: Auto"},
         themeDay:   {bn:"থিম: দিন", en:"Theme: Day"},
         themeNight: {bn:"থিম: রাত", en:"Theme: Night"}
@@ -560,7 +639,7 @@
               t:{bn:"সব পেজের বাইরের খোলস: <html>", en:"The outer shell of every page: <html>"},
               b:{bn:"প্রতিটা ওয়েব পেজ একটা বড় বাক্সের মতো, যার নাম <html>। পেজের যা কিছু আছে — লেখা, ছবি, বাটন — সবকিছু এই বাক্সের ভেতরেই থাকে। উপরের ছবিতে সবুজ হয়ে জ্বলছে সেই বাইরের বাক্সটাই।",
                  en:"Every web page is like one big box called <html>. Everything on the page — text, images, buttons — lives inside this box. In the diagram above, the glowing green box is that outer shell."},
-              tip:{bn:"উপরের ডেমোতে head আর body বাটনে চাপ দিয়ে দেখো, কোন অংশটা জ্বলে ওঠে।", en:"Press the head and body buttons in the demo below and watch which part lights up."},
+              tip:{bn:"উপরের ডেমোতে head আর body বাটনে চাপ দিয়ে দেখো, কোন অংশটা জ্বলে ওঠে।", en:"Press the head and body buttons in the demo above and watch which part lights up."},
               code:'<!DOCTYPE html>\n<html>\n  <head> ... </head>\n  <body> ... </body>\n</html>' },
             { demo:"structure", opts:{hot:"head"},
               t:{bn:"<head> — পেজের মস্তিষ্ক, যা চোখে দেখা যায় না", en:"<head> — the brain of the page, invisible to visitors"},
@@ -581,7 +660,7 @@
             { demo:"heading", opts:{},
               t:{bn:"শিরোনামের ছয়টি আকার: h1 থেকে h6", en:"Six sizes of heading: h1 to h6"},
               b:{bn:"খবরের কাগজের মতো ওয়েব পেজেও বড় শিরোনাম আর ছোট শিরোনাম থাকে। <h1> সবচেয়ে বড়, <h6> সবচেয়ে ছোট। উপরের ডেমোতে h1–h6 বাটন চাপ দিয়ে নিজেই দেখো আকার কীভাবে বদলায়।",
-                 en:"Like a newspaper, a web page has big headlines and small ones. <h1> is the biggest and <h6> the smallest. Press the h1–h6 buttons in the demo below and watch the size change yourself."},
+                 en:"Like a newspaper, a web page has big headlines and small ones. <h1> is the biggest and <h6> the smallest. Press the h1–h6 buttons in the demo above and watch the size change yourself."},
               code:'<h1>সবচেয়ে বড় শিরোনাম</h1>\n<h2>মাঝারি শিরোনাম</h2>\n<h3>আরেকটু ছোট</h3>' },
             { demo:"heading", opts:{startTag:"p"},
               t:{bn:"অনুচ্ছেদ লেখা হয় <p> দিয়ে", en:"Paragraphs are written with <p>"},
@@ -742,7 +821,7 @@
         },
         {
           id:"js-array",
-          title:{bn:"অ্যারে ও লুপ: তালিকা নিয়ে কাজ", en:"Arrays & loops: working with lists"},
+          title:{bn:"অ্যারে: তালিকা নিয়ে কাজ", en:"Arrays: working with lists"},
           steps:[
             { demo:"jsarray", opts:{mode:"basic"},
               t:{bn:"অ্যারে — এক সারিতে অনেক বাক্স", en:"An array — many boxes in one row"},
@@ -753,12 +832,7 @@
               t:{bn:"pop ও shift: বাক্স সরিয়ে ফেলা", en:"pop & shift: removing boxes"},
               b:{bn:"pop সরায় সারির শেষ বাক্সটা, shift সরায় প্রথমটা। কোনটা চাপলে কোন বাক্স উড়ে যায়, নিজে চাপ দিয়ে দেখো। ভুল হলে 'আবার শুরু' চাপলেই আগের অবস্থা ফিরে আসবে।",
                  en:"pop removes the last box in the row, and shift removes the first one. Press them and watch which box flies away. Made a mistake? Press reset and everything comes back."},
-              code:"fruits.pop();    // শেষেরটা গেল\nfruits.shift();  // প্রথমটা গেল" },
-            { demo:"jsarray", opts:{mode:"loop"},
-              t:{bn:"লুপ: একই কাজ বারবার", en:"Loops: the same work, again and again"},
-              b:{bn:"লুপ দিয়ে একই কাজ সব বাক্সের উপর একে একে চালানো যায় — প্রতিটা ফলের নাম একবার করে ছাপা, যেমনটা ডেমোতে হচ্ছে। 'লুপ চালাও' চাপ দিলে দেখবে একে একে সব নাম কনসোলে আসছে।",
-                 en:"A loop runs the same job on every box, one by one — like printing each fruit's name, as below. Press 'Run the loop' and watch the names appear in the console one after another."},
-              code:"for (let i = 0; i < fruits.length; i++) {\n  console.log(fruits[i]);\n}" }
+              code:"fruits.pop();    // শেষেরটা গেল\nfruits.shift();  // প্রথমটা গেল" }
           ]
         }
         ]
@@ -812,23 +886,18 @@
         },
         {
           id:"php-cond",
-          title:{bn:"শর্ত (if) ও লুপ: সার্ভারের সিদ্ধান্ত", en:"Conditions (if) & loops: server decisions"},
+          title:{bn:"শর্ত (if/elseif): সার্ভারের সিদ্ধান্ত", en:"Conditions (if/elseif): server decisions"},
           steps:[
             { demo:"phpcond", opts:{mode:"if"},
               t:{bn:"if — শর্ত সত্য হলে তবেই কাজ", en:"if — do it only when the condition is true"},
               b:{bn:"if দিয়ে PHP সিদ্ধান্ত নেয়: নম্বর ৩৩ বা তার বেশি হলে 'পাস', নাহলে 'ফেল'। স্লাইডার টেনে নম্বর বদলাও — কোন শর্তটা মিললো, ডেমোর শৃঙ্খলে সবুজ হয়ে দেখা যাবে।",
-                 en:"With if, PHP makes decisions: marks of 33 or more mean 'Pass', otherwise 'Fail'. Drag the slider to change the marks — the condition that matched lights up green in the chain below."},
+                 en:"With if, PHP makes decisions: marks of 33 or more mean 'Pass', otherwise 'Fail'. Drag the slider to change the marks — the condition that matched lights up green in the chain above."},
               code:"<?php\n  if ($marks >= 33) {\n    echo 'পাস';\n  } else {\n    echo 'ফেল';\n  }\n?>" },
             { demo:"phpcond", opts:{mode:"grade"},
               t:{bn:"elseif — অনেকগুলো শর্তের শৃঙ্খল", en:"elseif — a chain of many conditions"},
               b:{bn:"গ্রেড দেওয়ার মতো কাজে অনেক শর্ত লাগে: ৮০+ হলে A+, ৭০+ হলে A, এভাবে নিচের দিকে। PHP উপর থেকে একে একে যাচাই করে, যেটা প্রথম মেলে সেটাই জেতে। নম্বর বদলে দেখো কোন সারি জ্বলে ওঠে।",
                  en:"Jobs like grading need many conditions: 80+ is A+, 70+ is A, and so on downwards. PHP checks from the top, one by one, and the first match wins. Change the marks and see which row lights up."},
-              code:"<?php\n  if ($marks >= 80) $grade = 'A+';\n  elseif ($marks >= 70) $grade = 'A';\n  elseif ($marks >= 33) $grade = 'Pass';\n  else $grade = 'Fail';\n?>" },
-            { demo:"phpcond", opts:{mode:"loop"},
-              t:{bn:"লুপ — তালিকা ধরে পেজ বানানো", en:"Loops — building a page from a list"},
-              b:{bn:"ডেটাবেসে শত শত পণ্য থাকলেও PHP লুপ চালিয়ে প্রতিটার জন্য একটা করে কার্ড বানিয়ে দেয় — তোমাকে হাতে লিখতে হয় না। 'লুপ চালাও' চাপ দিয়ে দেখো তালিকার প্রতিটা নাম একে একে পেজে বসছে।",
-                 en:"Even with hundreds of products in a database, PHP runs a loop and builds one card for each — you never write them by hand. Press 'Run the loop' and watch each name from the list land on the page one by one."},
-              code:"<?php\n  foreach ($students as $s) {\n    echo '<li>' . $s . '</li>';\n  }\n?>" }
+              code:"<?php\n  if ($marks >= 80) $grade = 'A+';\n  elseif ($marks >= 70) $grade = 'A';\n  elseif ($marks >= 33) $grade = 'Pass';\n  else $grade = 'Fail';\n?>" }
           ]
         }
         ]
@@ -1014,7 +1083,7 @@
           { demo:"tabledemo", opts:{mode:"basic"},
             t:{bn:"টেবিলের কাঠামো: table, tr, td", en:"Table structure: table, tr, td"},
             b:{bn:"রেজাল্ট শিট বা দামের তালিকার মতো সারি-কলামের তথ্য দেখাতে টেবিল লাগে। <table> পুরো টেবিল, <tr> একটা সারি (row), আর <td> সারির একটা ঘর (cell)। ডেমোতে নতুন সারি যোগ করে দেখো।",
-               en:"Tables show row-and-column data like a result sheet or a price list. <table> is the whole table, <tr> is one row, and <td> is one cell in that row. Add a new row in the demo below."},
+               en:"Tables show row-and-column data like a result sheet or a price list. <table> is the whole table, <tr> is one row, and <td> is one cell in that row. Add a new row in the demo above."},
             code:'<table>\n  <tr><td>রহিম</td><td>৮৫</td></tr>\n  <tr><td>করিম</td><td>৭৮</td></tr>\n</table>' },
           { demo:"tabledemo", opts:{mode:"head"},
             t:{bn:"শিরোনাম ঘর: th আর thead", en:"Header cells: th and thead"},
@@ -1647,18 +1716,13 @@
       catById("html").lessons.push(
       {
         id:"html-canvas",
-        title:{bn:"Canvas ও SVG: পেজে ছবি আঁকা", en:"Canvas & SVG: drawing on the page"},
+        title:{bn:"Canvas: JavaScript দিয়ে ছবি আঁকা", en:"Canvas: drawing pictures with JavaScript"},
         steps:[
           { demo:"canvassvg", opts:{mode:"canvas"},
             t:{bn:"<canvas> — JavaScript দিয়ে আঁকা ছবি", en:"<canvas> — a picture drawn with JavaScript"},
             b:{bn:"<canvas> হলো পেজের ভেতরে একটা ফাঁকা ক্যানভাস (আঁকার খাতা)। JavaScript দিয়ে এতে রেখা, বৃত্ত, আয়ত আঁকা যায় — গেম, চার্ট আর অ্যানিমেশন এভাবেই তৈরি হয়। ডেমোতে বাটন চাপ দিয়ে নিজে আঁকো!",
                en:"A <canvas> is a blank drawing board inside the page. With JavaScript you can draw lines, circles and rectangles on it — games, charts and animations are made this way. Press the buttons below and draw it yourself!"},
             code:'<canvas id="board" width="300" height="200"></canvas>\n<script>\n  const ctx = board.getContext("2d");\n  ctx.fillRect(20, 20, 80, 50); // আয়ত আঁকা\n<\/script>' },
-          { demo:"canvassvg", opts:{mode:"svg"},
-            t:{bn:"SVG — ট্যাগ দিয়ে আঁকা ছবি (ভেক্টর)", en:"SVG — a picture drawn with tags (vector)"},
-            b:{bn:"SVG-তে ছবি আঁকা হয় HTML-এর মতো ট্যাগ দিয়ে: <circle>, <rect>, <line>। ছবিটা গাণিতিক হিসাব (ভেক্টর) দিয়ে বর্ণিত, তাই যত বড়ই করো না কেন ধার কখনো ভোঁতা হয় না। স্লাইডার দিয়ে বৃত্তটা বড়-ছোট করে দেখো।",
-               en:"In SVG, pictures are drawn with tags like HTML: <circle>, <rect>, <line>. The picture is described with maths (vectors), so however big you make it, the edges never go blurry. Use the slider to grow and shrink the circle."},
-            code:'<svg width="200" height="120">\n  <circle cx="60" cy="60" r="40" fill="teal" />\n  <rect x="120" y="30" width="60" height="60" fill="tomato" />\n</svg>' },
           { demo:"canvassvg", opts:{mode:"compare"},
             t:{bn:"Canvas বনাম SVG: কখন কোনটা?", en:"Canvas vs SVG: which one when?"},
             b:{bn:"দুটোই ছবি আঁকে, কিন্তু ধরন আলাদা। Canvas হলো পিক্সেলের ছবি — বড় করলে ভোঁতা হয়, তবে গেমের মতো প্রতি মুহূর্তে বদলানো ছবিতে দ্রুত। SVG হলো ভেক্টর — লোগো, আইকন, মানচিত্রে নিখুঁত থাকে। স্লাইডার টেনে দুটোকে একসাথে বড় করে পার্থক্যটা চোখে দেখো।",
@@ -1699,16 +1763,16 @@
             b:{bn:"--main: teal; লিখে একটা নামে রং জমা রাখা যায়, তারপর var(--main) দিয়ে যেখানে খুশি ব্যবহার। পরে ওই একটা মান বদলালেই পুরো সাইটের থিম বদলে যায় — ডার্ক মোড এভাবেই সহজে বানানো হয়। ডেমোতে থিম বাটন চাপ দিয়ে দেখো।",
                en:"Write --main: teal; to store a colour under a name, then use it anywhere with var(--main). Later, change that one value and the whole site's theme changes — this is how dark mode is made easy. Press the theme buttons below and see."},
             code:':root {\n  --main: #0e7a5f;\n}\nbutton { background: var(--main); }\nh1     { color: var(--main); }' },
-          { demo:"cssvars", opts:{mode:"pseudo"},
-            t:{bn:"::before ও ::after — না-লিখেও উপাদান যোগ", en:"::before & ::after — adding elements without writing them"},
-            b:{bn:"কিছু সাজ HTML-এ না লিখে CSS দিয়েই যোগ করা যায়: ::before উপাদানের আগে, ::after পরে একটা কাল্পনিক অংশ বসিয়ে দেয় — যেমন উক্তির আগে বড় উদ্ধৃতি চিহ্ন, বা নতুন পণ্যে 'নতুন' ব্যাজ। ডেমোতে দুটো টগল চালু করে দেখো।",
-               en:"Some decoration can be added with CSS alone, without writing it in HTML: ::before places an imaginary part before an element, ::after after it — like a big quote mark before a quotation, or a 'new' badge on a new product. Flip the two toggles below and see."},
-            code:'.quote::before { content: "“"; }\n.product::after {\n  content: "নতুন";\n  background: red; color: white;\n}' },
-          { demo:"cssvars", opts:{mode:"zindex"},
-            t:{bn:"z-index: কোনটা কার উপরে থাকবে", en:"z-index: which one sits on top"},
-            b:{bn:"উপাদান একে অপরের উপরে উঠে গেলে (যেমন পপআপ বা মেনু) কে উপরে থাকবে ঠিক করে z-index — যার সংখ্যা বড়, সে উপরে। শর্ত হলো উপাদানটার position static ছাড়া অন্য কিছু হতে হবে। ডেমোতে কার্ডগুলোর বাটন চাপ দিয়ে যেকোনোটাকে সবার উপরে আনো।",
-               en:"When elements overlap (like a popup or a menu), z-index decides who stays on top — the bigger number wins. The catch: the element's position must be something other than static. Press the card buttons below to bring any of them to the front."},
-            code:'.card-a { position: relative; z-index: 1; }\n.card-b { position: relative; z-index: 3; }\n/* b উপরে থাকবে */' }
+          { demo:"cssvars", opts:{mode:"vars"},
+            t:{bn:"var()-এর ফলব্যাক: মান না থাকলে বিকল্প", en:"The var() fallback: a backup when the value is missing"},
+            b:{bn:"var(--main, teal) — কমার পরে বিকল্প মান দেওয়া যায়। ভেরিয়েবলটা কোথাও সংজ্ঞায়িত না থাকলে বা ভুল নাম লিখলে পুরো সাজ ভেঙে না গিয়ে এই বিকল্পটাই বসে। বড় প্রজেক্টে এই ছোট্ট অভ্যাস অনেক বিপদ বাঁচায়। ডেমোতে থিম বদলে দেখো সব জায়গায় একসাথে রং বদলাচ্ছে।",
+               en:"var(--main, teal) — the value after the comma is a fallback. If the variable is never defined, or the name is mistyped, this backup is used instead of the styling breaking. In big projects this small habit prevents many disasters. Switch the theme in the demo and watch every colour change together."},
+            code:'.card {\n  background: var(--main, teal);\n  padding: var(--gap, 16px);\n}' },
+          { demo:"cssvars", opts:{mode:"vars"},
+            t:{bn:"স্থানীয় ভেরিয়েবল: একটা অংশের জন্য আলাদা মান", en:"Local variables: a different value for one part"},
+            b:{bn:"ভেরিয়েবল শুধু :root-এই রাখতে হয় না — কোনো একটা অংশের ভেতরে নতুন করে মান দিলে শুধু সেই অংশ আর তার ভেতরের উপাদানগুলোতেই সেটা চলবে, বাকি পেজ আগের মানেই থাকবে। একই কার্ডের একটা লাল সংস্করণ বানাতে এটাই সবচেয়ে পরিষ্কার উপায়। ডেমোর থিম বাটনগুলো আসলে এমনই স্থানীয় মান বদলাচ্ছে।",
+               en:"Variables do not have to live in :root — set a new value inside one section and only that section and everything inside it uses it; the rest of the page keeps the old value. It is the cleanest way to make one red version of the same card. The theme buttons in the demo change exactly such a local value."},
+            code:'.card { --main: #0e7a5f; }\n.card.danger { --main: #c0453a; }\n.card button { background: var(--main); }' }
         ]
       }
       );
@@ -1853,8 +1917,8 @@
         steps:[
           { demo:"phpdb", opts:{mode:"table"},
             t:{bn:"ডাটাবেস = সাজানো টেবিলের সংগ্রহ", en:"A database is a collection of tidy tables"},
-            b:{bn:"তথ্য এলোমেলো ফাইলে না রেখে ডাটাবেসে টেবিল আকারে সাজানো থাকে: প্রতিটা সারি (row) একটা রেকর্ড, প্রতিটা কলাম একটা তথ্যের ধরন। MySQL সবচেয়ে জনপ্রিয় ডাটাবেস, আর PHP-র সাথে এর জুটি বিখ্যাত। নিচের students টেবিলটাই দেখো।",
-               en:"Instead of messy files, information lives in a database arranged as tables: each row is one record, each column one kind of information. MySQL is the most popular database, and its pairing with PHP is famous. Look at the students table below."},
+            b:{bn:"তথ্য এলোমেলো ফাইলে না রেখে ডাটাবেসে টেবিল আকারে সাজানো থাকে: প্রতিটা সারি (row) একটা রেকর্ড, প্রতিটা কলাম একটা তথ্যের ধরন। MySQL সবচেয়ে জনপ্রিয় ডাটাবেস, আর PHP-র সাথে এর জুটি বিখ্যাত। উপরের students টেবিলটাই দেখো।",
+               en:"Instead of messy files, information lives in a database arranged as tables: each row is one record, each column one kind of information. MySQL is the most popular database, and its pairing with PHP is famous. Look at the students table above."},
             code:"-- MySQL টেবিল: students\n-- id | name  | marks\n-- 1  | রহিম  | 85\n-- 2  | করিম  | 78" },
           { demo:"phpdb", opts:{mode:"select"},
             t:{bn:"SELECT ও WHERE: শর্তে তথ্য খোঁজা", en:"SELECT & WHERE: finding data with conditions"},
@@ -1991,7 +2055,7 @@
           { demo:"vuerouter", opts:{mode:"link"},
             t:{bn:"<router-link>: নেভিগেশনের বাটন", en:"<router-link>: the navigation button"},
             b:{bn:"সাধারণ <a> দিলে পুরো পেজ reload হয়; <router-link> শুধু route বদলায় আর বর্তমান পেজের লিংকে নিজে থেকে active ক্লাস জুড়ে দেয় — মেনুতে হাইলাইট এভাবেই আসে। ডেমোতে লিংকগুলোর হাইলাইট বদলাতে দেখো।",
-               en:"A normal <a> reloads the whole page; <router-link> only changes the route and automatically adds an active class to the current page's link — that is how menu highlighting happens. Watch the highlight move in the demo below."},
+               en:"A normal <a> reloads the whole page; <router-link> only changes the route and automatically adds an active class to the current page's link — that is how menu highlighting happens. Watch the highlight move in the demo above."},
             code:'<router-link to="/">বাড়ি</router-link>\n<router-link to="/about">সম্পর্কে</router-link>\n<!-- চলতি পেজে ক্লাস: router-link-active -->' },
           { demo:"vuerouter", opts:{mode:"guard"},
             t:{bn:"Route প্যারাম ও গার্ড: /product/:id আর লগইন যাচাই", en:"Route params & guards: /product/:id and login checks"},
@@ -2802,7 +2866,40 @@
       "use strict";
       /* ================= ENGINE ================= */
       var cur = { cat: 0, lesson: 0, step: 0 };
-      var visited = {};   /* lessonKey -> true (in-memory only) */
+      var visited = {};   /* kept for compatibility; progress no longer uses it */
+      var completed = {}; /* lessonKey -> true, only when the learner finishes a lesson */
+      var searchQuery = "";
+      var SAVE_KEY = "bwl-progress-v1";
+      function saveState(){
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify({
+            lang: LANG, theme: THEME, cur: cur, completed: completed,
+            seenSteps: seenSteps, lastStep: lastStep, openCats: openCats
+          }));
+        } catch (e) { /* storage unavailable (private mode) — session still works */ }
+      }
+      function lessonHash(){
+        return "#/" + CATS[cur.cat].id + "/" + CATS[cur.cat].lessons[cur.lesson].id;
+      }
+      function syncHash(){
+        try {
+          if (location.hash !== lessonHash())
+            history.replaceState(null, "", lessonHash());
+        } catch (e) { /* sandboxed iframe may block history writes */ }
+      }
+      function parseHash(){
+        var m = /^#\/([^\/]+)\/(.+)$/.exec(location.hash || "");
+        if (!m) return null;
+        for (var ci = 0; ci < CATS.length; ci++){
+          if (CATS[ci].id !== m[1]) continue;
+          for (var li = 0; li < CATS[ci].lessons.length; li++){
+            var id = CATS[ci].lessons[li].id;
+            if (id === m[2] || id === m[1] + "-" + m[2]) return { ci: ci, li: li };
+          }
+          return null;
+        }
+        return null;
+      }
       var seenSteps = {}; /* lessonKey -> max step index seen */
       var lastStep = {};  /* lessonKey -> step to resume at when the lesson is reopened */
       var openCats = {};  /* catId -> true while its sidebar block stays expanded */
@@ -2820,35 +2917,53 @@
       }
 
       function renderProgress(){
-        var done = Object.keys(visited).length;
+        var done = Object.keys(completed).length;
         document.getElementById("progressChip").textContent =
           num(done) + " / " + num(totalLessons()) + " " + T(UI.progress);
       }
 
       function renderSidebar(){
-        var sb = document.getElementById("sidebar");
-        var keepScroll = sb.scrollTop; /* rebuilding the list must not throw the reader back to the top */
+        var aside = document.getElementById("sidebar");
+        var sb = document.getElementById("sideList");
+        if (!sb) return;
+        var keepScroll = aside ? aside.scrollTop : 0; /* rebuilding must not throw the reader back to the top */
+        var q = searchQuery.trim().toLowerCase();
         var html = "";
+        var anyVisible = false;
         CATS.forEach(function(cat, ci){
-          var open = !!openCats[cat.id];
-          html += '<div class="cat-block' + (open ? "" : " closed") + '" data-cat="' + ci + '">';
-          html += '<button class="cat-head" data-cathead="' + ci + '" aria-expanded="' + open + '">' 
-                + '<span class="cat-dot" style="background:' + cat.color + '"></span>'
-                + esc(T(cat.name)) + ' <span style="font-weight:500;color:var(--ink2);font-size:.85rem">· ' + esc(T(cat.tag)) + '</span>'
-                + '<span class="chev">▾</span></button>';
-          html += '<ul class="lesson-list">';
+          var total = cat.lessons.length;
+          var doneN = 0;
+          cat.lessons.forEach(function(les, li){ if (completed[lessonKey(ci, li)]) doneN++; });
+          var rows = "";
+          var catVisible = false;
           cat.lessons.forEach(function(les, li){
+            if (q){
+              var hay = (les.title.bn + " " + (les.title.en || "") + " " + cat.name.bn + " " + (cat.name.en || "") + " " + les.id).toLowerCase();
+              if (hay.indexOf(q) === -1) return;
+            }
+            catVisible = true;
             var key = lessonKey(ci, li);
             var active = (ci === cur.cat && li === cur.lesson);
-            html += '<li><button data-goto="' + ci + ':' + li + '" class="' + (active ? "active" : "") + '">'
-                  + (visited[key] && !active ? '<span class="done">✓</span>' : '<span class="done" style="visibility:hidden">✓</span>')
+            rows += '<li><button data-goto="' + ci + ':' + li + '" class="' + (active ? "active" : "") + '">'
+                  + (completed[key] && !active ? '<span class="done">✓</span>' : '<span class="done" style="visibility:hidden">✓</span>')
                   + '<span>' + esc(T(les.title)) + '</span></button></li>';
           });
-          html += "</ul></div>";
+          if (q && !catVisible) return;
+          anyVisible = true;
+          var open = q ? true : !!openCats[cat.id];
+          html += '<div class="cat-block' + (open ? "" : " closed") + '" data-cat="' + ci + '">';
+          html += '<button class="cat-head" data-cathead="' + ci + '" aria-expanded="' + open + '">'
+                + '<span class="cat-dot" style="background:' + cat.color + '"></span>'
+                + '<span class="cat-name">' + esc(T(cat.name)) + '</span>'
+                + '<span class="cat-tag">' + esc(T(cat.tag)) + '</span>'
+                + '<span class="cat-prog">' + num(doneN) + "/" + num(total) + " ✓</span>"
+                + '<span class="chev">▾</span></button>';
+          html += '<ul class="lesson-list">' + rows + "</ul></div>";
         });
+        if (!anyVisible) html = '<div class="no-results">' + esc(T(UI.noResults)) + "</div>";
         html += '<div class="side-note">' + esc(T(UI.sideNote)) + "</div>";
         sb.innerHTML = html;
-        sb.scrollTop = keepScroll;
+        if (aside) aside.scrollTop = keepScroll;
 
         sb.querySelectorAll("[data-cathead]").forEach(function(btn){
           btn.addEventListener("click", function(){
@@ -2856,6 +2971,7 @@
             var closed = block.classList.toggle("closed");
             btn.setAttribute("aria-expanded", String(!closed));
             openCats[CATS[+btn.getAttribute("data-cathead")].id] = !closed;
+            saveState();
           });
         });
         sb.querySelectorAll("[data-goto]").forEach(function(btn){
@@ -2893,6 +3009,7 @@
       function nextStepOrLesson(){
         var les = CATS[cur.cat].lessons[cur.lesson];
         if (cur.step < les.steps.length - 1){ goToStep(cur.step + 1); return; }
+        completed[lessonKey(cur.cat, cur.lesson)] = true; /* reached the end = finished */
         /* next lesson */
         if (cur.lesson < CATS[cur.cat].lessons.length - 1){ goToLesson(cur.cat, cur.lesson + 1); return; }
         if (cur.cat < CATS.length - 1){ goToLesson(cur.cat + 1, 0); return; }
@@ -2929,7 +3046,6 @@
       function renderLesson(){
         var cat = CATS[cur.cat], les = cat.lessons[cur.lesson], step = les.steps[cur.step];
         var key = lessonKey(cur.cat, cur.lesson);
-        visited[key] = true;
         lastStep[key] = cur.step;
         if (seenSteps[key] === undefined) seenSteps[key] = cur.step;
 
@@ -2939,7 +3055,9 @@
           dots += '<button data-step="' + i + '" class="' + cls + '" aria-label="' + esc(T(UI.stepOf)) + " " + num(i + 1) + '">' + num(i + 1) + "</button>";
         });
 
-        var codeHtml = esc(step.code)
+        var rawCode = step.code;
+        if (LANG === "en") rawCode = rawCode.replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); });
+        var codeHtml = esc(rawCode)
           .replace(/(\/\/[^\n]*|&lt;!--[^\n]*)/g, '<span class="cm">$1</span>');
 
         var main = document.getElementById("main");
@@ -2959,11 +3077,16 @@
           + "</div>"
           + '<div class="code-card"><div class="code-head"><span class="dot" style="background:#e0655a"></span>'
           + '<span class="dot" style="background:#e8b34b"></span><span class="dot" style="background:#57ab6d"></span>'
-          + '<span style="margin-left:6px">' + esc(T(UI.code)) + " · " + esc(T(cat.name)) + "</span></div>"
+          + '<span style="margin-left:6px">' + esc(T(UI.code)) + " · " + esc(T(cat.name)) + "</span>"
+          + '<button class="copy-btn" id="copyBtn" type="button">📋 ' + esc(T(UI.copy)) + "</button></div>"
           + "<pre>" + codeHtml + "</pre></div>"
           + '<div class="step-nav">'
           + '<button class="nav-btn" id="prevBtn" ' + (isFirst() ? "disabled" : "") + ">" + esc(T(UI.prev)) + "</button>"
           + '<button class="nav-btn next" id="nextBtn" ' + (isLast() ? "disabled" : "") + ">" + esc(T(UI.next)) + "</button>"
+          + (cur.step === les.steps.length - 1
+              ? '<button class="complete-btn' + (completed[key] ? " done" : "") + '" id="completeBtn" type="button">'
+                + esc(completed[key] ? T(UI.completedBtn) : T(UI.complete)) + "</button>"
+              : "")
           + (isLast() ? '<span class="next-lesson">' + esc(T(UI.finished)) + "</span>"
                       : '<span class="next-lesson">' + esc(nextLessonLabel()) + "</span>")
           + "</div>";
@@ -2973,7 +3096,32 @@
         });
         document.getElementById("prevBtn").addEventListener("click", prevStepOrLesson);
         document.getElementById("nextBtn").addEventListener("click", nextStepOrLesson);
+        var copyBtn = document.getElementById("copyBtn");
+        if (copyBtn) copyBtn.addEventListener("click", function(){
+          var doneCopy = function(){
+            copyBtn.textContent = T(UI.copied);
+            setTimeout(function(){ copyBtn.innerHTML = "📋 " + esc(T(UI.copy)); }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(rawCode).then(doneCopy, function(){ fallbackCopy(); });
+          } else fallbackCopy();
+          function fallbackCopy(){
+            var ta = document.createElement("textarea");
+            ta.value = rawCode; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); doneCopy(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+        var completeBtn = document.getElementById("completeBtn");
+        if (completeBtn) completeBtn.addEventListener("click", function(){
+          if (completed[key]) delete completed[key]; else completed[key] = true;
+          saveState();
+          renderLesson();
+        });
 
+        syncHash();
+        saveState();
         var stage = document.getElementById("stage");
         var renderer = DEMOS[step.demo];
         if (renderer) renderer(stage, step.opts || {}, cat);
@@ -3006,6 +3154,18 @@
 
       function renderAll(){ renderLesson(); }
 
+      function renderFooter(){
+        var foot = document.getElementById("pageFoot");
+        if (!foot) return;
+        foot.innerHTML = "<div>" + esc(T(UI.foot)) + "</div>"
+          + '<div class="foot-links">'
+          + "<span>" + (LANG === "bn" ? "তৈরি করেছেন: বিষ্ণু কুন্ডু (Bishnu Kundu)" : "Created by Bishnu Kundu") + "</span>"
+          + '<a href="https://github.com/bisnukundu/bangla-web-learning" target="_blank" rel="noopener">GitHub: bisnukundu/bangla-web-learning</a>'
+          + '<a href="https://bangla-web-learning.vercel.app" target="_blank" rel="noopener">' + (LANG === "bn" ? "লাইভ সাইট: bangla-web-learning.vercel.app" : "Live site: bangla-web-learning.vercel.app") + "</a>"
+          + "<span>© 2026 Bangla Web Learning Lab</span>"
+          + "</div>";
+      }
+
       function setLang(l){
         LANG = l;
         document.documentElement.lang = (l === "bn" ? "bn" : "en");
@@ -3018,7 +3178,19 @@
         document.getElementById("heroLessonsLbl").textContent = T(UI.heroLessonsLbl);
         document.getElementById("heroStepsLbl").textContent = T(UI.heroStepsLbl);
         document.getElementById("heroCatsLbl").textContent = T(UI.heroCatsLbl);
-        document.getElementById("pageFoot").textContent = T(UI.foot);
+        try {
+          var sc = 0;
+          CATS.forEach(function(c){ c.lessons.forEach(function(l){ sc += l.steps.length; }); });
+          document.getElementById("heroLessons").textContent = num(totalLessons());
+          document.getElementById("heroSteps").textContent = num(sc);
+          document.getElementById("heroCats").textContent = num(CATS.length);
+        } catch (e) {}
+        var ss = document.getElementById("sideSearch");
+        if (ss){ ss.placeholder = T(UI.searchPh); ss.setAttribute("aria-label", T(UI.searchPh)); }
+        var cab = document.getElementById("collapseAllBtn"); if (cab) cab.textContent = T(UI.collapseAll);
+        var eab = document.getElementById("expandAllBtn"); if (eab) eab.textContent = T(UI.expandAll);
+        renderFooter();
+        saveState();
         document.title = T(UI.brand);
         updateThemeBtn();
         renderAll();
@@ -3044,8 +3216,35 @@
       document.getElementById("themeBtn").addEventListener("click", function(){
         THEME = THEME === "auto" ? "light" : (THEME === "light" ? "dark" : "auto");
         applyTheme();
+        saveState();
       });
       applyTheme();
+
+      var sideSearchEl = document.getElementById("sideSearch");
+      if (sideSearchEl) sideSearchEl.addEventListener("input", function(){
+        searchQuery = sideSearchEl.value;
+        renderSidebar();
+        var asideEl = document.getElementById("sidebar");
+        if (asideEl) asideEl.scrollTop = 0;
+      });
+      var collapseBtn = document.getElementById("collapseAllBtn");
+      if (collapseBtn) collapseBtn.addEventListener("click", function(){
+        CATS.forEach(function(c){ openCats[c.id] = false; });
+        saveState(); renderSidebar();
+      });
+      var expandBtn = document.getElementById("expandAllBtn");
+      if (expandBtn) expandBtn.addEventListener("click", function(){
+        CATS.forEach(function(c){ openCats[c.id] = true; });
+        saveState(); renderSidebar();
+      });
+      window.addEventListener("hashchange", function(){
+        var target = parseHash();
+        if (!target) return;
+        if (target.ci === cur.cat && target.li === cur.lesson) return;
+        cur.cat = target.ci; cur.lesson = target.li; cur.step = 0;
+        openCats[CATS[target.ci].id] = true;
+        renderAll();
+      });
 
       document.addEventListener("keydown", function(e){
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
@@ -3053,7 +3252,7 @@
         else if (e.key === "ArrowLeft") prevStepOrLesson();
       });
 
-      document.getElementById("pageFoot").textContent = T(UI.foot);
+      renderFooter();
     </script>
     <script>
       "use strict";
@@ -8824,7 +9023,7 @@
             t:{bn:"window: ব্রাউজারের জানালার তথ্য", en:"window: facts about the browser window"},
             b:{bn:"window অবজেক্টে ব্রাউজারের সব তথ্য: innerWidth/innerHeight জানালার আকার, location বর্তমান ঠিকানা, navigator ব্রাউজারের পরিচয়। নিচের প্যানেলে তোমার আসল ব্রাউজারের তথ্যই দেখাচ্ছে — জানালা ছোট-বড় করে দেখো সংখ্যা বদলায়!",
                en:"The window object holds everything about the browser: innerWidth/innerHeight for the window size, location for the current address, navigator for the browser's identity. The panel below shows your real browser's facts — resize the window and watch the numbers change!"},
-            code:'window.innerWidth;   // জানালার প্রস্থ\nlocation.href;       // বর্তমান ঠিকানা\nnavigator.language;  // "bn" / "en-US"' }
+            code:'window.innerWidth;   // জানালার প্রস্থ\ndocument.URL;        // বর্তমান ঠিকানা\nnavigator.language;  // "bn" / "en-US"' }
         ]
       }
       );
@@ -10428,7 +10627,344 @@
     </script>
     <script>
       "use strict";
-      renderAll();
+      /* ================= EXTRAS: quizzes, Git/hosting + capstone, PHP simulation note ================= */
+
+      /* ---- PHP/MySQL is a simulation in the browser: say so, honestly ---- */
+      (function(){
+        var simBn = "মনে রেখো — এটা সিমুলেশন: এই ডেমো ব্রাউজারেই ভান করে চালানো হচ্ছে। আসল PHP ও MySQL চালাতে নিজের কম্পিউটারে সার্ভার পরিবেশ (যেমন XAMPP) বা অনলাইন হোস্টিং লাগবে। ";
+        var simEn = "Remember — this is a simulation: the demo only pretends to run in the browser. To run real PHP and MySQL you need a server environment on your computer (such as XAMPP) or online hosting. ";
+        catById("php").lessons.forEach(function(les){
+          if (les.id === "php-db") les.steps.forEach(function(st){
+            st.b.bn = simBn + st.b.bn;
+            st.b.en = simEn + st.b.en;
+          });
+          if (les.id === "php-flow" && les.steps[0]) les.steps[0].tip = {
+            bn: "এই সাইটের সব PHP ডেমো সিমুলেশন — আসল PHP চালাতে সার্ভার লাগে (যেমন XAMPP বা অনলাইন হোস্টিং)।",
+            en: "Every PHP demo on this site is a simulation — running real PHP needs a server (such as XAMPP or online hosting)."
+          };
+        });
+      })();
+
+      /* ---- quiz demo ---- */
+      DEMOS.quiz = function(stage, opts){
+        var qs = opts.qs || [];
+        var answered = {}, score = 0;
+        function render(){
+          var html = '<div class="quiz-score">' + L("স্কোর: ", "Score: ") + num(score) + " / " + num(qs.length) + "</div>";
+          qs.forEach(function(q, qi){
+            html += '<div class="quiz-q"><h3>' + num(qi + 1) + ". " + esc(T(q.q)) + '</h3><div class="quiz-opts">';
+            q.options.forEach(function(op, oi){
+              var cls = "";
+              if (answered[qi] !== undefined){
+                if (oi === q.answer) cls = " right";
+                else if (answered[qi] === oi) cls = " wrong";
+              }
+              html += '<button type="button" class="quiz-opt' + cls + '" data-q="' + qi + '" data-o="' + oi + '"' + (answered[qi] !== undefined ? " disabled" : "") + ">" + esc(T(op)) + "</button>";
+            });
+            html += "</div>";
+            if (answered[qi] !== undefined)
+              html += '<div class="quiz-why show">' + (answered[qi] === q.answer ? "✓ " : "✗ ") + esc(T(q.why)) + "</div>";
+            html += "</div>";
+          });
+          if (qs.length && Object.keys(answered).length === qs.length)
+            html += '<div class="result-panel">' + (score === qs.length
+              ? L("সব উত্তর ঠিক! এবার নিচে 'পাঠ শেষ করেছি' চাপ দিয়ে পরের ক্যাটাগরিতে যাও।", "Every answer is right! Now press 'Mark lesson complete' below and move to the next category.")
+              : L("কুইজ শেষ! ভুলগুলোর ব্যাখ্যা পড়ে নাও — তারপর চাইলে পাঠগুলো আবার দেখে নিতে পারো।", "Quiz done! Read the explanations for the ones you missed — then revisit the lessons if you like.")) + "</div>";
+          stage.innerHTML = html;
+          stage.querySelectorAll(".quiz-opt").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var qi = +btn.getAttribute("data-q"), oi = +btn.getAttribute("data-o");
+              if (answered[qi] !== undefined) return;
+              answered[qi] = oi;
+              if (oi === qs[qi].answer) score++;
+              render();
+            });
+          });
+        }
+        render();
+      };
+
+      function Q(qBn, qEn, opts, answer, whyBn, whyEn){
+        return { q:{bn:qBn, en:qEn},
+                 options: opts.map(function(o){ return {bn:o[0], en:o[1]}; }),
+                 answer: answer, why:{bn:whyBn, en:whyEn} };
+      }
+      function quizLesson(catId, catBn, catEn, qs){
+        return { id: catId + "-quiz",
+          title:{bn: catBn + " কুইজ: নিজেকে যাচাই করো", en: catEn + " quiz: check yourself"},
+          steps:[{ demo:"quiz", opts:{qs:qs},
+            t:{bn:"তিনটি প্রশ্নে নিজেকে যাচাই করো", en:"Check yourself with three questions"},
+            b:{bn:"এতক্ষণ যা শিখলে, সেটা সত্যিই মাথায় বসেছে কিনা এই ছোট্ট কুইজে যাচাই করে নাও। প্রতিটা উত্তরে চাপ দিলেই সাথে সাথে ফল আর ব্যাখ্যা পেয়ে যাবে — ভুল হলে লজ্জার কিছু নেই, ব্যাখ্যাটা পড়লেই শেখা হয়ে যাবে।",
+               en:"Check whether what you just learned really stuck with this short quiz. Press an answer and you immediately get the result and an explanation — a wrong answer is nothing to be ashamed of; reading the explanation is learning too."},
+            code:"// কুইজে ভুল করা মানেই শেখার সুযোগ ✓" }] };
+      }
+      catById("html").lessons.push(quizLesson("html", "HTML", "HTML", [
+        Q("<body>-র ভেতরে কী থাকে?", "What lives inside <body>?",
+          [["পেজের মেটাডেটা ও title","The page metadata and title"],["যা কিছু চোখে দেখা যায়","Everything you can see"],["শুধু CSS স্টাইল","Only CSS styles"]], 1,
+          "<body>-র ভেতরেই থাকে সব দৃশ্যমান জিনিস — লেখা, ছবি, বাটন। মেটাডেটা থাকে <head>-এ।",
+          "Everything visible — text, images, buttons — lives in <body>. Metadata lives in <head>."),
+        Q("সবচেয়ে বড় শিরোনামের ট্যাগ কোনটি?", "Which tag makes the biggest heading?",
+          [["<h1>","<h1>"],["<h6>","<h6>"],["<p>","<p>"]], 0,
+          "<h1> সবচেয়ে বড়, <h6> সবচেয়ে ছোট। <p> হলো অনুচ্ছেদ।",
+          "<h1> is the biggest and <h6> the smallest. <p> is a paragraph."),
+        Q("অন্য পেজে যাওয়ার লিংক বানাতে কোন ট্যাগ?", "Which tag makes a link to another page?",
+          [["<a>","<a>"],["<link>","<link>"],["<href>","<href>"]], 0,
+          "লিংক হয় <a href='...'> দিয়ে। href হলো অ্যাট্রিবিউট, আলাদা ট্যাগ নয়।",
+          "A link is <a href='...'>. href is an attribute, not a tag of its own.")
+      ]));
+      catById("css").lessons.push(quizLesson("css", "CSS", "CSS", [
+        Q("আইটেমগুলো পাশাপাশি সাজাতে Flexbox চালু করার লাইন কোনটি?", "Which line turns Flexbox on to lay items side by side?",
+          [["display: flex;","display: flex;"],["position: flex;","position: flex;"],["float: flex;","float: flex;"]], 0,
+          "display: flex; দিলেই বাক্সটা flex ধারক হয়, ভেতরের আইটেম পাশাপাশি বসে।",
+          "display: flex; makes the box a flex container and its items sit side by side."),
+        Q("বাক্সের ভেতরের ফাঁকা জায়গা কোনটি?", "Which one is the space inside a box?",
+          [["margin","margin"],["padding","padding"],["border","border"]], 1,
+          "padding হলো ভেতরের ফাঁক, margin বাইরের ফাঁক, border হলো কিনারার রেখা।",
+          "padding is the inner space, margin the outer space, and border the edge line."),
+        Q("লেখার রং বদলাতে কোন প্রপার্টি?", "Which property changes text colour?",
+          [["text-style","text-style"],["color","color"],["font-color","font-color"]], 1,
+          "লেখার রং হয় color দিয়ে; পেছনের রং background-color। font-color বলে কিছু নেই।",
+          "Text colour is color; the background is background-color. There is no font-color.")
+      ]));
+      catById("js").lessons.push(quizLesson("js", "JavaScript", "JavaScript", [
+        Q("'5' + '5' এর ফল কী হবে?", "What is the result of '5' + '5'?",
+          [["10","10"],["'55'","'55'"],["এরর","An error"]], 1,
+          "দুটোই লেখা (string), তাই + মানে জোড়া লাগানো — ফল '55'। সংখ্যায় বদলাতে Number() লাগে।",
+          "Both are strings, so + joins them — the result is '55'. Use Number() to convert first."),
+        Q("অ্যারের শেষে নতুন আইটেম যোগ করে কোনটি?", "Which adds a new item at the end of an array?",
+          [["pop()","pop()"],["shift()","shift()"],["push()","push()"]], 2,
+          "push() শেষে যোগ করে; pop() শেষেরটা সরায়, shift() প্রথমটা সরায়।",
+          "push() adds at the end; pop() removes the last item and shift() removes the first."),
+        Q("বদলানো যাবে না এমন ভেরিয়েবল বানাতে কোনটি?", "Which keyword makes a variable that cannot be reassigned?",
+          [["let","let"],["const","const"],["var","var"]], 1,
+          "const দিয়ে বানালে নতুন করে মান বসানো যায় না; let দিয়ে বদলানো যায়।",
+          "const cannot be reassigned; let can be changed later.")
+      ]));
+      catById("php").lessons.push(quizLesson("php", "PHP", "PHP", [
+        Q("PHP কোড কোথায় চলে?", "Where does PHP code run?",
+          [["ব্রাউজারে","In the browser"],["সার্ভারে","On the server"],["মোবাইল অ্যাপে","In a mobile app"]], 1,
+          "PHP সার্ভারে চলে, ফলাফল (HTML) ব্রাউজারে আসে — তাই এই সাইটের ডেমোগুলো সিমুলেশন।",
+          "PHP runs on the server and the result (HTML) comes to the browser — which is why this site's demos are simulations."),
+        Q("PHP ভেরিয়েবলের আগে কোন চিহ্ন থাকে?", "What sign comes before a PHP variable?",
+          [["@","@"],["#","#"],["$","$"]], 2,
+          "PHP-তে সব ভেরিয়েবলের আগে $ থাকে — যেমন $name, $marks।",
+          "Every PHP variable starts with $ — like $name and $marks."),
+        Q("পেজে লেখা ছাপাতে কোনটি?", "Which one prints text onto the page?",
+          [["echo","echo"],["print.css","print.css"],["console.log","console.log"]], 0,
+          "PHP-তে echo দিয়ে লেখা পাঠানো হয়; console.log হলো JavaScript-এর।",
+          "PHP sends text with echo; console.log belongs to JavaScript.")
+      ]));
+      catById("react").lessons.push(quizLesson("react", "React", "React", [
+        Q("কম্পোনেন্টের নিজের বদলে-যাওয়া স্মৃতিকে কী বলে?", "What is a component's own changeable memory called?",
+          [["props","props"],["state","state"],["style","style"]], 1,
+          "state হলো কম্পোনেন্টের নিজের স্মৃতি — বদলালেই React আবার এঁকে দেয় (re-render)।",
+          "state is the component's own memory — when it changes, React draws the component again (re-render)."),
+        Q("props কোন দিকে যায়?", "Which way do props flow?",
+          [["সন্তান থেকে বাবা-মায়ের দিকে","From child to parent"],["বাবা-মা থেকে সন্তানের দিকে","From parent to child"],["দুই দিকেই","Both ways"]], 1,
+          "props সবসময় উপর থেকে নিচে যায় — বাবা-মা কম্পোনেন্ট সন্তানকে তথ্য দেয়।",
+          "Props always flow downwards — a parent component gives data to its child."),
+        Q("JSX-এর ভেতরে JavaScript মান বসাতে কোনটি লাগে?", "What do you need to put a JavaScript value inside JSX?",
+          [["ডাবল কোট","Double quotes"],["{ } কার্লি ব্রেস","{ } curly braces"],["ডলার চিহ্ন","A dollar sign"]], 1,
+          "JSX-এ { } দিলেই ভেতরে যেকোনো JavaScript মান বা হিসাব বসানো যায়।",
+          "In JSX, { } lets you place any JavaScript value or calculation inside.")
+      ]));
+      catById("vue").lessons.push(quizLesson("vue", "Vue", "Vue", [
+        Q("শর্ত অনুযায়ী উপাদান দেখাতে/লুকাতে কোন ডিরেক্টিভ?", "Which directive shows or hides an element by condition?",
+          [["v-for","v-for"],["v-if","v-if"],["v-model","v-model"]], 1,
+          "v-if শর্ত সত্য হলেই উপাদানটা দেখায়; v-for তালিকা ঘোরে, v-model ফর্মের সাথে ডেটা বাঁধে।",
+          "v-if shows the element only when its condition is true; v-for loops a list and v-model binds form data."),
+        Q("তালিকার প্রতিটা আইটেম একে একে আঁকতে কোনটি?", "Which one draws each item of a list, one by one?",
+          [["v-for","v-for"],["v-show","v-show"],["v-on","v-on"]], 0,
+          "v-for দিয়ে তালিকার প্রতিটা আইটেমের জন্য একটা করে উপাদান আঁকা হয়।",
+          "v-for draws one element for every item in the list."),
+        Q("ইনপুটের লেখা ডেটার সাথে সাথে সাথে বদলাতে কোনটি?", "Which binds an input's text to data, live?",
+          [["v-text","v-text"],["v-model","v-model"],["v-bind","v-bind"]], 1,
+          "v-model হলো দ্বিমুখী বাঁধাই — ইনপুটে লিখলেই ডেটা বদলায়, ডেটা বদলালেও ইনপুট বদলায়।",
+          "v-model is two-way binding — typing in the input changes the data, and changing the data updates the input.")
+      ]));
+
+      /* ---- Git / hosting / deployment + capstone: a new final category ---- */
+      DEMOS.gitdemo = function(stage, opts){
+        var mode = opts.mode || "git";
+        var SETS = {
+          git: [
+            ["git init", L("এই ফোল্ডার এখন Git রিপো — প্রতিটা বদল এখন থেকে নজরে থাকবে।", "This folder is now a Git repo — every change is tracked from here.")],
+            ["git add .", L("সব ফাইল পরের সেভের (commit) জন্য তৈরি হলো।", "All files are staged, ready for the next save (commit).")],
+            ['git commit -m "প্রথম সংস্করণ"', L("একটা সেভ-পয়েন্ট তৈরি হলো — পরে যেকোনো সময় এই জায়গায় ফিরে আসা যাবে।", "A save point is created — you can return to this exact state any time.")],
+            ["git push", L("কোড GitHub-এ উঠে গেল — ব্যাকআপও হলো, শেয়ারও করা যাবে।", "The code is on GitHub — backed up and ready to share.")]
+          ],
+          host: [
+            ["index.html তৈরি ✓", L("তোমার বানানো পেজটাই হোস্টিংয়ে যাবে — আলাদা কিছু লাগবে না।", "The page you built is what gets hosted — nothing extra is needed.")],
+            ["GitHub-এ push ✓", L("GitHub Pages, Vercel, Netlify — তিনটাই GitHub রিপো থেকেই সরাসরি লাইভ করে।", "GitHub Pages, Vercel and Netlify all go live straight from a GitHub repo.")],
+            ["Settings → Pages → main ব্রাঞ্চ", L("GitHub রিপোতে এই সেটিং চালু করলেই ফ্রি হোস্টিং শুরু।", "Turn this setting on in the repo and free hosting begins.")],
+            ["লাইভ! 🎉", L("কয়েক মিনিটে তোমার সাইট সারা বিশ্বের জন্য খুলে যাবে।", "Within minutes your site is open to the whole world.")]
+          ],
+          vercel: [
+            ["vercel.com → GitHub দিয়ে লগইন", L("আলাদা সার্ভার কিনতে হয় না — GitHub অ্যাকাউন্টই যথেষ্ট।", "No server to buy — your GitHub account is enough.")],
+            ["New Project → রিপো Import", L("যে রিপোটা লাইভ করতে চাও, সেটা বেছে নাও।", "Pick the repo you want to take live.")],
+            ["Deploy চাপ দাও", L("Vercel নিজে থেকে সাইটটা বানিয়ে একটা লাইভ লিংক দেয় — এই সাইটের লিংকটাই যেমন: bangla-web-learning.vercel.app", "Vercel builds the site itself and gives you a live link — like this site's own link: bangla-web-learning.vercel.app")],
+            ["এরপর প্রতিটা push-এ অটো লাইভ", L("নতুন commit push করলেই সাইট নিজে থেকে আপডেট — আলাদা করে কিছু করতে হয় না।", "Every new push updates the site by itself — nothing else to do.")]
+          ]
+        };
+        var lines = SETS[mode] || SETS.git;
+        var shown = 0;
+        stage.innerHTML = '<div class="term" id="gtTerm"></div>'
+          + '<div class="controls"><button type="button" class="ctl-btn primary" id="gtNext"></button>'
+          + '<button type="button" class="ctl-btn" id="gtReset">' + L("আবার শুরু", "Start again") + "</button></div>";
+        function render(){
+          var term = stage.querySelector("#gtTerm");
+          var html = "";
+          for (var i = 0; i < shown; i++)
+            html += '<div><span class="cmd">$ ' + esc(lines[i][0]) + "</span></div><div>" + esc(lines[i][1]) + "</div>";
+          term.innerHTML = html || '<span style="opacity:.65">' + L("টার্মিনাল তৈরি — নিচের বাটনে একটা একটা করে ধাপ চালাও।", "Terminal ready — run the steps one by one with the button below.") + "</span>";
+          var btn = stage.querySelector("#gtNext");
+          btn.textContent = shown >= lines.length ? L("সব ধাপ শেষ ✓", "All steps done ✓") : L("পরের ধাপ চালাও →", "Run the next step →");
+          btn.disabled = shown >= lines.length;
+        }
+        stage.querySelector("#gtNext").addEventListener("click", function(){ if (shown < lines.length){ shown++; render(); } });
+        stage.querySelector("#gtReset").addEventListener("click", function(){ shown = 0; render(); });
+        render();
+      };
+
+      DEMOS.capstone = function(stage, opts){
+        var mode = opts.mode || "plan";
+        if (mode === "build"){
+          var parts = { header: true, about: true, projects: false, contact: false };
+          var labels = { header: L("শিরোনাম (নাম)", "Header (name)"), about: L("আমার সম্পর্কে", "About me"), projects: L("আমার প্রজেক্ট", "My projects"), contact: L("যোগাযোগ", "Contact") };
+          function renderB(){
+            var prev = "";
+            if (parts.header) prev += '<div style="background:var(--accent);color:#fff;border-radius:10px;padding:14px 18px;font-weight:700;font-size:1.15rem">' + L("আমি বিষ্ণু — ওয়েব শিখছি", "I am Bishnu — learning the web") + "</div>";
+            if (parts.about) prev += '<div style="border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px">' + L("আমি HTML, CSS আর JavaScript দিয়ে ছোট ছোট সাইট বানাই।", "I build small sites with HTML, CSS and JavaScript.") + "</div>";
+            if (parts.projects) prev += '<div style="border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px"><strong>' + L("আমার প্রজেক্ট:", "My projects:") + "</strong> " + L("ক্যালকুলেটর · আবহাওয়ার পেজ · এই লার্নিং ল্যাব", "Calculator · Weather page · This learning lab") + "</div>";
+            if (parts.contact) prev += '<div style="border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px">' + L("যোগাযোগ: GitHub-এ bisnukundu", "Contact: bisnukundu on GitHub") + "</div>";
+            stage.innerHTML = '<div style="border:2px dashed var(--line);border-radius:12px;padding:14px;background:var(--surface2)">' + (prev || '<div class="arr-empty">' + L("সব অংশ বন্ধ — একটা একটা করে চালু করো", "All sections are off — turn them on one by one") + "</div>") + "</div>"
+              + '<div class="controls">' + Object.keys(parts).map(function(k){
+                  return '<button type="button" class="ctl-btn" data-part="' + k + '" aria-pressed="' + parts[k] + '">' + labels[k] + "</button>";
+                }).join("") + "</div>";
+            stage.querySelectorAll("[data-part]").forEach(function(btn){
+              btn.addEventListener("click", function(){
+                var k = btn.getAttribute("data-part");
+                parts[k] = !parts[k];
+                renderB();
+              });
+            });
+          }
+          renderB();
+          return;
+        }
+        var items = opts.items || [];
+        var doneMap = {};
+        function renderC(){
+          var doneN = Object.keys(doneMap).length;
+          var html = '<div class="cap-bar"><i style="width:' + (items.length ? Math.round(doneN / items.length * 100) : 0) + '%"></i></div>';
+          items.forEach(function(it, i){
+            html += '<button type="button" class="cap-item' + (doneMap[i] ? " done" : "") + '" data-i="' + i + '"><span class="box">' + (doneMap[i] ? "✓" : "") + "</span><span>" + esc(T(it)) + "</span></button>";
+          });
+          html += '<div class="demo-note">' + num(doneN) + " / " + num(items.length) + " " + L("ধাপ শেষ", "steps done") + (doneN === items.length && items.length ? " — " + L("সব শেষ! 🎉", "All done! 🎉") : "") + "</div>";
+          stage.innerHTML = html;
+          stage.querySelectorAll(".cap-item").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              var i = +btn.getAttribute("data-i");
+              if (doneMap[i]) delete doneMap[i]; else doneMap[i] = true;
+              renderC();
+            });
+          });
+        }
+        renderC();
+      };
+
+      CATS.push({
+        id:"deploy", color:"#8a5a00",
+        name:{bn:"Git, হোস্টিং ও প্রজেক্ট", en:"Git, hosting & project"},
+        tag:{bn:"কোড সেভ করা, সাইট লাইভ করা, নিজের প্রজেক্ট", en:"Saving code, going live, your own project"},
+        lessons:[
+        {
+          id:"deploy-git",
+          title:{bn:"Git ও GitHub: কোডের টাইম মেশিন", en:"Git & GitHub: a time machine for code"},
+          steps:[
+            { demo:"gitdemo", opts:{mode:"git"},
+              t:{bn:"Git কী আর কেন দরকার?", en:"What is Git and why do you need it?"},
+              b:{bn:"কোড বদলাতে বদলাতে ভুল হয়ে গেলে আগের অবস্থায় ফেরার উপায় কী? Git প্রতিটা গুরুত্বপূর্ণ বদলের একটা সেভ-পয়েন্ট (commit) রাখে — যেন গেমের সেভ ফাইল। আর GitHub হলো সেই সেভগুলো অনলাইনে রাখার জায়গা: ব্যাকআপ, শেয়ার আর একসাথে কাজ — তিনটাই। উপরের টার্মিনালে ধাপগুলো একটা একটা করে চালাও।",
+                 en:"When code changes go wrong, how do you get back to how it was? Git keeps a save point (a commit) of every important change — like a game's save file. GitHub is where those saves live online: backup, sharing and working together, all three. Run the steps one by one in the terminal above."},
+              code:"git init\ngit add .\ngit commit -m \"প্রথম সংস্করণ\"\ngit push" },
+            { demo:"gitdemo", opts:{mode:"host"},
+              t:{bn:"GitHub Pages: ফ্রি হোস্টিং", en:"GitHub Pages: free hosting"},
+              b:{bn:"কোড GitHub-এ থাকলেই GitHub Pages দিয়ে সেটাকে সরাসরি লাইভ ওয়েবসাইট বানিয়ে ফেলা যায় — কোনো টাকা লাগে না, সার্ভার ভাড়াও না। Settings থেকে Pages চালু করে main ব্রাঞ্চ বাছলেই কয়েক মিনিটে তোমার সাইটের নিজের ঠিকানা তৈরি। উপরের ধাপগুলো চালিয়ে পুরো পথটা দেখে নাও।",
+                 en:"Once code is on GitHub, GitHub Pages can turn it directly into a live website — no money, no rented server. Turn Pages on in Settings, pick the main branch, and within minutes your site has its own address. Run the steps above and see the whole path."},
+              code:"// GitHub রিপোতে:\n// Settings → Pages → Source: main branch\n// লাইভ: https://<username>.github.io/<repo>/" },
+            { demo:"gitdemo", opts:{mode:"vercel"},
+              t:{bn:"Vercel: এক ক্লিকে ডেপ্লয়", en:"Vercel: deploy in one click"},
+              b:{bn:"Vercel আরও এক ধাপ এগিয়ে: GitHub রিপো যুক্ত করে দিলেই সে নিজে থেকে সাইট বানিয়ে লাইভ লিংক দেয়, আর এরপর প্রতিটা নতুন push-এ সাইট নিজে থেকেই আপডেট হয়। এই লার্নিং ল্যাবটাই Vercel-এ চলে — আসল লাইভ লিংক: https://bangla-web-learning.vercel.app । উপরের ধাপগুলোতে পুরো প্রক্রিয়াটা দেখো।",
+                 en:"Vercel goes one step further: connect a GitHub repo and it builds the site and gives you a live link by itself — and after that, every new push updates the site automatically. This learning lab itself runs on Vercel — its real live link: https://bangla-web-learning.vercel.app . See the whole process in the steps above."},
+              code:"// vercel.com → New Project\n// → GitHub রিপো Import → Deploy\n// → https://bangla-web-learning.vercel.app" }
+          ]
+        },
+        {
+          id:"deploy-capstone",
+          title:{bn:"ক্যাপস্টোন প্রজেক্ট: নিজের পোর্টফোলিও সাইট", en:"Capstone project: your own portfolio site"},
+          steps:[
+            { demo:"capstone", opts:{mode:"plan", items:[
+                {bn:"বিষয় ঠিক করো — নিজের প্রোফাইল/পোর্টফোলিও পেজ", en:"Pick the subject — your own profile/portfolio page"},
+                {bn:"কাগজে বা খাতায় লেআউটটা এঁকে নাও", en:"Sketch the layout on paper first"},
+                {bn:"HTML দিয়ে কাঠামো বানাও (header, main, footer)", en:"Build the structure in HTML (header, main, footer)"},
+                {bn:"CSS দিয়ে রং, ফন্ট আর ফাঁক সাজাও", en:"Style it with CSS — colours, fonts, spacing"},
+                {bn:"একটা JavaScript ইন্টার‌্যাকশন যোগ করো (যেমন থিম বাটন)", en:"Add one JavaScript interaction (like a theme button)"},
+                {bn:"মোবাইলে খুলে দেখে ভাঙা জিনিস ঠিক করো", en:"Open it on a phone and fix what breaks"},
+                {bn:"GitHub-এ push করে Vercel/Pages-এ লাইভ করো", en:"Push to GitHub and take it live on Vercel/Pages"}
+              ]},
+              t:{bn:"পরিকল্পনা: ছোট করে শুরু করো", en:"The plan: start small"},
+              b:{bn:"সব শেখা একসাথে কাজে লাগানোর সেরা উপায় একটা আসল প্রজেক্ট। প্রথম প্রজেক্টটা ছোট রাখো — নিজের এক পেজের পোর্টফোলিও। উপরের তালিকার প্রতিটা ধাপ শেষ করে টিক দাও; সব টিক মানে তোমার পরিকল্পনা তৈরি।",
+                 en:"The best way to use everything you learned is one real project. Keep the first one small — a one-page portfolio of yourself. Tick each step in the list above as you finish it; all ticks means your plan is ready."},
+              code:"// প্রজেক্টের নিয়ম:\n// ১) ছোট শুরু  ২) আগে শেষ করা  ৩) তারপর সাজানো" },
+            { demo:"capstone", opts:{mode:"build"},
+              t:{bn:"বানানো: অংশগুলো জোড়া দাও", en:"Building: join the parts together"},
+              b:{bn:"পোর্টফোলিওর চারটা অংশ — শিরোনাম, আমার সম্পর্কে, প্রজেক্ট, যোগাযোগ। উপরে বাটনগুলো চালু-বন্ধ করে দেখো প্রতিটা অংশ পেজে কী যোগ করে। আসল প্রজেক্টে এই অংশগুলোই তুমি HTML দিয়ে লিখবে, CSS দিয়ে সাজাবে। কোনো অংশ বাদ পড়লে পেজটা অসম্পূর্ণ লাগে — চারটাই রাখো।",
+                 en:"A portfolio has four parts — header, about, projects, contact. Toggle the buttons above and watch what each part adds to the page. In the real project you will write these parts in HTML and style them with CSS. Miss one and the page feels incomplete — keep all four."},
+              code:"<header> নাম ও পরিচয় </header>\n<main>\n  <section> আমার সম্পর্কে </section>\n  <section> প্রজেক্ট </section>\n</main>\n<footer> যোগাযোগ </footer>" },
+            { demo:"capstone", opts:{mode:"deploy", items:[
+                {bn:"GitHub-এ নতুন রিপো বানানো হয়েছে", en:"Created a new repo on GitHub"},
+                {bn:"সব কোড commit করে push করা হয়েছে", en:"Committed and pushed all the code"},
+                {bn:"Vercel বা GitHub Pages-এ লাইভ করা হয়েছে", en:"Taken live on Vercel or GitHub Pages"},
+                {bn:"লাইভ লিংকটা একজন বন্ধুকে পাঠিয়েছি", en:"Sent the live link to a friend"},
+                {bn:"ফিডব্যাক শুনে অন্তত একটা জিনিস উন্নত করেছি", en:"Improved at least one thing after feedback"}
+              ]},
+              t:{bn:"লাইভ করা আর শেয়ার করা", en:"Going live and sharing it"},
+              b:{bn:"প্রজেক্ট শেষ মানে শুধু নিজের কম্পিউটারে চলা নয় — সবার জন্য লাইভ করা। আগের পাঠের ধাপে GitHub-এ push করে Vercel বা Pages-এ লাইভ করো, লিংকটা বন্ধুদের পাঠাও, আর তাদের মতামত শুনে একটা জিনিস হলেও উন্নত করো। উপরের তালিকায় টিক দিয়ে নিজের অগ্রগতি মাপো।",
+                 en:"A finished project does not just run on your own computer — it is live for everyone. Using the previous lesson's steps, push to GitHub, go live on Vercel or Pages, send the link to friends, and improve at least one thing from their feedback. Measure your progress with the checklist above."},
+              code:"git add . && git commit -m \"পোর্টফোলিও তৈরি\"\ngit push\n// → Vercel অটো-ডেপ্লয় → লাইভ! 🎉" }
+          ]
+        }
+        ]
+      });
+    </script>
+
+    <script>
+      "use strict";
+      /* ================= RESTORE: progress, theme, language, current lesson ================= */
+      (function(){
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) {}
+        if (saved){
+          if (saved.completed) completed = saved.completed;
+          if (saved.seenSteps) seenSteps = saved.seenSteps;
+          if (saved.lastStep) lastStep = saved.lastStep;
+          if (saved.openCats) openCats = saved.openCats;
+          if (saved.theme === "light" || saved.theme === "dark" || saved.theme === "auto") THEME = saved.theme;
+          if (saved.lang === "en" || saved.lang === "bn") LANG = saved.lang;
+          if (saved.cur && CATS[saved.cur.cat] && CATS[saved.cur.cat].lessons[saved.cur.lesson]){
+            cur.cat = saved.cur.cat; cur.lesson = saved.cur.lesson;
+            cur.step = Math.min(saved.cur.step || 0, CATS[cur.cat].lessons[cur.lesson].steps.length - 1);
+          }
+        }
+        var fromHash = parseHash();
+        if (fromHash){
+          cur.cat = fromHash.ci; cur.lesson = fromHash.li;
+          cur.step = Math.min(lastStep[lessonKey(cur.cat, cur.lesson)] || 0, CATS[cur.cat].lessons[cur.lesson].steps.length - 1);
+          openCats[CATS[cur.cat].id] = true;
+        }
+        applyTheme();
+        setLang(LANG);
+      })();
     </script>
     <script>
       "use strict";
@@ -10440,6 +10976,7 @@
           CATS.forEach(function(c){ c.lessons.forEach(function(l){ steps += l.steps.length; }); });
           document.getElementById("heroLessons").textContent = num(totalLessons());
           document.getElementById("heroSteps").textContent = num(steps);
+          document.getElementById("heroCats").textContent = num(CATS.length);
         } catch (e) { /* stats stay as placeholders */ }
 
         var hero = document.getElementById("hero");
