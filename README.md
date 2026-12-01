@@ -14,7 +14,7 @@ Algo Lab-এর স্টাইলে তৈরি, বাংলায় ভি
 WordPress আপাতত নেই।
 
 ## কাঠামো
-- ৭টি ক্যাটাগরি, ১৩৩টি পাঠ, ৩৮৪টি ধাপ (W3Schools / MDN-এর টপিক তালিকা অনুসরণ করে)
+- ৭টি ক্যাটাগরি, ১৪৬টি পাঠ, ৪০৮টি ধাপ (W3Schools / MDN-এর টপিক তালিকা অনুসরণ করে)
 - CSS: W3Schools-এর ক্রমে ৪৯টি পাঠ (কুইজসহ) — Introduction/Syntax/How To থেকে HSL, backgrounds, borders, outline, combinators, pseudo-class/element, nav/dropdown, gallery/sprites, attribute selector, counters, units/specificity/!important, calc/clamp, gradients, shadows, 3D transforms, object-fit/masking, @property, flex/grid items, 12-column, @supports ও RWD পর্যন্ত
 - HTML: অ্যাট্রিবিউট, টেবিল, ফর্ম, সিম্যান্টিক ট্যাগ, মিডিয়া, Canvas, SVG, iframe/sandbox, Entities, ইনপুটের আরও ধরন, Drag-Drop, Web Storage, Geolocation
 - JavaScript: variable থেকে Promise/async-await, fetch/API, Class, Scope/Closure, error handling পর্যন্ত
@@ -39,3 +39,10 @@ WordPress আপাতত নেই।
 - English মোডে সব অঙ্ক লাতিন; ডুপ্লিকেট পাঠ মিলিয়ে দেওয়া হয়েছে
 - ফুটারে লেখক, GitHub রিপো ও Vercel লাইভ লিংক; meta description ও Open Graph ট্যাগ
 - লাইভ সাইট: https://bangla-web-learning.vercel.app
+
+## ১ ডিসেম্বরের P1/P2 ফিক্স
+- English মোড পুরোপুরি ইংরেজি — ৪০৯টি কোড নমুনার একটিতেও বাংলা থাকে না
+- প্রতিটা ক্যাটাগরিতে ৫ কাজের হাতে-কলমে এক্সারসাইজ/প্রজেক্ট পাঠ (স্টার্টার কোডসহ)
+- নতুন পাঠ: React useState গভীর পাঠ, TypeScript পরিচিতি, Node.js/npm পরিচিতি, অ্যাক্সেসিবিলিটি ৩টি পাঠ
+- টুলবারে ও প্রতিটা পাঠে লিংক কপি/শেয়ার বাটন
+- পারফরম্যান্স: শুধু বর্তমান পাঠের ডেমো মাউন্ট হয়; মোবাইল লেআউট যাচাই করা
