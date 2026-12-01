@@ -623,10 +623,239 @@
       }
     </style>
 
+    <style>
+      /* ================= REDESIGN v8: professional learning-platform design =================
+         Calm editorial system: solid surfaces, one accent, clear type hierarchy,
+         a real stepper instead of bare number dots, collapsible sidebar & hero. */
+      :root{ --side-w:300px; --head-h:58px; --foot-bg:#0d1f18; --foot-ink:#dce8df; --foot-ink2:#9db4a6; }
+      html[data-theme="dark"]{ --foot-bg:#050b09; }
+      @media (prefers-color-scheme: dark){ :root{ --foot-bg:#050b09; } }
+      html[data-theme="light"]{ --foot-bg:#0d1f18; }
+
+      body{ background:
+          radial-gradient(760px 380px at 88% -60px, rgba(28,111,217,.08), transparent 60%),
+          radial-gradient(680px 420px at -100px 0%, rgba(11,122,92,.07), transparent 60%),
+          var(--bg); }
+
+      /* ---------- toolbar ---------- */
+      .toolbar{ min-height:var(--head-h); padding:8px 18px; gap:10px; background:var(--surface);
+        -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid var(--line);
+        box-shadow:0 1px 0 rgba(15,35,28,.03), 0 10px 24px -18px rgba(15,35,28,.25); }
+      .brand{ font-family:"Baloo Da 2","Hind Siliguri",sans-serif; font-size:1.12rem; }
+      .brand .mark{ background:var(--accent); box-shadow:none; border-radius:9px; }
+      .tool-btn{ display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--line);
+        background:var(--surface); color:var(--ink); border-radius:10px; padding:7px 14px;
+        font-size:.92rem; font-weight:700; min-height:38px; transition:border-color .18s, background .18s, transform .18s; }
+      .tool-btn:hover{ border-color:var(--accent); transform:translateY(-1px); }
+      .tool-btn[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+      .tool-btn .tb-ico{ font-size:1.02rem; line-height:1; }
+      .progress-chip{ background:var(--accent-soft); border-color:transparent; color:var(--accent); font-weight:700; }
+      html[data-theme="dark"] .progress-chip{ color:var(--accent); }
+      .lang-toggle button[aria-pressed="true"], .theme-btn, .share-btn{ box-shadow:none; }
+      .lang-toggle button[aria-pressed="true"]{ background:var(--accent); }
+
+      /* ---------- hero: closable, with a slim restore strip ---------- */
+      .hero{ min-height:360px; }
+      .hero-close{ position:absolute; top:16px; right:16px; z-index:3; width:40px; height:40px; border-radius:50%;
+        border:1px solid rgba(255,255,255,.35); background:rgba(6,14,24,.45); color:#fff; font-size:1rem; font-weight:700;
+        cursor:pointer; display:grid; place-items:center; transition:background .2s, transform .2s; }
+      .hero-close:hover{ background:rgba(6,14,24,.75); transform:rotate(90deg); }
+      .hero.closing{ transition:opacity .3s ease, transform .3s ease; opacity:0; transform:translateY(-10px); }
+      .hero-strip{ max-width:1360px; margin:14px auto 0; padding:10px 18px; border:1px dashed var(--line);
+        border-radius:12px; background:var(--surface); color:var(--ink2); font-size:.93rem;
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+      .hero-strip[hidden]{ display:none; }
+      .hero-strip button{ margin-left:auto; border:1.5px solid var(--accent); background:var(--surface); color:var(--accent);
+        border-radius:9px; padding:6px 14px; font-weight:700; font-size:.9rem; min-height:36px; cursor:pointer; }
+      .hero-strip button:hover{ background:var(--accent); color:var(--accent-ink); }
+      .hero-cta{ background:var(--accent); box-shadow:0 12px 26px -10px rgba(11,122,92,.55); }
+      .hero-cta:hover{ box-shadow:0 16px 32px -10px rgba(11,122,92,.65); }
+
+      /* ---------- layout & sidebar ---------- */
+      .layout{ grid-template-columns:var(--side-w) minmax(0,1fr); max-width:1440px;
+        transition:grid-template-columns .35s cubic-bezier(.22,.8,.3,1); }
+      body.side-hidden .layout{ grid-template-columns:0 minmax(0,1fr); }
+      aside{ top:var(--head-h); max-height:calc(100vh - var(--head-h)); background:var(--surface);
+        border-right:1px solid var(--line); padding:18px 16px 30px;
+        transition:opacity .25s ease, visibility .25s; }
+      body.side-hidden aside{ opacity:0; visibility:hidden; padding-left:0; padding-right:0; border-right:0; overflow:hidden; }
+      main{ padding:26px 34px 64px; }
+      #main > *{ max-width:900px; }
+      body.side-hidden #main > *{ max-width:980px; }
+
+      /* search: one clear, friendly box */
+      .side-tools{ border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:14px; }
+      .search-wrap{ position:relative; }
+      .search-wrap::before{ content:""; position:absolute; left:13px; top:50%; width:17px; height:17px;
+        transform:translateY(-50%); pointer-events:none; opacity:.55;
+        background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7a5c' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E"); }
+      .side-tools input[type="search"]{ width:100%; min-height:46px; padding:10px 14px 10px 40px; font-size:.98rem;
+        border:1.5px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--ink);
+        transition:border-color .18s, box-shadow .18s, background .18s; }
+      .side-tools input[type="search"]:focus{ outline:none; border-color:var(--accent); background:var(--surface);
+        box-shadow:0 0 0 4px var(--accent-soft); }
+      .side-tools input[type="search"]::placeholder{ color:var(--ink2); }
+
+      /* search results dropdown panel */
+      .search-results{ margin-top:10px; border:1.5px solid var(--accent); border-radius:14px; background:var(--surface);
+        box-shadow:var(--shadow-lg); overflow:hidden; animation:srIn .22s cubic-bezier(.22,.8,.3,1) both; }
+      @keyframes srIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+      .sr-head{ font-size:.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--accent);
+        padding:10px 14px 4px; }
+      .sr-item{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:0; background:none;
+        padding:9px 14px; font-size:.94rem; color:var(--ink); cursor:pointer; line-height:1.4; }
+      .sr-item:hover, .sr-item:focus-visible{ background:var(--accent-soft); }
+      .sr-item .sr-name{ font-family:"JetBrains Mono",monospace; font-weight:600; font-size:.9rem; white-space:nowrap; }
+      .sr-item .sr-sub{ color:var(--ink2); font-size:.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .sr-item .sr-cat{ margin-left:auto; flex:none; font-size:.72rem; font-weight:800; color:#fff; border-radius:999px; padding:2px 8px; }
+      .sr-empty{ padding:12px 14px; color:var(--ink2); font-size:.9rem; }
+      .sr-foot{ padding:8px 14px 10px; font-size:.8rem; color:var(--ink2); border-top:1px dashed var(--line); }
+
+      .ref-open-btn{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:10px;
+        border:1.5px solid var(--accent); background:var(--accent-soft); color:var(--accent); border-radius:11px;
+        padding:9px 12px; font-weight:800; font-size:.93rem; min-height:42px; cursor:pointer; transition:background .18s, color .18s; }
+      .ref-open-btn:hover{ background:var(--accent); color:var(--accent-ink); }
+
+      /* sidebar categories & lessons */
+      .cat-head{ padding:10px 10px; border-radius:11px; }
+      .cat-head .cat-name{ font-family:"Baloo Da 2","Hind Siliguri",sans-serif; font-size:1.05rem; }
+      .cat-head .cat-prog{ background:var(--surface2); color:var(--ink2); }
+      .lesson-list{ counter-reset:les; padding-left:14px; }
+      .lesson-list li{ counter-increment:les; }
+      .lesson-list button{ gap:9px; padding:8px 10px 8px 8px; border-radius:10px; align-items:center; }
+      .lesson-list button::before{ content:counter(les, bengali); flex:none; width:24px; height:24px; border-radius:8px;
+        background:var(--surface2); color:var(--ink2); font-size:.78rem; font-weight:700; display:grid; place-items:center; }
+      html[lang="en"] .lesson-list button::before{ content:counter(les); }
+      .lesson-list button.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+      .lesson-list button.active::before{ background:var(--accent); color:var(--accent-ink); }
+      .lesson-list button:hover::before{ background:var(--accent-soft); color:var(--accent); }
+
+      /* ---------- stepper: labelled pills + progress track (replaces bare 1-2-3 dots) ---------- */
+      .stepper{ display:flex; align-items:center; gap:0; flex-wrap:wrap; margin:2px 0 10px; }
+      .step-pill{ display:inline-flex; align-items:center; gap:8px; border:1.5px solid var(--line); background:var(--surface);
+        border-radius:999px; padding:5px 14px 5px 5px; font-weight:700; font-size:.9rem; color:var(--ink2);
+        min-height:40px; cursor:pointer; transition:border-color .18s, background .18s, color .18s, transform .18s; }
+      .step-pill:hover{ border-color:var(--accent); transform:translateY(-1px); }
+      .step-pill .sp-num{ width:28px; height:28px; border-radius:50%; background:var(--surface2); color:var(--ink2);
+        display:grid; place-items:center; font-size:.88rem; font-weight:800; flex:none; }
+      .step-pill.seen{ border-color:var(--accent); color:var(--accent); }
+      .step-pill.seen .sp-num{ background:var(--accent-soft); color:var(--accent); }
+      .step-pill.cur{ background:var(--accent); border-color:var(--accent); color:#fff;
+        box-shadow:0 8px 18px -8px rgba(11,122,92,.6); }
+      .step-pill.cur .sp-num{ background:rgba(255,255,255,.22); color:#fff; }
+      .sp-line{ flex:0 1 26px; height:2px; background:var(--line); margin:0 6px; border-radius:2px; }
+      .step-track{ height:6px; background:var(--surface2); border-radius:99px; overflow:hidden; margin:0 0 18px; max-width:520px; }
+      .step-track i{ display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .45s cubic-bezier(.22,.8,.3,1); }
+
+      /* ---------- cards & controls: solid, calm, professional ---------- */
+      .stage-card,.explain-card{ background:var(--surface); -webkit-backdrop-filter:none; backdrop-filter:none;
+        border:1px solid var(--line); box-shadow:var(--shadow); border-radius:18px; }
+      .stage-card::before{ left:0; right:0; height:4px; border-radius:18px 18px 0 0;
+        background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+      .stage-label{ text-transform:none; letter-spacing:0; font-size:.92rem; color:var(--ink2); }
+      .stage-label::before{ content:"● "; color:var(--accent); font-size:.7rem; vertical-align:2px; }
+      .ctl-btn{ background:var(--surface); }
+      .ctl-btn[aria-pressed="true"], .ctl-btn.primary{ background:var(--accent); box-shadow:none; }
+      .step-nav .nav-btn.next{ background:var(--accent); box-shadow:none; }
+      .big-btn{ background:var(--accent); box-shadow:0 10px 20px -10px rgba(11,122,92,.55); }
+      .crumb .tag{ box-shadow:none; }
+      h1.lesson-title{ font-size:1.85rem; }
+      .explain-card h2{ font-size:1.3rem; }
+
+      /* ---------- reference views ---------- */
+      .ref-head h1{ font-family:"Baloo Da 2","Hind Siliguri",sans-serif; font-size:1.9rem; margin:6px 0 6px; line-height:1.3; }
+      .ref-head p{ color:var(--ink2); margin:0 0 16px; max-width:64ch; }
+      .ref-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+      .ref-chip{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink2); border-radius:999px;
+        padding:7px 16px; font-weight:700; font-size:.92rem; min-height:38px; cursor:pointer; transition:all .18s; }
+      .ref-chip:hover{ border-color:var(--accent); color:var(--ink); }
+      .ref-chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      .ref-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+      .ref-card{ text-align:left; border:1.5px solid var(--line); background:var(--surface); border-radius:14px;
+        padding:15px 16px; cursor:pointer; color:var(--ink); display:grid; gap:5px; align-content:start;
+        transition:transform .18s, border-color .18s, box-shadow .18s; animation:srIn .35s cubic-bezier(.22,.8,.3,1) both; }
+      .ref-card:hover{ transform:translateY(-3px); border-color:var(--accent); box-shadow:var(--shadow-lg); }
+      .ref-card .rc-top{ display:flex; align-items:center; gap:8px; }
+      .ref-card .rc-name{ font-family:"JetBrains Mono",monospace; font-weight:600; font-size:.98rem; word-break:break-word; }
+      .kind-badge{ flex:none; font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 9px;
+        background:var(--accent-soft); color:var(--accent); }
+      .ref-card .rc-cat{ margin-left:auto; flex:none; font-size:.72rem; font-weight:800; color:#fff; border-radius:999px; padding:2px 8px; }
+      .ref-card .rc-what{ font-size:.88rem; color:var(--ink2); line-height:1.55; }
+      .back-btn{ display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--line); background:var(--surface);
+        color:var(--ink); border-radius:10px; padding:8px 16px; font-weight:700; font-size:.93rem; min-height:40px; cursor:pointer; }
+      .back-btn:hover{ border-color:var(--accent); color:var(--accent); }
+      .ref-title-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 4px; }
+      .ref-title-row h1{ font-family:"JetBrains Mono",monospace; font-size:1.7rem; margin:0; word-break:break-word; }
+      .ref-sec{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+        padding:18px 22px; margin-bottom:14px; animation:srIn .35s cubic-bezier(.22,.8,.3,1) both; }
+      .ref-sec h2{ font-family:"Baloo Da 2","Hind Siliguri",sans-serif; font-size:1.15rem; margin:0 0 7px; display:flex; gap:9px; align-items:center; }
+      .ref-sec h2 .rs-ico{ width:30px; height:30px; border-radius:9px; background:var(--accent-soft); color:var(--accent);
+        display:grid; place-items:center; font-size:.95rem; flex:none; }
+      .ref-sec p{ margin:0; max-width:68ch; }
+      .ref-sec.warn-sec h2 .rs-ico{ background:#fdf3e3; color:#b45309; }
+      html[data-theme="dark"] .ref-sec.warn-sec h2 .rs-ico{ background:#3d2c10; color:#f0a34a; }
+      .ref-related{ display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+      .ref-rel-btn{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+        padding:7px 15px; font-weight:600; font-size:.9rem; min-height:38px; cursor:pointer; }
+      .ref-rel-btn:hover{ border-color:var(--accent); color:var(--accent); }
+      .ref-rel-btn.go{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+      /* ---------- footer: full-width professional band ---------- */
+      footer{ max-width:none; margin:0; padding:0; border-top:0; background:var(--foot-bg); color:var(--foot-ink); }
+      .foot-inner{ max-width:1360px; margin:0 auto; padding:44px 30px 0; }
+      .foot-grid{ display:grid; grid-template-columns:1.5fr 1.3fr 1fr 1fr; gap:34px; }
+      .foot-col h3{ font-family:"Baloo Da 2","Hind Siliguri",sans-serif; font-size:1rem; margin:0 0 14px; color:#fff;
+        letter-spacing:.02em; }
+      .foot-col p{ color:var(--foot-ink2); font-size:.92rem; line-height:1.7; margin:0 0 10px; }
+      .foot-brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.08rem; color:#fff;
+        font-family:"Baloo Da 2","Hind Siliguri",sans-serif; margin-bottom:12px; }
+      .foot-brand .mark{ width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff;
+        display:grid; place-items:center; font-family:"JetBrains Mono",monospace; font-size:.95rem; }
+      .foot-credit{ color:var(--foot-ink)!important; font-weight:600; }
+      .foot-col a, .foot-col > button{ display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+        color:var(--foot-ink2); background:none; border:0; padding:6px 0; font-size:.93rem; font-weight:500;
+        text-decoration:none; cursor:pointer; font-family:inherit; line-height:1.5; min-height:32px; }
+      .foot-col a:hover, .foot-col > button:hover{ color:#fff; }
+      .foot-dot{ width:9px; height:9px; border-radius:3px; flex:none; }
+      .foot-col .to-top{ width:auto; border:1.5px solid rgba(255,255,255,.3); border-radius:10px; padding:8px 16px;
+        color:var(--foot-ink); font-weight:700; margin-top:6px; display:inline-flex; }
+      .foot-col .to-top:hover{ border-color:#fff; color:#fff; }
+      .foot-bar{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:38px;
+        padding:18px 0 22px; border-top:1px solid rgba(255,255,255,.14); font-size:.87rem; color:var(--foot-ink2); }
+
+      /* ---------- responsive ---------- */
+      @media (max-width:1100px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+      @media (max-width:900px){
+        .layout{ grid-template-columns:1fr; }
+        body.side-hidden .layout{ grid-template-columns:1fr; }
+        aside{ top:var(--head-h); }
+        body.side-hidden aside{ display:none; }
+        main{ padding:20px 16px 54px; }
+        #main > *{ max-width:none; }
+        .tool-btn .tb-lbl{ display:none; }
+        .tool-btn{ padding:7px 11px; }
+        .hero-strip{ margin:12px 12px 0; }
+        .step-pill .sp-lbl{ font-size:.84rem; }
+        .foot-inner{ padding:34px 18px 0; }
+      }
+      @media (max-width:560px){
+        .foot-grid{ grid-template-columns:1fr; gap:26px; }
+        .ref-title-row h1{ font-size:1.35rem; }
+        .ref-grid{ grid-template-columns:1fr; }
+        .stepper{ gap:4px 0; }
+        .sp-line{ flex-basis:12px; margin:0 3px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .layout, aside, .hero-close, .ref-card{ transition:none!important; }
+        .search-results, .ref-card, .ref-sec{ animation:none!important; }
+      }
+    </style>
+
   </head>
   <body>
     <div class="toolbar">
       <div class="brand"><span class="mark">&lt;/&gt;</span><span id="brandName">বাংলা ওয়েব লার্নিং ল্যাব</span></div>
+      <button class="tool-btn" id="sideToggle" type="button" aria-pressed="false" aria-controls="sidebar"><span class="tb-ico" aria-hidden="true">☰</span><span class="tb-lbl" id="sideToggleLbl">সাইডবার লুকাও</span></button>
       <div class="spacer"></div>
       <span class="progress-chip" id="progressChip"></span>
       <button class="share-btn" id="shareBtn" type="button" aria-label="Copy link to this lesson"><span aria-hidden="true">🔗</span><span id="shareLbl">লিংক কপি</span></button>
@@ -639,6 +868,7 @@
 
     <section class="hero" id="hero" aria-label="Welcome">
       <canvas id="bg3d" aria-hidden="true"></canvas>
+      <button class="hero-close" id="heroClose" type="button" aria-label="Hide banner">✕</button>
       <div class="hero-inner">
         <h1 id="heroTitle">দেখে দেখে, চাপ দিয়ে দিয়ে <span class="grad">ওয়েব ডেভেলপমেন্ট</span> শেখো</h1>
         <p id="heroSub">HTML থেকে শুরু করে CSS, JavaScript, PHP, React আর Vue — প্রতিটা পাঠে লাইভ ইন্টার‌্যাক্টিভ ডেমো, সহজ বাংলা ব্যাখ্যা আর হাতে-কলমে অনুশীলন। মাউস নাড়ালে পেছনের 3D জগৎটাও তোমার সঙ্গে নড়বে!</p>
@@ -650,10 +880,18 @@
         <button class="hero-cta" id="heroCta">শেখা শুরু করো →</button>
       </div>
     </section>
+    <div class="hero-strip" id="heroStrip" hidden>
+      <span id="heroStripTxt">স্বাগত ব্যানারটা লুকানো আছে — শেখায় মন দাও!</span>
+      <button type="button" id="heroShowBtn">ব্যানার আবার দেখাও</button>
+    </div>
     <div class="layout">
       <aside id="sidebar" aria-label="Lessons">
         <div class="side-tools">
-          <input type="search" id="sideSearch" placeholder="পাঠ খোঁজো… যেমন: flexbox" aria-label="Search lessons" />
+          <div class="search-wrap">
+            <input type="search" id="sideSearch" placeholder="ট্যাগ, মেথড বা পাঠ খোঁজো…" aria-label="Search lessons" autocomplete="off" />
+          </div>
+          <div id="searchResults" class="search-results" hidden></div>
+          <button class="ref-open-btn" id="refOpenBtn" type="button"><span aria-hidden="true">🏷</span> <span id="refOpenLbl">ট্যাগ ও মেথড রেফারেন্স</span></button>
           <div class="side-tools-row">
             <button class="side-tool-btn" id="collapseAllBtn">সব বন্ধ করো</button>
             <button class="side-tool-btn" id="expandAllBtn">সব খোলো</button>
@@ -1254,7 +1492,7 @@
         heroLessonsLbl: {bn:"টি পাঠ", en:"lessons"},
         heroStepsLbl:   {bn:"টি ইন্টার‌্যাক্টিভ ধাপ", en:"interactive steps"},
         heroCatsLbl:    {bn:"টি বিষয়", en:"subjects"},
-        searchPh:   {bn:"পাঠ খোঁজো… যেমন: flexbox", en:"Search lessons… e.g. flexbox"},
+        searchPh:   {bn:"ট্যাগ, মেথড বা পাঠ খোঁজো…", en:"Search tags, methods, lessons…"},
         collapseAll:{bn:"সব বন্ধ করো", en:"Collapse all"},
         expandAll:  {bn:"সব খোলো", en:"Expand all"},
         noResults:  {bn:"কোনো পাঠ মিললো না — অন্য শব্দে খুঁজে দেখো।", en:"No lessons matched — try another word."},
@@ -3703,7 +3941,10 @@
         var dots = "";
         les.steps.forEach(function(s, i){
           var cls = i === cur.step ? "cur" : (i <= (seenSteps[key] || 0) ? "seen" : "");
-          dots += '<button data-step="' + i + '" class="' + cls + '" aria-label="' + esc(T(UI.stepOf)) + " " + num(i + 1) + '">' + num(i + 1) + "</button>";
+          var mark = (i < cur.step || (i <= (seenSteps[key] || 0) && i !== cur.step)) ? "✓" : num(i + 1);
+          dots += '<button data-step="' + i + '" class="step-pill ' + cls + '" aria-label="' + esc(T(UI.stepOf)) + " " + num(i + 1) + '" aria-current="' + (i === cur.step ? "step" : "false") + '">'
+                + '<span class="sp-num">' + mark + '</span><span class="sp-lbl">' + esc(T(UI.stepOf)) + " " + num(i + 1) + "</span></button>"
+                + (i < les.steps.length - 1 ? '<span class="sp-line" aria-hidden="true"></span>' : "");
         });
 
         var rawCode = step.code;
@@ -3717,11 +3958,12 @@
           '<div class="crumb"><span class="tag" style="background:' + cat.color + '">' + esc(T(cat.name)) + '</span>'
           + '<span>' + esc(T(cat.tag)) + '</span></div>'
           + '<h1 class="lesson-title">' + esc(T(les.title)) + '</h1>'
-          + '<div class="lesson-share-row"><button class="share-btn small" id="lessonShareBtn" type="button">🔗 ' + esc(T(UI.share)) + '</button><span class="share-note">' + esc(T(UI.shareNote)) + '</span></div>' 
+          + '<div class="lesson-share-row"><button class="share-btn small" id="lessonShareBtn" type="button">🔗 ' + esc(T(UI.share)) + '</button><span class="share-note">' + esc(T(UI.shareNote)) + '</span></div>'
           + '<div class="step-meta">' + (LANG === "bn"
               ? num(les.steps.length) + "টি ধাপের মধ্যে ধাপ " + num(cur.step + 1)
               : "Step " + (cur.step + 1) + " of " + les.steps.length) + "</div>"
-          + '<div class="step-dots">' + dots + '</div>'
+          + '<div class="stepper">' + dots + '</div>'
+          + '<div class="step-track" role="progressbar" aria-valuemin="0" aria-valuemax="' + les.steps.length + '" aria-valuenow="' + (cur.step + 1) + '"><i style="width:' + Math.round(((cur.step + 1) / les.steps.length) * 100) + '%"></i></div>'
           + '<div class="stage-card"><div class="stage-label">' + esc(T(UI.stage)) + '</div>'
           + '<div class="stage" id="stage"></div></div>'
           + '<div class="explain-card"><h2>' + rich(step.t[LANG]) + '</h2><p>' + rich(step.b[LANG]) + '</p>'
@@ -3771,7 +4013,6 @@
           saveState();
           renderLesson();
         });
-
 
         /* share: copy this lesson's public link (canonical live site + lesson hash) */
         function shareLesson(btn){
@@ -3841,17 +4082,32 @@
       function renderFooter(){
         var foot = document.getElementById("pageFoot");
         if (!foot) return;
-        foot.innerHTML = "<div>" + esc(T(UI.foot)) + "</div>"
-          + '<div class="foot-cats">' + CATS.map(function(c, ci){
-              return '<button type="button" data-footcat="' + ci + '">' + esc(T(c.name)) + "</button>";
-            }).join("") + "</div>"
-          + '<div class="foot-links">'
-          + "<span>" + (LANG === "bn" ? "তৈরি করেছেন: বিষ্ণু কুন্ডু (Bishnu Kundu)" : "Created by Bishnu Kundu") + "</span>"
-          + '<a href="https://github.com/bisnukundu/bangla-web-learning" target="_blank" rel="noopener">GitHub: bisnukundu/bangla-web-learning</a>'
-          + '<a href="https://bangla-web-learning.vercel.app" target="_blank" rel="noopener">' + (LANG === "bn" ? "লাইভ সাইট: bangla-web-learning.vercel.app" : "Live site: bangla-web-learning.vercel.app") + "</a>"
-          + "<span>© 2026 Bangla Web Learning Lab</span>"
+        var bn = LANG === "bn";
+        foot.innerHTML = '<div class="foot-inner">'
+          + '<div class="foot-grid">'
+          + '<div class="foot-col foot-about">'
+          + '<div class="foot-brand"><span class="mark">&lt;/&gt;</span><span>' + esc(T(UI.brand)) + "</span></div>"
+          + "<p>" + esc(T(UI.foot)) + "</p>"
+          + '<p class="foot-credit">' + (bn ? "তৈরি করেছেন: বিষ্ণু কুন্ডু (Bishnu Kundu)" : "Created by Bishnu Kundu") + "</p>"
           + "</div>"
-          + '<button type="button" class="to-top" id="toTopBtn">' + (LANG === "bn" ? "↑ উপরে যাও" : "↑ Back to top") + "</button>";
+          + '<nav class="foot-col" aria-label="Subjects"><h3>' + (bn ? "বিষয়সমূহ" : "Subjects") + "</h3>"
+          + CATS.map(function(c, ci){
+              return '<button type="button" data-footcat="' + ci + '"><span class="foot-dot" style="background:' + c.color + '"></span>' + esc(T(c.name)) + " — " + esc(T(c.tag)) + "</button>";
+            }).join("")
+          + "</nav>"
+          + '<div class="foot-col"><h3>' + (bn ? "শেখার উপকরণ" : "Learning resources") + "</h3>"
+          + '<button type="button" data-open-ref="1">🏷 ' + (bn ? "ট্যাগ ও মেথড রেফারেন্স" : "Tag &amp; method reference") + "</button>"
+          + '<a href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN Web Docs ↗</a>'
+          + '<a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools ↗</a>'
+          + "</div>"
+          + '<div class="foot-col"><h3>' + (bn ? "প্রজেক্ট" : "Project") + "</h3>"
+          + '<a href="https://github.com/bisnukundu/bangla-web-learning" target="_blank" rel="noopener">GitHub ↗</a>'
+          + '<a href="https://bangla-web-learning.vercel.app" target="_blank" rel="noopener">' + (bn ? "লাইভ সাইট ↗" : "Live site ↗") + "</a>"
+          + '<button type="button" class="to-top" id="toTopBtn">' + (bn ? "↑ উপরে যাও" : "↑ Back to top") + "</button>"
+          + "</div>"
+          + "</div>"
+          + '<div class="foot-bar"><span>© 2026 Bangla Web Learning Lab</span><span>' + (bn ? "বাংলায় শেখো, নিজে বানিয়ে দেখো।" : "Learn in Bangla, build it yourself.") + "</span></div>"
+          + "</div>";
         foot.querySelectorAll("[data-footcat]").forEach(function(btn){
           btn.addEventListener("click", function(){ goToLesson(+btn.getAttribute("data-footcat"), 0); });
         });
@@ -3951,6 +4207,7 @@
       });
 
       document.addEventListener("keydown", function(e){
+        if (window.__VIEW === "ref") return;
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
         if (e.key === "ArrowRight") nextStepOrLesson();
         else if (e.key === "ArrowLeft") prevStepOrLesson();
@@ -12285,5 +12542,772 @@
         }
       })();
     </script>
+    <script>
+      "use strict";
+      /* ================= REFERENCE: every tag / property / method / function, explained =================
+         Each entry answers: এটা কী (what), কেন ব্যবহার করবে (why), ব্যবহার না করলে কী হয় (without),
+         কোড উদাহরণ (code), আর সাধারণ ভুল (mistake). Searchable from the sidebar search box. */
+      var REFERENCE = [
+      /* ---------- HTML ---------- */
+      { id:"h-heading", c:"html", n:"<h1> – <h6>", k:"tag", a:"h1 h2 h3 h4 h5 h6 heading শিরোনাম হেডিং",
+        w:{bn:"পেজের শিরোনাম লেখার ট্যাগ। <h1> সবচেয়ে বড় ও গুরুত্বপূর্ণ, <h6> সবচেয়ে ছোট — মোট ছয় ধাপের শিরোনাম-শ্রেণি।", en:"Tags for headings. <h1> is the biggest and most important, <h6> the smallest — six levels in all."},
+        y:{bn:"শিরোনাম দেখেই পাঠক ও Google বোঝে পেজটা কী নিয়ে। সার্চ র‍্যাংকিং (SEO) আর স্ক্রিন-রিডারের জন্য সঠিক ক্রমে h1→h2→h3 ব্যবহার জরুরি।", en:"Readers and Google understand the page from its headings. Using h1→h2→h3 in order matters for SEO and screen readers."},
+        wo:{bn:"শিরোনাম শুধু <p>-তে বড় ফন্ট দিয়ে লিখলে দেখতে একই লাগতে পারে, কিন্তু Google সেটাকে শিরোনাম মনে করবে না, পেজের গঠন ভেঙে যাবে, আর অন্ধ পাঠকের স্ক্রিন-রিডার বিষয় খুঁজে পাবে না।", en:"Writing a heading as a big <p> may look the same, but Google will not treat it as a heading, the page outline breaks, and screen readers cannot navigate by topic."},
+        code:"<h1>আমার ব্লগ</h1>\n<h2>আজকের লেখা</h2>\n<h3>প্রথম অংশ</h3>",
+        m:{bn:"এক পেজে একাধিক <h1> রাখা, বা শুধু বড় দেখাতে h1 ব্যবহার করা — আকার বদলাতে চাইলে CSS font-size ব্যবহার করো, ট্যাগের ধাপ লাফ দিও না।", en:"Putting several <h1>s on one page, or using h1 just for size — change size with CSS font-size instead, and never skip heading levels."},
+        les:"html-text" },
+      { id:"h-p", c:"html", n:"<p>", k:"tag", a:"p paragraph অনুচ্ছেদ প্যারাগ্রাফ",
+        w:{bn:"সাধারণ লেখার অনুচ্ছেদ বানানোর ট্যাগ। প্রতিটা <p> নতুন লাইনে শুরু হয়, নিচে নিজে থেকে ফাঁক রাখে।", en:"The paragraph tag for ordinary text. Each <p> starts on a new line and leaves space below itself."},
+        y:{bn:"লম্বা লেখা অনুচ্ছেদে ভাগ করলে পড়া সহজ হয়; ব্রাউজার আর স্ক্রিন-রিডার দুজনেই অনুচ্ছেদ ধরে ধরে এগোতে পারে।", en:"Splitting long text into paragraphs makes it readable; browsers and screen readers both move paragraph by paragraph."},
+        wo:{bn:"সব লেখা একটানা <div>-তে বা <br> দিয়ে ভাগ করে লিখলে গঠন থাকে না — পড়া কঠিন হয়, স্টাইল দেওয়াও ঝামেলা হয়।", en:"Dumping all text into a <div> split by <br> leaves no structure — hard to read and painful to style."},
+        code:"<p>আমি প্রতিদিন একটু একটু করে\nওয়েব ডেভেলপমেন্ট শিখছি।</p>",
+        m:{bn:"<p>-এর ভেতরে আরেকটা <p> বা বড় ব্লক (div, h1) বসানো — ব্রাউজার নিজে থেকে ট্যাগ বন্ধ করে দিয়ে লেআউট এলোমেলো করে দেবে।", en:"Nesting another <p> or a block (div, h1) inside a <p> — the browser auto-closes the tag and scrambles the layout."},
+        les:"html-text" },
+      { id:"h-a", c:"html", n:"<a>", k:"tag", a:"a anchor link href লিংক অ্যাংকর",
+        w:{bn:"লিংক বানানোর ট্যাগ। href অ্যাট্রিবিউটে গন্তব্যের ঠিকানা থাকে; ক্লিক করলেই সেখানে যাওয়া যায়।", en:"The link tag. The destination lives in the href attribute; clicking takes you there."},
+        y:{bn:"লিংক ছাড়া ওয়েব কল্পনাই করা যায় না — পেজ থেকে পেজে যাওয়া, ফাইল ডাউনলোড, ইমেইল খোলা, সবই <a> দিয়ে।", en:"The web is unimaginable without links — page to page, file downloads, opening email, all through <a>."},
+        wo:{bn:"লিংকের বদলে বাটনে JavaScript দিয়ে পেজ বদলালে নতুন ট্যাবে খোলা যায় না, লিংক কপি করা যায় না, Google-ও সেই পেজ খুঁজে পায় না।", en:"Using a JavaScript button instead of a link kills open-in-new-tab, link copying, and Google cannot discover the page either."},
+        code:'<a href="https://www.google.com">গুগলে যাও</a>\n<a href="about.html">আমার সম্পর্কে</a>',
+        m:{bn:"href ফাঁকা রাখা বা href=\"#\" দিয়ে ক্লিকের কাজ চালানো — পেজ উপরে লাফ দেয়। আর লিংকের লেখা হিসেবে শুধু 'এখানে ক্লিক করো' লেখা খারাপ অভ্যাস।", en:"Leaving href empty or using href=\"#\" for click actions — the page jumps to the top. And 'click here' as link text is poor practice."},
+        les:"html-list" },
+      { id:"h-img", c:"html", n:"<img>", k:"tag", a:"img image src alt ছবি ইমেজ",
+        w:{bn:"পেজে ছবি বসানোর ট্যাগ। src-তে ছবির ঠিকানা, alt-এ ছবির বর্ণনা। এটা খালি (void) ট্যাগ — বন্ধ করার ট্যাগ লাগে না।", en:"Puts an image on the page. src is the image address, alt its description. It is a void tag — no closing tag."},
+        y:{bn:"ছবি ছাড়া পেজ প্রাণহীন। alt লেখা থাকলে ছবি লোড না হলেও অর্থ বোঝা যায়, আর দৃষ্টিপ্রতিবন্ধী পাঠক শুনে বুঝতে পারেন ছবিতে কী আছে।", en:"Pages feel lifeless without images. With alt text, the meaning survives a failed load, and blind readers can hear what the picture shows."},
+        wo:{bn:"alt না দিলে স্ক্রিন-রিডার শুধু ফাইলের নাম পড়ে শোনায়, ছবি ভাঙলে পাঠক কিছুই বোঝে না, Google-ও ছবিটা চিনতে পারে না।", en:"Without alt, screen readers just read the file name, a broken image tells readers nothing, and Google cannot understand the picture."},
+        code:'<img src="ful.jpg" alt="একটি লাল গোলাপ ফুল" width="200">',
+        m:{bn:"alt-এ 'ছবি' বা ফাইলের নাম হুবহু লেখা; আর বড় ছবি ছোট না করে বসিয়ে পেজ ধীর করে দেওয়া।", en:"Writing 'image' or the raw file name as alt; and embedding huge uncompressed photos that slow the page down."},
+        les:"html-list" },
+      { id:"h-list", c:"html", n:"<ul>, <ol>, <li>", k:"tag", a:"ul ol li list তালিকা লিস্ট বুলেট",
+        w:{bn:"তালিকা বানানোর ট্যাগসমূহ: <ul> বুলেট-তালিকা, <ol> নম্বর-তালিকা, প্রতিটা আইটেম <li>।", en:"The list tags: <ul> for bullet lists, <ol> for numbered lists, each item an <li>."},
+        y:{bn:"মেনু, ধাপের সিরিয়াল, পণ্যের তালিকা — ক্রমযুক্ত তথ্য তালিকায় সাজালে পড়া ও স্টাইল দুটোই সহজ হয়।", en:"Menus, step sequences, product lists — ordered information is easier to read and style as a real list."},
+        wo:{bn:"তালিকার বদলে <br> দিয়ে লাইন ভাগ করে লিখলে স্ক্রিন-রিডার আইটেম গুনতে পারে না, স্টাইলও প্রতিটা লাইনে আলাদা করে দিতে হয়।", en:"Faking a list with <br> line breaks means screen readers cannot count items and every line needs separate styling."},
+        code:"<ul>\n  <li>চাল</li>\n  <li>ডাল</li>\n</ul>\n<ol>\n  <li>প্রথম ধাপ</li>\n  <li>দ্বিতীয় ধাপ</li>\n</ol>",
+        m:{bn:"<li> ছাড়া সরাসরি <ul>-এর ভেতরে লেখা বসানো, অথবা মেনুর জন্য তালিকা না ব্যবহার করা।", en:"Putting text directly inside <ul> without <li>, or not using a list for navigation menus."},
+        les:"html-list" },
+      { id:"h-div-span", c:"html", n:"<div> ও <span>", k:"tag", a:"div span container বাক্স কন্টেইনার",
+        w:{bn:"<div> ব্লক-পর্যায়ের ফাঁকা বাক্স (নতুন লাইনে শুরু, পুরো প্রস্থ নেয়), <span> লাইনের ভেতরের ছোট অংশ ঘিরে ধরার জন্য। নিজেদের কোনো অর্থ নেই — শুধু গোছানো আর স্টাইলের জন্য।", en:"<div> is a block-level empty box (new line, full width); <span> wraps a small inline piece. Neither has meaning of its own — they exist for grouping and styling."},
+        y:{bn:"লেআউট বানাতে ও লেখার অংশবিশেষে আলাদা স্টাইল দিতে এই দুটোই সবচেয়ে বেশি ব্যবহার হয়।", en:"These two are the most used tools for building layouts and styling parts of text differently."},
+        wo:{bn:"সব জায়গায় শুধু div ব্যবহার করলে (div-soup) পেজের অর্থ হারিয়ে যায় — যেখানে header, nav, main, article মানায়, সেখানে semantic ট্যাগই ভালো।", en:"Using only divs everywhere ('div soup') erases the page's meaning — where header, nav, main or article fits, the semantic tag is better."},
+        code:'<div class="card">\n  <h3>পণ্য</h3>\n  <p>দাম: <span class="price">৫০০ টাকা</span></p>\n</div>',
+        m:{bn:"লাইন ভাঙতে <div>-এর পর <div> জুড়ে দেওয়া, বা বাটনের কাজে div ব্যবহার করে কিবোর্ড-অ্যাক্সেস হারানো।", en:"Chaining divs just to break lines, or using a div as a button and losing keyboard access."} },
+      { id:"h-table", c:"html", n:"<table>", k:"tag", a:"table tr td th টেবিল ছক",
+        w:{bn:"সারি-কলামের ছকে ডেটা দেখানোর ট্যাগ: <table> পুরো ছক, <tr> সারি, <th> শিরোনাম-ঘর, <td> সাধারণ ঘর।", en:"Shows data in a row-and-column grid: <table> the whole grid, <tr> a row, <th> a header cell, <td> a data cell."},
+        y:{bn:"রেজাল্ট, দামের তালিকা, সময়সূচি — ছক আকারের ডেটার জন্য এটাই সঠিক ও অ্যাক্সেসিবল উপায়।", en:"Results, price lists, timetables — for grid-shaped data this is the correct, accessible tool."},
+        wo:{bn:"ছকের ডেটা div দিয়ে সাজালে স্ক্রিন-রিডার সারি-কলামের সম্পর্ক বোঝে না; উল্টো দিকে, পুরো পেজের লেআউট টেবিল দিয়ে বানানো আজকের দিনে ভুল পদ্ধতি।", en:"Faking grid data with divs hides row-column relationships from screen readers; conversely, laying out a whole page with tables is an outdated mistake."},
+        code:"<table>\n  <tr><th>নাম</th><th>নম্বর</th></tr>\n  <tr><td>রহিম</td><td>৯০</td></tr>\n</table>",
+        m:{bn:"শিরোনাম-ঘরেও <td> ব্যবহার করা — <th> দিলে স্ক্রিন-রিডার কোন ঘর কার শিরোনাম তা বলতে পারে।", en:"Using <td> for header cells too — with <th>, screen readers can announce which header a cell belongs to."} },
+      { id:"h-form", c:"html", n:"<form>", k:"tag", a:"form ফর্ম submit জমা",
+        w:{bn:"ব্যবহারকারীর তথ্য সংগ্রহ করে সার্ভারে পাঠানোর খোলস। ভেতরে input, label, button থাকে; action বলে তথ্য কোথায় যাবে, method বলে কীভাবে (GET/POST)।", en:"The shell that collects user input and sends it to a server. Inside live input, label and button; action says where data goes, method how (GET/POST)."},
+        y:{bn:"লগইন, রেজিস্ট্রেশন, সার্চ, অর্ডার — ব্যবহারকারীর কাছ থেকে তথ্য নেওয়ার প্রতিটা জায়গায় form লাগে।", en:"Login, signup, search, checkout — everywhere the user gives you data, you need a form."},
+        wo:{bn:"form ছাড়া শুধু input ছড়িয়ে রাখলে Enter চাপলে জমা হবে না, ব্রাউজারের তৈরি যাচাই (required, email) কাজ করবে না।", en:"Scattered inputs without a form do not submit on Enter, and built-in validation (required, email) never runs."},
+        code:'<form action="/login" method="post">\n  <label for="em">ইমেইল</label>\n  <input id="em" type="email" required>\n  <button type="submit">লগইন</button>\n</form>',
+        m:{bn:"পাসওয়ার্ড GET মেথডে পাঠানো (ঠিকানায় দেখা যায়!), আর জমা বাটনে type=\"submit\" না দিয়ে JavaScript-নির্ভর করা।", en:"Sending passwords with GET (visible in the address bar!), and making submit depend on JavaScript instead of type=\"submit\"."} },
+      { id:"h-input", c:"html", n:"<input>", k:"tag", a:"input type text email password number checkbox radio ইনপুট",
+        w:{bn:"এক লাইনের তথ্য নেওয়ার ঘর। type বদলালে রূপ বদলায়: text, email, password, number, date, checkbox, radio, file ইত্যাদি।", en:"A one-line data field. Changing type changes it completely: text, email, password, number, date, checkbox, radio, file and more."},
+        y:{bn:"type ঠিকমতো দিলে মোবাইলে সঠিক কিবোর্ড ওঠে, ব্রাউজার নিজে যাচাই করে, পাসওয়ার্ড লুকিয়ে থাকে — অনেক কাজ ফ্রি পাওয়া যায়।", en:"The right type gives the correct mobile keyboard, free browser validation, and hidden passwords — lots of work done for you."},
+        wo:{bn:"সবকিছুর জন্য type=\"text\" ব্যবহার করলে ইমেইল যাচাই হয় না, মোবাইলে সংখ্যার কিবোর্ড ওঠে না, পাসওয়ার্ড সবার সামনে দেখা যায়।", en:"Using type=\"text\" for everything means no email validation, no numeric keyboard on mobile, and passwords visible to everyone."},
+        code:'<input type="email" placeholder="তোমার ইমেইল">\n<input type="password">\n<input type="number" min="1" max="100">',
+        m:{bn:"placeholder-কেই label ভাবা — লিখতে শুরু করলেই লেখা হারিয়ে যায়; আলাদা <label> সবসময় দাও।", en:"Treating placeholder as the label — it vanishes as soon as typing starts; always add a real <label>."} },
+      { id:"h-button", c:"html", n:"<button>", k:"tag", a:"button বাটন click ক্লিক",
+        w:{bn:"ক্লিকযোগ্য বাটন বানানোর ট্যাগ। type হতে পারে submit (ফর্ম জমা), reset (মুছে ফেলা) বা button (সাধারণ, JavaScript-এর জন্য)।", en:"Makes a clickable button. Its type can be submit (send the form), reset (clear it) or button (plain, for JavaScript)."},
+        y:{bn:"আসল <button> কিবোর্ড দিয়ে (Tab + Enter) চালানো যায়, স্ক্রিন-রিডার চেনে, ফোকাস দেখা যায় — অ্যাক্সেসিবিলিটির জন্য এটাই সঠিক।", en:"A real <button> works with keyboard (Tab + Enter), is recognised by screen readers and shows focus — the accessible choice."},
+        wo:{bn:"বাটনের বদলে <div> বা <a> ব্যবহার করলে কিবোর্ড-ব্যবহারকারী আটকে যান, আর form-এর ভেতরে type না দিলে বাটন নিজে থেকে ফর্ম জমা দিয়ে পেজ রিলোড করে দেয়।", en:"Using a <div> or <a> as a button traps keyboard users, and a button inside a form without a type submits and reloads the page unexpectedly."},
+        code:'<button type="button" onclick="...">চাপ দাও</button>\n<button type="submit">জমা দাও</button>',
+        m:{bn:"form-এর ভেতরের সাধারণ বাটনে type=\"button\" দিতে ভুলে যাওয়া — সবচেয়ে বেশি হওয়া ভুলগুলোর একটা।", en:"Forgetting type=\"button\" on a plain button inside a form — one of the most common bugs."} },
+      { id:"h-semantic", c:"html", n:"Semantic ট্যাগ", k:"tag", a:"header footer nav main section article aside semantic সিমান্টিক",
+        w:{bn:"অর্থবহ ট্যাগ: <header> উপরিভাগ, <nav> মেনু, <main> আসল অংশ, <article> স্বয়ংসম্পূর্ণ লেখা, <section> অংশ, <aside> পাশের তথ্য, <footer> নিচের অংশ।", en:"Meaningful tags: <header> top area, <nav> menu, <main> the real content, <article> a self-contained piece, <section> a part, <aside> side info, <footer> the bottom."},
+        y:{bn:"নাম শুনেই বোঝা যায় কোন অংশ কী — Google, স্ক্রিন-রিডার আর ভবিষ্যতের তুমি, সবার জন্যই কোড পড়া সহজ হয়।", en:"The name itself says what each part is — easier for Google, screen readers, and future-you to read the code."},
+        wo:{bn:"সব <div> দিয়ে বানালে পেজ দেখতে একই থাকে, কিন্তু যন্ত্রের কাছে অর্থহীন — SEO ও অ্যাক্সেসিবিলিটি দুটোতেই ক্ষতি।", en:"All-div pages look identical but mean nothing to machines — both SEO and accessibility suffer."},
+        code:"<header>লোগো ও মেনু</header>\n<main>\n  <article>আমার প্রথম ব্লগ</article>\n</main>\n<footer>কপিরাইট</footer>",
+        m:{bn:"এক পেজে একাধিক <main> রাখা, বা শুধু স্টাইলের জন্য semantic ট্যাগ বেছে নেওয়া।", en:"More than one <main> per page, or choosing a semantic tag just for its default styling."} },
+      { id:"h-video", c:"html", n:"<video> ও <audio>", k:"tag", a:"video audio media ভিডিও অডিও গান",
+        w:{bn:"প্লাগইন ছাড়াই পেজে ভিডিও ও গান চালানোর ট্যাগ। controls দিলে play/pause বাটন আসে, src-তে ফাইলের ঠিকানা।", en:"Plays video and audio right on the page, no plugins. Add controls for play/pause buttons; src points to the file."},
+        y:{bn:"আগে Flash লাগত, এখন ব্রাউজার নিজেই চালায় — টিউটোরিয়াল, পণ্যের ডেমো, গান শোনানো সব সহজ।", en:"Flash used to be required; now the browser plays media itself — tutorials, product demos and music made easy."},
+        wo:{bn:"autoplay দিয়ে শব্দসহ ভিডিও চালালে ব্যবহারকারী বিরক্ত হয় ও ব্রাউজার আটকেও দেয়; controls না দিলে ভিডিও থামানোই যায় না।", en:"Autoplaying with sound annoys users and browsers block it; without controls a video cannot even be paused."},
+        code:'<video src="class.mp4" controls width="400"></video>\n<audio src="gan.mp3" controls></audio>',
+        m:{bn:"শুধু একটা ফরম্যাট দেওয়া — সব ব্রাউজার সব ফরম্যাট চালায় না; <source> দিয়ে বিকল্প দাও।", en:"Offering only one format — not every browser plays every format; give alternatives with <source>."} },
+      { id:"h-meta", c:"html", n:"<meta>", k:"tag", a:"meta charset viewport description মেটা",
+        w:{bn:"পেজ সম্পর্কে তথ্য দেওয়ার ট্যাগ, <head>-এর ভেতরে থাকে: charset (অক্ষরের নিয়ম), viewport (মোবাইল মাপ), description (সার্চে দেখানো বর্ণনা)।", en:"Gives information about the page, living in <head>: charset (character rules), viewport (mobile sizing), description (shown in search results)."},
+        y:{bn:"charset না থাকলে বাংলা লেখা ভেঙে অদ্ভুত চিহ্ন দেখায়; viewport না থাকলে মোবাইলে পেজ ছোট্ট হয়ে দেখায়।", en:"Without charset, Bengali text breaks into strange symbols; without viewport, mobile shows a shrunken page."},
+        wo:{bn:"এগুলো বাদ দিলে পেজ ডেস্কটপে ঠিক দেখালেও মোবাইলে ও বাংলা লেখায় ভেঙে পড়ে — সবচেয়ে চুপচাপ ক্ষতি করা ভুল।", en:"Skipping them leaves the page fine on desktop but broken on mobile and for Bengali text — the quietest damaging mistake."},
+        code:'<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="description" content="বাংলায় ওয়েব শেখার সাইট">',
+        m:{bn:"charset সবার আগে না রাখা — ব্রাউজার প্রথম ১০২৪ বাইটের মধ্যে charset খোঁজে।", en:"Not putting charset first — the browser only looks for it in the first 1024 bytes."} },
+      { id:"h-link-script", c:"html", n:"<link> ও <script>", k:"tag", a:"link script css js stylesheet স্টাইলশিট স্ক্রিপ্ট",
+        w:{bn:"<link> বাইরের CSS ফাইল জোড়ে, <script> JavaScript ফাইল আনে বা ভেতরে কোড রাখে। দুটোই পেজের শক্তি বাইরে থেকে আনে।", en:"<link> attaches an external CSS file; <script> loads a JavaScript file or holds inline code. Both bring the page its power from outside."},
+        y:{bn:"আলাদা ফাইলে CSS/JS রাখলে একই স্টাইল শত পেজে ব্যবহার হয়, ব্রাউজার ক্যাশ করে পেজ দ্রুত হয়।", en:"Separate CSS/JS files can serve hundreds of pages and get cached by the browser, making pages faster."},
+        wo:{bn:"সব CSS <style>-এ আর সব JS পেজের ভেতরে লিখলে ফাইল ফুলে ওঠে, একই কোড বারবার লোড হয়, বদলানোও কঠিন হয়।", en:"Writing all CSS and JS inline bloats the file, reloads the same code repeatedly, and makes changes painful."},
+        code:'<link rel="stylesheet" href="style.css">\n<script src="app.js" defer><\/script>',
+        m:{bn:"<script> head-এ defer ছাড়া রাখলে পেজ লোড থেমে যায়; শেষে </body>-র আগে বা defer দিয়ে রাখো।", en:"Putting <script> in head without defer blocks page loading; place it before </body> or add defer."} },
+      { id:"h-br-hr", c:"html", n:"<br> ও <hr>", k:"tag", a:"br hr break line লাইন ভাঙা দাগ",
+        w:{bn:"<br> লাইন ভাঙে (নতুন লাইন), <hr> অনুভূমিক দাগ টেনে বিষয় আলাদা করে। দুটোই খালি ট্যাগ।", en:"<br> breaks a line; <hr> draws a horizontal rule separating topics. Both are void tags."},
+        y:{bn:"ঠিকানা বা কবিতার মতো জায়গায়, যেখানে লাইন ভাঙাটাই অর্থের অংশ, সেখানে <br> সঠিক ব্যবহার।", en:"In addresses or poems, where the line break itself is part of the meaning, <br> is the right tool."},
+        wo:{bn:"অনুচ্ছেদের ফাঁক বানাতে পর পর <br> দেওয়া ভুল পদ্ধতি — ফাঁকের জন্য CSS margin ব্যবহার করো, নইলে লেআউট ভঙ্গুর হয়।", en:"Stacking <br>s to make paragraph gaps is wrong — use CSS margin for spacing, or the layout stays fragile."},
+        code:"<p>বাড়ি নং ৫<br>দিনাজপুর</p>\n<hr>\n<p>পরের বিষয়…</p>",
+        m:{bn:"</br> লেখা — <br>-এর কোনো বন্ধ ট্যাগ নেই।", en:"Writing </br> — <br> has no closing tag."} },
+      { id:"h-strong-em", c:"html", n:"<strong> ও <em>", k:"tag", a:"strong em b i bold italic মোটা হেলানো",
+        w:{bn:"<strong> গুরুত্বপূর্ণ লেখা (সাধারণত মোটা দেখায়), <em> জোর দেওয়া লেখা (সাধারণত হেলানো দেখায়)। চেহারা নয়, অর্থটাই আসল।", en:"<strong> marks important text (usually shown bold); <em> marks emphasised text (usually italic). The meaning matters, not the look."},
+        y:{bn:"স্ক্রিন-রিডার strong/em-এ স্বর বদলায়; শুধু মোটা দেখাতে চাইলে CSS font-weight, অর্থ বোঝাতে চাইলে এই ট্যাগ।", en:"Screen readers change tone on strong/em; for looks alone use CSS font-weight, for meaning use these tags."},
+        wo:{bn:"অর্থ না বুঝে শুধু <b>/<i> ব্যবহার করলে যন্ত্রের কাছে গুরুত্ব হারিয়ে যায়।", en:"Using <b>/<i> without meaning loses the importance signal for machines."},
+        code:"<p>পরীক্ষা <strong>আগামী শুক্রবার</strong>\n<em>অবশ্যই</em> সময়মতো আসবে।</p>",
+        m:{bn:"পুরো অনুচ্ছেদ strong করে দেওয়া — সবই গুরুত্বপূর্ণ হলে কিছুই গুরুত্বপূর্ণ থাকে না।", en:"Making a whole paragraph strong — when everything is important, nothing is."},
+        les:"html-text" },
+      /* ---------- CSS ---------- */
+      { id:"c-color", c:"css", n:"color", k:"prop", a:"color রঙ লেখার রং text color",
+        w:{bn:"লেখার রঙ বদলায়। রঙ দেওয়া যায় নামে (red), hex (#e63946), rgb() বা hsl() দিয়ে।", en:"Changes text colour. Colours can be names (red), hex (#e63946), rgb() or hsl()."},
+        y:{bn:"রঙ দিয়েই গুরুত্ব, সতর্কতা আর ব্র্যান্ডের পরিচয় বোঝানো হয় — পঠনযোগ্যতার পর এটাই প্রথম স্টাইল।", en:"Colour signals importance, warnings and brand identity — the first style after readability."},
+        wo:{bn:"হালকা পেছনে হালকা রঙের লেখা দিলে contrast কমে পাঠক পড়তেই পারে না — কমপক্ষে 4.5:1 contrast রাখো।", en:"Light text on a light background kills contrast and readability — keep at least a 4.5:1 ratio."},
+        code:"p { color: #1d3557; }\n.warn { color: red; }",
+        m:{bn:"শুধু রঙ দিয়েই সঠিক/ভুল বোঝানো — রঙ-অন্ধ পাঠকের জন্য আইকন বা লেখাও যোগ করো।", en:"Signalling right/wrong by colour alone — add an icon or text for colour-blind readers."} },
+      { id:"c-background", c:"css", n:"background", k:"prop", a:"background bg পেছনের রঙ ব্যাকগ্রাউন্ড",
+        w:{bn:"উপাদানের পেছনের রঙ, ছবি, গ্রেডিয়েন্ট — সব একসাথে নিয়ন্ত্রণ করে। background-color শুধু রঙটাই বদলায়।", en:"Controls everything behind an element: colour, image, gradient. background-color changes just the colour."},
+        y:{bn:"অংশ আলাদা করা, কার্ড চেনানো, হিরো সেকশনের ছবি — পেছনের সাজ ছাড়া ডিজাইন অসম্পূর্ণ।", en:"Separating sections, identifying cards, hero images — design is incomplete without backgrounds."},
+        wo:{bn:"পেছনে ব্যস্ত ছবি রেখে উপরে লেখা দিলে পড়া যায় না; ছবি লোড না হলেও যেন লেখা পড়া যায়, তাই background-color সবসময় বিকল্প হিসেবে দাও।", en:"Text over a busy image is unreadable; always set a fallback background-color so text survives a failed image."},
+        code:".hero {\n  background: #0b7a5c url('bg.jpg') center / cover;\n}",
+        m:{bn:"background ছবির উপর লেখা রেখে ছবি ঠিকমতো মাপ (background-size: cover) না দেওয়া।", en:"Text over a background image without sizing it properly (background-size: cover)."} },
+      { id:"c-font", c:"css", n:"font-size ও font-family", k:"prop", a:"font size family ফন্ট লেখার আকার",
+        w:{bn:"font-family ঠিক করে কোন ফন্টে লেখা দেখাবে, font-size ঠিক করে কত বড়। px, rem, em এককে মাপ দেওয়া যায়।", en:"font-family picks the typeface; font-size picks how big. Sizes come in px, rem, em and more."},
+        y:{bn:"পড়ার আরাম আর শ্রেণিবিন্যাস (শিরোনাম বড়, লেখা ছোট) — দুটোই ফন্টের উপর দাঁড়িয়ে। rem ব্যবহার করলে ব্যবহারকারীর ব্রাউজার-সেটিং অনুযায়ী লেখা বড়-ছোট হয়।", en:"Reading comfort and hierarchy (big headings, small text) both rest on fonts. rem respects the user's browser font settings."},
+        wo:{bn:"সব লেখা একই আকারে রাখলে কোনটা গুরুত্বপূর্ণ বোঝা যায় না; খুব ছোট ফন্ট (12px-এর নিচে) মোবাইলে পড়াই যায় না।", en:"One size for everything hides what matters; tiny fonts (under 12px) are unreadable on mobile."},
+        code:"body { font-family: 'Hind Siliguri', sans-serif; font-size: 17px; }\nh1 { font-size: 2rem; }",
+        m:{bn:"শুধু একটা ফন্টের নাম দেওয়া — সেটা না থাকলে ব্রাউজারের যেকোনো ফন্ট এসে ডিজাইন নষ্ট করে; সবসময় fallback দাও (শেষে sans-serif)।", en:"Naming only one font — if it is missing the browser picks anything and ruins the design; always give fallbacks (ending in sans-serif)."} },
+      { id:"c-margin", c:"css", n:"margin", k:"prop", a:"margin মার্জিন বাইরের ফাঁক",
+        w:{bn:"বাক্সের বাইরের ফাঁকা জায়গা — পাশের উপাদান থেকে দূরত্ব। চারদিকে আলাদা বা একসাথে দেওয়া যায়।", en:"The empty space outside a box — its distance from neighbours. Set per side or all at once."},
+        y:{bn:"উপাদানগুলো গায়ে গায়ে লেগে থাকলে পেজ জটলা লাগে; margin-ই সেই শ্বাস নেওয়ার জায়গা। margin: 0 auto দিয়ে ব্লক মাঝখানেও বসানো যায়।", en:"Elements stuck together make a page feel cluttered; margin is the breathing room. margin: 0 auto also centres a block."},
+        wo:{bn:"margin না দিলে সব উপাদান একে অপরের গায়ে লেগে থাকে; আবার এলোমেলো বড় margin দিলে লেআউটের ছন্দ নষ্ট হয় — একটা নির্দিষ্ট ধাপ (8px, 16px, 24px) মেনে চলো।", en:"No margin leaves everything glued together; random large margins break rhythm — stick to a spacing scale (8px, 16px, 24px)."},
+        code:".card { margin: 16px 0; }\n.center { margin: 0 auto; }",
+        m:{bn:"উপর-নিচের margin মিলে যায় (margin collapse) — দুটো 20px পাশাপাশি হলে ফাঁক 40px না হয়ে 20px হয়, এটা বাগ নয়, নিয়ম।", en:"Vertical margins collapse — two stacked 20px margins make a 20px gap, not 40px. That is a rule, not a bug."},
+        les:"css-boxmodel" },
+      { id:"c-padding", c:"css", n:"padding", k:"prop", a:"padding প্যাডিং ভেতরের ফাঁক",
+        w:{bn:"বাক্সের ভেতরের ফাঁক — content আর border-এর মাঝের জায়গা। পেছনের রঙ এই ফাঁক পর্যন্ত ছড়ায়।", en:"The space inside a box — between content and border. The background colour covers this space too."},
+        y:{bn:"লেখা বর্ডারে লেগে থাকলে কুৎসিত ও অপঠনযোগ্য লাগে; বাটন ও কার্ডের সুন্দর চেহারার রহস্যই padding।", en:"Text touching the border looks ugly and unreadable; padding is the secret behind good-looking buttons and cards."},
+        wo:{bn:"padding ছাড়া বাটন ছোট্ট ও চাপতে কঠিন হয় — মোবাইলে কমপক্ষে 44px ছোঁয়ার জায়গা রাখা উচিত।", en:"Without padding, buttons shrink and become hard to tap — keep at least a 44px touch target on mobile."},
+        code:".btn { padding: 12px 24px; }\n.card { padding: 20px; }",
+        m:{bn:"width: 100%-এর সাথে padding যোগ করে বাক্স পাশে বেরিয়ে যাওয়া — box-sizing: border-box দিলে এই সমস্যা শেষ।", en:"Adding padding to a width: 100% box makes it overflow — box-sizing: border-box ends that problem."},
+        les:"css-boxmodel" },
+      { id:"c-border", c:"css", n:"border", k:"prop", a:"border বর্ডার সীমানা outline",
+        w:{bn:"বাক্সের চারপাশের সীমানা-রেখা: প্রস্থ, ধরন (solid, dashed, dotted) আর রঙ একসাথে লেখা যায়।", en:"The boundary line around a box: width, style (solid, dashed, dotted) and colour in one line."},
+        y:{bn:"ঘর আলাদা করা, ইনপুট চেনানো, কার্ডের কিনারা — border ছাড়া সমতল ডিজাইনে সীমানাই বোঝা যায় না।", en:"Separating areas, identifying inputs, edging cards — flat designs lose their boundaries without borders."},
+        wo:{bn:"সব জায়গায় মোটা কালো border দিলে পেজ ভারী ও পুরনো দেখায়; হালকা রঙের পাতলা border-ই আধুনিক রীতি।", en:"Thick black borders everywhere look heavy and dated; thin, light borders are the modern way."},
+        code:".card { border: 1.5px solid #d3dcd6; }\ninput { border: 2px dashed tomato; }",
+        m:{bn:"border-style দিতে ভুলে যাওয়া — শুধু border-width আর color দিলে কোনো রেখাই দেখা যায় না (ডিফল্ট style হলো none)।", en:"Forgetting border-style — width and colour alone show no line at all (the default style is none)."},
+        les:"css-boxmodel" },
+      { id:"c-radius", c:"css", n:"border-radius", k:"prop", a:"border-radius radius গোল কোণা rounded",
+        w:{bn:"বাক্সের কোণা গোল করে। 50% দিলে পুরো গোল (বৃত্ত), px/rem দিলে মৃদু গোল কোণা।", en:"Rounds a box's corners. 50% makes a full circle; px/rem values give softly rounded corners."},
+        y:{bn:"গোল কোণা বন্ধুসুলভ ও আধুনিক দেখায় — বাটন, কার্ড, ছবি, অ্যাভাটার সব জায়গায় ব্যবহার হয়।", en:"Rounded corners look friendly and modern — used on buttons, cards, images and avatars everywhere."},
+        wo:{bn:"সব উপাদানে একই বড় radius দিলে ডিজাইন একঘেয়ে লাগে; ছোট উপাদানে ছোট radius, বড় কার্ডে বড় — অনুপাত রাখো।", en:"The same huge radius on everything looks monotonous; small elements get small radii, big cards bigger — keep proportion."},
+        code:".card { border-radius: 16px; }\n.avatar { border-radius: 50%; }",
+        m:{bn:"ছবিতে radius দিলেও কোণা গোল না হওয়া — ছবির মা-বাক্সে overflow: hidden লাগতে পারে।", en:"Radius on a wrapper but square image corners — the parent may need overflow: hidden."} },
+      { id:"c-display", c:"css", n:"display", k:"prop", a:"display block inline flex grid none ডিসপ্লে",
+        w:{bn:"উপাদান কীভাবে বসবে ও আচরণ করবে তা ঠিক করে: block (নিজের লাইন), inline (লাইনের ভেতরে), flex, grid, আর none (পুরোপুরি লুকানো)।", en:"Decides how an element sits and behaves: block (own line), inline (within a line), flex, grid, and none (fully hidden)."},
+        y:{bn:"লেআউটের প্রতিটা সিদ্ধান্ত display দিয়েই শুরু — flex/grid চালু করাও এই প্রপার্টি দিয়েই হয়।", en:"Every layout decision starts with display — even flex and grid are switched on through it."},
+        wo:{bn:"display: none দিলে উপাদান স্ক্রিন-রিডারের কাছেও হারিয়ে যায়; শুধু চোখে লুকাতে চাইলে অন্য কৌশল (visibility বা সাবধানে opacity) ভাবতে হয়।", en:"display: none hides the element from screen readers too; for visual-only hiding, consider visibility or careful opacity instead."},
+        code:".row { display: flex; }\n.hide { display: none; }\nspan.tag { display: inline-block; }",
+        m:{bn:"inline উপাদানে width/height দেওয়া — inline-এ ওগুলো কাজ করে না; inline-block বা block লাগবে।", en:"Setting width/height on an inline element — they do not apply; you need inline-block or block."} },
+      { id:"c-position", c:"css", n:"position", k:"prop", a:"position static relative absolute fixed sticky পজিশন অবস্থান",
+        w:{bn:"উপাদানের অবস্থান-নিয়ম: static (স্বাভাবিক), relative (নিজের জায়গা থেকে সরে), absolute (কাছের relative মা-বাবার কোণা থেকে), fixed (পর্দায় আটকে), sticky (স্ক্রলে আটকে যায়)।", en:"Positioning rules: static (normal), relative (shifted from its own spot), absolute (from the nearest relative ancestor), fixed (stuck to the screen), sticky (sticks while scrolling)."},
+        y:{bn:"ব্যাজ, পপআপ, আটকে থাকা মেনু, ছবির উপর লেখা — সাধারণ প্রবাহে যা হয় না, তার সবই position দিয়ে।", en:"Badges, popups, sticky menus, text over images — everything normal flow cannot do is done with position."},
+        wo:{bn:"সবকিছু absolute দিয়ে বসালে ছোট পর্দায় লেআউট ভেঙে পড়ে, একটার উপর আরেকটা উঠে যায় — position শেষ অস্ত্র, প্রথম পছন্দ নয়।", en:"Positioning everything absolutely shatters layouts on small screens with overlaps — position is a last resort, not a first choice."},
+        code:".card { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }\nheader { position: sticky; top: 0; }",
+        m:{bn:"absolute উপাদানের মা-বাবায় position: relative দিতে ভুলে যাওয়া — তখন সে পুরো পেজের কোণা থেকে মাপে।", en:"Forgetting position: relative on the parent of an absolute element — it then measures from the whole page."} },
+      { id:"c-size", c:"css", n:"width ও height", k:"prop", a:"width height প্রস্থ উচ্চতা মাপ size",
+        w:{bn:"বাক্সের প্রস্থ ও উচ্চতা। px ছাড়াও % (মা-বাবার অনুপাতে), vw/vh (পর্দার অনুপাতে), আর max-width/min-height দিয়ে সীমা বাঁধা যায়।", en:"A box's width and height. Beyond px there are % (of the parent), vw/vh (of the screen), and limits via max-width/min-height."},
+        y:{bn:"ছবি, কলাম, কন্টেইনার — মাপ নিয়ন্ত্রণ ছাড়া লেআউট নিজের মতো ছড়িয়ে যায়। max-width দিয়ে লেখার লাইন পড়ার মতো রাখা হয়।", en:"Images, columns, containers — without size control the layout sprawls. max-width keeps text lines at a readable length."},
+        wo:{bn:"সব জায়গায় নির্দিষ্ট px মাপ দিলে মোবাইলে পেজ পাশে বেরিয়ে যায় (horizontal scroll) — শতকরা আর max-width-ই responsive রীতি।", en:"Fixed px sizes everywhere overflow on mobile (sideways scrolling) — percentages and max-width are the responsive way."},
+        code:".wrap { width: 100%; max-width: 900px; margin: 0 auto; }\nimg { max-width: 100%; height: auto; }",
+        m:{bn:"height: 100% দিলেও কাজ না করা — মা-বাবার নিজের height না থাকলে শতকরা মাপের ভিত্তি থাকে না।", en:"height: 100% doing nothing — a percentage needs the parent to have its own height first."} },
+      { id:"c-flex", c:"css", n:"Flexbox (display: flex)", k:"prop", a:"flex flexbox justify align ফ্লেক্স এক লাইন",
+        w:{bn:"এক সারি বা এক কলামে জিনিস সাজানোর লেআউট পদ্ধতি। মা-বাক্সে display: flex দিলে সন্তানরা লাইনে বসে; justify-content লাইন বরাবর, align-items আড়াআড়ি সাজায়।", en:"A layout system for arranging items in one row or column. display: flex on the parent lines children up; justify-content spreads along the line, align-items across it."},
+        y:{bn:"মেনু, বাটনের সারি, কার্ডের লাইন, মাঝখানে বসানো — এক-মাত্রিক সাজানোর প্রায় সব কাজ Flexbox দিয়ে হয়।", en:"Menus, button rows, card lines, centring — almost every one-dimensional arrangement is Flexbox work."},
+        wo:{bn:"flex ছাড়া float বা margin ঠেলে সাজাতে গেলে কোড জটিল হয়, মাঝখানে বসানো (centering) প্রায় দুঃসাধ্য হয়ে যায়।", en:"Without flex, floats and margin hacks make code messy, and vertical centring becomes nearly impossible."},
+        code:".row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}",
+        m:{bn:"justify-content আর align-items গুলিয়ে ফেলা — flex-direction: column হলে দুটোর দিক উল্টে যায়।", en:"Mixing up justify-content and align-items — with flex-direction: column their axes swap."},
+        les:"css-flex" },
+      { id:"c-grid", c:"css", n:"Grid (display: grid)", k:"prop", a:"grid গ্রিড কলাম সারি columns rows",
+        w:{bn:"সারি ও কলাম — দুই দিকেই একসাথে সাজানোর লেআউট পদ্ধতি। grid-template-columns দিয়ে কলামের মাপ ঠিক হয়।", en:"A layout system arranging in rows and columns at once. grid-template-columns sets the column sizes."},
+        y:{bn:"ছবির গ্যালারি, ড্যাশবোর্ড, কার্ডের ছক — দ্বি-মাত্রিক লেআউটের জন্য Grid-ই সেরা হাতিয়ার।", en:"Photo galleries, dashboards, card grids — for two-dimensional layouts Grid is the best tool."},
+        wo:{bn:"Grid ছাড়া ছক বানাতে flex দিয়ে ভাঙা ভাঙা লাইন বানাতে হয় — কলামগুলো সারিতে সারিতে মেলে না, ফাঁক এলোমেলো হয়।", en:"Without Grid, faking a grid with flex rows leaves columns misaligned between rows and gaps uneven."},
+        code:".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 14px;\n}",
+        m:{bn:"সব লেআউটেই Grid চাপিয়ে দেওয়া — এক লাইনের সাজ হলে Flexbox সহজ; আর fr একক ভুলে নির্দিষ্ট px দিয়ে responsive নষ্ট করা।", en:"Forcing Grid everywhere — a single row is simpler with Flexbox; and fixed px columns instead of fr units break responsiveness."} },
+      { id:"c-gap", c:"css", n:"gap", k:"prop", a:"gap ফাঁক spacing gutter",
+        w:{bn:"flex ও grid-এর আইটেমগুলোর মাঝের সমান ফাঁক। margin-এর বদলে এক লাইনেই সব ফাঁক সমান হয়।", en:"The even space between flex and grid items. One line replaces margins for perfectly even gaps."},
+        y:{bn:"প্রতিটা আইটেমে margin দিলে শেষেরটায় বাড়তি ফাঁক থেকে যায়; gap সেই ঝামেলা ছাড়াই নিখুঁত ছন্দ দেয়।", en:"Margins on every item leave a stray gap at the end; gap gives perfect rhythm without that fuss."},
+        wo:{bn:"gap না জানলে margin-হ্যাক করতে হয় — কোড লম্বা হয়, ফাঁকও সমান হয় না।", en:"Not knowing gap means margin hacks — longer code and uneven spacing."},
+        code:".cards { display: flex; gap: 16px; flex-wrap: wrap; }",
+        m:{bn:"gap শুধু ভেতরের আইটেমের মাঝে কাজ করে — বাইরের কিনারায় ফাঁক চাইলে padding লাগবে।", en:"gap only works between items — for space at the outer edges you still need padding."} },
+      { id:"c-shadow", c:"css", n:"box-shadow", k:"prop", a:"box-shadow shadow ছায়া",
+        w:{bn:"বাক্সের পেছনে ছায়া ফেলে — সরে যাওয়া (x, y), ঝাপসা (blur), ছড়ানো (spread) আর রঙ দিয়ে।", en:"Casts a shadow behind a box — offset (x, y), blur, spread and colour."},
+        y:{bn:"ছায়া দিলে কার্ড পেছনের পৃষ্ঠা থেকে 'ভেসে' ওঠে — কোনটা উপরে, কোনটা চাপা যায়, তা বোঝানোর সবচেয়ে সহজ উপায়।", en:"Shadows lift a card off the page — the easiest way to show what floats above what."},
+        wo:{bn:"ভারী কালো ছায়া সব কার্ডে দিলে পেজ নোংরা ও পুরনো দেখায়; হালকা, বড়-ঝাপসা ছায়াই আধুনিক।", en:"Heavy black shadows on every card look dirty and dated; light, widely-blurred shadows are modern."},
+        code:".card { box-shadow: 0 12px 32px -12px rgba(15,35,28,.22); }",
+        m:{bn:"ছায়ার রঙ খাঁটি কালো রাখা — পেছনের রঙের আভাযুক্ত (rgba) ছায়া অনেক বেশি স্বাভাবিক লাগে।", en:"Pure black shadow colour — a tinted rgba shadow looks far more natural."} },
+      { id:"c-transform", c:"css", n:"transform", k:"prop", a:"transform rotate scale translate ঘোরানো বড় করা সরানো",
+        w:{bn:"উপাদানকে সরায় (translate), ঘোরায় (rotate), বড়-ছোট করে (scale) — লেআউটে জায়গা বদল না করেই।", en:"Moves (translate), rotates (rotate) and scales (scale) an element — without changing its layout space."},
+        y:{bn:"hover-এ হালকা ওঠা, আইকন ঘোরানো, অ্যানিমেশনের প্রাণ — সব transform দিয়ে, কারণ এটা দ্রুত ও মসৃণ।", en:"Hover lifts, spinning icons, the soul of animation — all via transform, because it is fast and smooth."},
+        wo:{bn:"অ্যানিমেশনে top/left বদলালে ব্রাউজার প্রতি ধাপে লেআউট হিসাব করে — পেজ কাঁপে ও ধীর হয়; transform সেই খরচ ছাড়াই চলে।", en:"Animating top/left forces layout recalculation every frame — janky and slow; transform avoids that cost."},
+        code:".card:hover { transform: translateY(-4px) scale(1.02); }\n.icon { transform: rotate(45deg); }",
+        m:{bn:"একসাথে দুটো transform আলাদা লাইনে লেখা — পরেরটা আগেরটা মুছে দেয়; এক লাইনেই সব লিখতে হয়।", en:"Writing two transforms on separate lines — the second erases the first; combine them on one line."} },
+      { id:"c-transition", c:"css", n:"transition", k:"prop", a:"transition অ্যানিমেশন ধীরে বদল smooth",
+        w:{bn:"কোনো প্রপার্টি বদলালে (যেমন hover-এ রঙ) সেটা হঠাৎ না বদলে কত সেকেন্ডে, কী গতিতে বদলাবে তা ঠিক করে।", en:"When a property changes (like colour on hover), transition decides over how long and with what easing it changes, instead of snapping."},
+        y:{bn:"মসৃণ বদল চোখে আরামদায়ক আর পেশাদার লাগে — বাটন, কার্ড, মেনুর প্রতিটা hover-এ transition থাকা উচিত।", en:"Smooth changes feel comfortable and professional — every button, card and menu hover deserves a transition."},
+        wo:{bn:"transition ছাড়া সব বদল ঝটকা দিয়ে হয় — সাইট সস্তা ও অসম্পূর্ণ মনে হয়।", en:"Without transitions every change snaps — the site feels cheap and unfinished."},
+        code:".btn { transition: background .25s ease, transform .25s ease; }\n.btn:hover { transform: translateY(-2px); }",
+        m:{bn:"transition: all দেওয়া — অনিচ্ছাকৃত প্রপার্টিও অ্যানিমেট হয়ে অদ্ভুত আচরণ করে; নাম ধরে দাও।", en:"transition: all — unintended properties animate too and behave oddly; name the properties."} },
+      { id:"c-animation", c:"css", n:"animation ও @keyframes", k:"prop", a:"animation keyframes অ্যানিমেশন নড়াচড়া",
+        w:{bn:"@keyframes-এ ধাপে ধাপে অবস্থা লিখে, animation দিয়ে সেটা চালানো হয় — নিজে থেকে, বারবার বা অসীমবার চলতে পারে।", en:"@keyframes describes states step by step; animation plays them — automatically, repeatedly or forever."},
+        y:{bn:"লোডিং স্পিনার, ভাসমান ব্যাজ, মনোযোগ টানার হালকা নড়াচড়া — JavaScript ছাড়াই চলমান দৃশ্য বানানো যায়।", en:"Loading spinners, floating badges, gentle attention motion — moving scenes without any JavaScript."},
+        wo:{bn:"সব জায়গায় ঝলমলে অ্যানিমেশন দিলে পাঠকের মনোযোগ নষ্ট হয়, কারো কারো মাথাও ঘোরে — prefers-reduced-motion সম্মান করে কম নড়াচড়ার বিকল্প রাখো।", en:"Flashy animation everywhere destroys focus and can make some people dizzy — respect prefers-reduced-motion with a calmer alternative."},
+        code:"@keyframes floaty {\n  0%,100% { transform: translateY(0); }\n  50% { transform: translateY(-8px); }\n}\n.badge { animation: floaty 2.4s ease-in-out infinite; }",
+        m:{bn:"keyframes-এর নামে বানান ভুল — অ্যানিমেশন নীরবে চলবেই না, কোনো এররও দেখাবে না।", en:"A typo in the keyframes name — the animation silently never runs, with no error shown."} },
+      { id:"c-overflow", c:"css", n:"overflow", k:"prop", a:"overflow উপচে scroll hidden",
+        w:{bn:"বাক্সের চেয়ে বড় content বেরিয়ে গেলে কী হবে: visible (দেখা যাবে), hidden (কেটে যাবে), auto/scroll (স্ক্রলবার আসবে)।", en:"What happens when content outgrows its box: visible (spills out), hidden (clipped), auto/scroll (a scrollbar appears)."},
+        y:{bn:"লম্বা তালিকার নিজস্ব স্ক্রল, গোল কোণায় ছবি কাটা, পাশে বেরিয়ে যাওয়া ঠেকানো — overflow-ই নিয়ন্ত্রণ করে।", en:"Inner scrolling lists, clipping images to rounded corners, stopping sideways spill — overflow controls all of it."},
+        wo:{bn:"overflow সামলানো না হলে মোবাইলে পুরো পেজ ডানে-বামে নড়ে — ব্যবহারকারীর সবচেয়ে বিরক্তিকর অভিজ্ঞতার একটা।", en:"Unmanaged overflow makes the whole page wobble sideways on mobile — one of the most annoying experiences for users."},
+        code:".thumb { overflow: hidden; border-radius: 12px; }\n.list { overflow-y: auto; max-height: 300px; }",
+        m:{bn:"overflow: hidden দিয়ে সমস্যা লুকানো — content আসলেই কেটে গেছে কিনা যাচাই না করা।", en:"Hiding problems with overflow: hidden — without checking whether real content got clipped away."} },
+      { id:"c-zindex", c:"css", n:"z-index", k:"prop", a:"z-index উপরে নিচে স্তর layer",
+        w:{bn:"কোন উপাদান কার উপরে ভাসবে তা ঠিক করে — বড় সংখ্যা মানে উপরে। শুধু positioned (relative/absolute/fixed/sticky) উপাদানেই কাজ করে।", en:"Decides which element floats above which — bigger number wins. Only works on positioned elements (relative/absolute/fixed/sticky)."},
+        y:{bn:"মেনু, পপআপ, মডাল, আটকে থাকা হেডার — স্তরের হিসাব ছাড়া এগুলো একে অপরের নিচে চাপা পড়ে।", en:"Menus, popups, modals, sticky headers — without layer control they bury each other."},
+        wo:{bn:"z-index: 9999-এর যুদ্ধ — সবাই সবচেয়ে বড় সংখ্যা দিতে থাকে, শেষে হিসাব কেউ বোঝে না; ছোট ধাপ (10, 20, 30) মেনে চলো।", en:"The z-index: 9999 war — everyone escalates until nobody understands the layers; stick to small steps (10, 20, 30)."},
+        code:"header { position: sticky; z-index: 40; }\n.modal { position: fixed; z-index: 100; }",
+        m:{bn:"static উপাদানে z-index দিয়ে অবাক হওয়া — আগে position দিতে হয়।", en:"Wondering why z-index fails on a static element — it needs a position first."} },
+      { id:"c-opacity", c:"css", n:"opacity", k:"prop", a:"opacity স্বচ্ছ ঝাপসা transparent",
+        w:{bn:"উপাদান কতটা স্বচ্ছ হবে: 1 মানে পুরো ঘন, 0 মানে অদৃশ্য। ভেতরের সবকিছু (লেখাসহ) একসাথে স্বচ্ছ হয়।", en:"How transparent an element is: 1 is fully solid, 0 invisible. Everything inside (text included) fades together."},
+        y:{bn:"নিষ্ক্রিয় বাটন, hover-এ মিলিয়ে যাওয়া, পেছনের স্তর হালকা করা — সূক্ষ্ম ভিজ্যুয়াল ইঙ্গিতে কাজ করে।", en:"Disabled buttons, fade-on-hover, softening background layers — subtle visual cues."},
+        wo:{bn:"শুধু পেছনের রঙ স্বচ্ছ করতে opacity দিলে লেখাও ঝাপসা হয়ে পড়া যায় না — সেক্ষেত্রে রঙেই rgba ব্যবহার করো।", en:"Using opacity just to fade a background also fades the text into unreadability — use rgba in the colour itself instead."},
+        code:".btn:disabled { opacity: .45; }\n.overlay { background: rgba(0,0,0,.5); }",
+        m:{bn:"opacity: 0 দিয়ে লুকালেও উপাদান জায়গা দখল করে ও ক্লিক পায় — পুরো লুকাতে display: none লাগে।", en:"opacity: 0 hides visually but the element still takes space and receives clicks — full hiding needs display: none."} },
+      /* ---------- JavaScript ---------- */
+      { id:"j-letconst", c:"js", n:"let ও const", k:"concept", a:"let const var variable চলক ভ্যারিয়েবল",
+        w:{bn:"মান রাখার বাক্স (ভ্যারিয়েবল) বানানোর আধুনিক নিয়ম: const = মান বদলাবে না, let = পরে বদলাতে পারে। পুরনো var এখন প্রায় ব্যবহার হয় না।", en:"The modern way to make value boxes (variables): const = will not change, let = may change later. Old var is rarely used now."},
+        y:{bn:"const ডিফল্ট হিসেবে নিলে ভুল করে মান বদলে ফেলার বাগ ধরা পড়ে আগেই; কোড পড়েও বোঝা যায় কোনটা বদলানোর কথা।", en:"Defaulting to const catches accidental-change bugs early, and readers can see what is meant to change."},
+        wo:{bn:"সব var দিয়ে লিখলে scope-এর অদ্ভুত নিয়মে অপ্রত্যাশিত বাগ আসে — আধুনিক কোডে let/const-ই মান।", en:"Writing everything with var invites strange scope bugs — let/const is the modern standard."},
+        code:"const name = 'রহিম';\nlet score = 0;\nscore = score + 10; // let বলে বদলানো যায়",
+        m:{bn:"const-এর object/array-এর ভেতরের মান বদলানো যায় (বাক্সটা একই থাকে) — পুরোপুরি জমাট ভাবা ভুল।", en:"Values inside a const object/array can still change (the box stays the same) — it is not fully frozen."} },
+      { id:"j-function", c:"js", n:"function", k:"func", a:"function ফাংশন কাজ",
+        w:{bn:"একটা কাজকে নাম দিয়ে গুছিয়ে রাখা — ডাকলেই (call) ভেতরের কোড চলে, চাইলে মান ফেরতও (return) দেয়।", en:"A named, bundled task — call it and its code runs; it can also return a value."},
+        y:{bn:"একই কাজ বারবার লিখতে হয় না; বড় প্রোগ্রাম ছোট ছোট বোধগম্য অংশে ভাগ হয়।", en:"No rewriting the same task everywhere; big programs split into small, understandable pieces."},
+        wo:{bn:"ফাংশন ছাড়া একই কোড কপি-পেস্ট করলে এক জায়গায় ভুল ঠিক করলে বাকিগুলো ভুলই থেকে যায়।", en:"Copy-pasting the same code without functions means fixing a bug in one place leaves the others broken."},
+        code:"function greet(name) {\n  return 'স্বাগতম, ' + name;\n}\nconsole.log(greet('সুমি'));",
+        m:{bn:"return ছাড়া ফাংশনের ফল ব্যবহার করতে যাওয়া — ফল হবে undefined।", en:"Using a function's result when it has no return — the result is undefined."} },
+      { id:"j-arrow", c:"js", n:"Arrow function (=>)", k:"func", a:"arrow function অ্যারো => ল্যাম্বডা",
+        w:{bn:"ফাংশন লেখার ছোট আকার: (মান) => কাজ। এক লাইনে হলে return নিজে থেকেই হয়।", en:"The short form of a function: (input) => work. A one-line body returns automatically."},
+        y:{bn:"map/filter-এর মতো জায়গায় ছোট ফাংশন লিখতে এটা পরিষ্কার ও দ্রুত; আধুনিক কোডের সর্বত্রই দেখা যায়।", en:"For small callbacks like in map/filter it is cleaner and quicker; modern code uses it everywhere."},
+        wo:{bn:"arrow না জানলে অন্যের লেখা আধুনিক কোড পড়াই কঠিন হয়ে যায়; তবে object-এর method বা constructor হিসেবে arrow ব্যবহার করা যায় না।", en:"Without arrows, reading modern code is hard; but arrows cannot be object methods or constructors."},
+        code:"const double = n => n * 2;\nconst add = (a, b) => a + b;\nconsole.log(add(3, 4)); // 7",
+        m:{bn:"এক লাইনের বেশি কাজে {} দিলে return নিজে থেকে হয় না — স্পষ্ট করে return লিখতে হয়।", en:"With a {} body over multiple lines, nothing returns automatically — write return explicitly."} },
+      { id:"j-if", c:"js", n:"if / else", k:"concept", a:"if else condition শর্ত সিদ্ধান্ত",
+        w:{bn:"শর্ত সত্য হলে এক পথ, মিথ্যা হলে অন্য পথ — প্রোগ্রামের সিদ্ধান্ত নেওয়ার মূল কাঠামো। else if দিয়ে আরও পথ যোগ হয়।", en:"If the condition is true take one path, else the other — the core decision structure. else if adds more paths."},
+        y:{bn:"লগইন ঠিক আছে কিনা, নম্বর পাস করেছে কিনা — প্রায় প্রতিটা আচরণই কোনো না কোনো শর্তের ফল।", en:"Whether a login is valid, whether marks pass — nearly every behaviour is the result of some condition."},
+        wo:{bn:"শর্ত ছাড়া প্রোগ্রাম সবসময় একই কাজ করবে — ব্যবহারকারীভেদে আচরণ বদলানোই যাবে না।", en:"Without conditions a program always does the same thing — behaviour can never adapt to the user."},
+        code:"if (marks >= 40) {\n  console.log('পাস');\n} else {\n  console.log('ফেল');\n}",
+        m:{bn:"তুলনায় = (মান বসানো) লিখে == বা ===-এর বদলে ব্যবহার — শর্তের বদলে মান বদলে যায়! সবসময় === ব্যবহার করো।", en:"Writing = (assignment) instead of == or === in a comparison — it changes the value instead of testing! Always use ===."} },
+      { id:"j-loop", c:"js", n:"for লুপ", k:"concept", a:"for loop while লুপ ঘোরা পুনরাবৃত্তি",
+        w:{bn:"একই কাজ নির্দিষ্টবার ঘুরিয়ে করার কাঠামো: শুরু, শর্ত, বাড়ানো — তিন অংশে for লুপ চলে। তালিকার জন্য for...of আরও সহজ।", en:"Repeats a task a set number of times: start, condition, step — the three parts of a for loop. for...of is even simpler for lists."},
+        y:{bn:"১০০টা আইটেমের প্রতিটায় কাজ করা হাতে লিখতে গেলে পাগল হতে হবে — লুপই সেই পুনরাবৃত্তির যন্ত্র।", en:"Doing something to 100 items by hand would be madness — the loop is the repetition machine."},
+        wo:{bn:"লুপ ছাড়া তালিকার কাজ অসম্ভবের কাছাকাছি; আর শর্ত ভুল হলে infinite loop-এ ব্রাউজার হ্যাং হয়ে যায়।", en:"Without loops, list work is nearly impossible; and a wrong condition means an infinite loop that hangs the browser."},
+        code:"for (let i = 1; i <= 3; i++) {\n  console.log('ধাপ', i);\n}\nfor (const fruit of ['আম','কলা']) console.log(fruit);",
+        m:{bn:"শর্তে i <= length লেখা — অ্যারের শেষ index length-1, তাই একটা বাড়তি ঘোরা undefined আনে।", en:"Writing i <= length in the condition — the last index is length-1, so one extra round brings undefined."} },
+      { id:"j-array", c:"js", n:"Array (তালিকা)", k:"concept", a:"array অ্যারে তালিকা list []",
+        w:{bn:"একসাথে অনেক মান ক্রমে রাখার বাক্স। প্রতিটা মানের ঠিকানা হলো index, যা 0 থেকে শুরু হয়।", en:"A box holding many values in order. Each value's address is its index, starting from 0."},
+        y:{bn:"পণ্য, ছাত্র, পোস্ট — এক জাতের অনেক জিনিস একসাথে রাখা ও ঘুরে ঘুরে কাজ করা অ্যারে ছাড়া ভাবা যায় না।", en:"Products, students, posts — keeping many things of one kind together and working through them is unthinkable without arrays."},
+        wo:{bn:"আলাদা আলাদা name1, name2, name3 ভ্যারিয়েবল বানালে সংখ্যা বাড়লেই কোড ভেঙে পড়ে।", en:"Separate name1, name2, name3 variables collapse as soon as the count grows."},
+        code:"const fruits = ['আম', 'কলা', 'লিচু'];\nconsole.log(fruits[0]); // আম\nconsole.log(fruits.length); // 3",
+        m:{bn:"প্রথম আইটেম fruits[1] ভাবা — index সবসময় 0 থেকে শুরু।", en:"Thinking the first item is fruits[1] — indexes always start at 0."} },
+      { id:"j-pushpop", c:"js", n:"push() ও pop()", k:"method", a:"push pop method অ্যারে যোগ বাদ",
+        w:{bn:"push() অ্যারের শেষে নতুন আইটেম যোগ করে, pop() শেষের আইটেমটা তুলে ফেরত দেয়। shift/unshift একই কাজ প্রথম দিকে করে।", en:"push() adds an item at the array's end; pop() removes and returns the last item. shift/unshift do the same at the start."},
+        y:{bn:"কার্টে পণ্য যোগ, ইতিহাসে ধাপ রাখা — তালিকা বদলানোর সবচেয়ে প্রাথমিক দুই হাতিয়ার।", en:"Adding to a cart, keeping history steps — the two most basic tools for changing a list."},
+        wo:{bn:"নতুন অ্যারে হাতে বানিয়ে পুরনোটা বদলাতে গেলে কোড লম্বা ও ভুলপ্রবণ হয়।", en:"Rebuilding arrays by hand to change them makes code long and error-prone."},
+        code:"const cart = ['চাল'];\ncart.push('ডাল'); // ['চাল','ডাল']\ncart.pop();       // 'ডাল' ফেরত, cart আবার ['চাল']",
+        m:{bn:"push-এর ফেরত মানকে নতুন অ্যারে ভাবা — push ফেরত দেয় নতুন length, অ্যারে নিজে বদলায় জায়গাতেই।", en:"Thinking push returns the new array — it returns the new length; the array itself changes in place."} },
+      { id:"j-map", c:"js", n:"map()", k:"method", a:"map ম্যাপ বদলানো transform",
+        w:{bn:"অ্যারের প্রতিটা আইটেমে একটা নিয়ম চালিয়ে সমান মাপের নতুন অ্যারে বানায়। মূল অ্যারে বদলায় না।", en:"Runs a rule over every item and builds a new array of the same size. The original stays untouched."},
+        y:{bn:"সব দামে ভ্যাট যোগ, সব নাম বড় হাতের করা — 'প্রতিটাকে বদলে নতুন তালিকা' মানেই map।", en:"Adding VAT to every price, uppercasing every name — 'transform each into a new list' means map."},
+        wo:{bn:"map ছাড়া for লুপে হাতে নতুন অ্যারে বানাতে হয় — চলে, তবে কোড লম্বা আর পড়তে কঠিন হয়।", en:"Without map you hand-build the new array with a for loop — it works, but the code is longer and harder to read."},
+        code:"const prices = [100, 200];\nconst withVat = prices.map(p => p * 1.15);\n// [115, 230]",
+        m:{bn:"arrow ফাংশনে return দিতে ভুলে যাওয়া ({} ব্যবহার করলে) — ফল আসে undefined-ভরা অ্যারে।", en:"Forgetting return in the arrow function (when using {}) — you get an array full of undefined."} },
+      { id:"j-filter", c:"js", n:"filter()", k:"method", a:"filter ফিল্টার ছাঁকা বাছাই",
+        w:{bn:"শর্ত মিললে রাখো, না মিললে ফেলে দাও — এভাবে ছেঁকে নতুন অ্যারে বানায়।", en:"Keep items that pass the test, drop the rest — filtering into a new array."},
+        y:{bn:"শুধু পাস করা ছাত্র, শুধু স্টকে থাকা পণ্য, সার্চের মিল — ছাঁকার সব কাজ filter দিয়ে।", en:"Only passed students, only in-stock products, search matches — all sifting is filter's job."},
+        wo:{bn:"filter ছাড়া লুপে if দিয়ে হাতে ছাঁকতে হয় — একই কাজ, বেশি কোড।", en:"Without filter you sift by hand with a loop and if — same job, more code."},
+        code:"const marks = [35, 80, 55, 90];\nconst passed = marks.filter(m => m >= 40);\n// [80, 55, 90]",
+        m:{bn:"শর্তে true/false-এর বদলে মান ফেরত দেওয়া — 0 বা '' এলে সেটা বাদ পড়ে যাবে, মাঝে মাঝে অপ্রত্যাশিতভাবে।", en:"Returning a value instead of true/false in the test — 0 or '' counts as a drop, sometimes unexpectedly."} },
+      { id:"j-foreach-find", c:"js", n:"forEach() ও find()", k:"method", a:"forEach find খোঁজা প্রতিটা",
+        w:{bn:"forEach() প্রতিটা আইটেমে কাজ চালায় (কিছু ফেরত দেয় না); find() শর্ত মেলা প্রথম আইটেমটাই ফেরত দেয়।", en:"forEach() runs work on every item (returns nothing); find() returns the first item matching a test."},
+        y:{bn:"সব আইটেম পর্দায় দেখাতে forEach, তালিকা থেকে নির্দিষ্ট একজনকে খুঁজতে find — প্রতিদিনের কাজ।", en:"forEach to display every item, find to locate one specific item — everyday tools."},
+        wo:{bn:"find-এর বদলে filter দিয়ে [0] নেওয়া চলে, তবে অপ্রয়োজনীয় পুরো তালিকা ছাঁকা হয়; আর forEach দিয়ে মাঝপথে থামা যায় না।", en:"filter()[0] can substitute for find but sifts the whole list needlessly; and forEach cannot stop halfway."},
+        code:"users.forEach(u => console.log(u.name));\nconst admin = users.find(u => u.role === 'admin');",
+        m:{bn:"forEach থেকে মান return আশা করা — ওটা সবসময় undefined; ফল জমাতে চাইলে map/filter ব্যবহার করো।", en:"Expecting a return value from forEach — it is always undefined; use map/filter to collect results."} },
+      { id:"j-queryselector", c:"js", n:"querySelector()", k:"method", a:"querySelector getElementById DOM খোঁজা সিলেক্টর",
+        w:{bn:"CSS সিলেক্টরের নিয়মে পেজের উপাদান খুঁজে আনে: querySelector প্রথম মিলটা, querySelectorAll সবগুলো। পুরনো getElementById শুধু id দিয়ে খোঁজে।", en:"Finds page elements using CSS selector rules: querySelector gets the first match, querySelectorAll all of them. Older getElementById finds by id only."},
+        y:{bn:"JavaScript দিয়ে পেজ বদলানোর প্রথম ধাপই উপাদান ধরা — বাটন, লেখা, ছবি সব এভাবেই ধরা হয়।", en:"Holding an element is the first step of changing a page with JavaScript — buttons, text, images are all grabbed this way."},
+        wo:{bn:"উপাদান না পেলে ফল null — তার উপর কাজ চালাতে গেলেই এরর। উপাদান আছে কিনা যাচাই করা অভ্যাস করো।", en:"No match means null — working on it throws an error. Build the habit of checking the element exists."},
+        code:"const btn = document.querySelector('#saveBtn');\nconst notes = document.querySelectorAll('.note');",
+        m:{bn:"id-এর আগে # বা ক্লাসের আগে . দিতে ভুলে যাওয়া — সিলেক্টর মিলবে না, ফল null।", en:"Forgetting # before an id or . before a class — the selector matches nothing and returns null."} },
+      { id:"j-event", c:"js", n:"addEventListener()", k:"method", a:"addEventListener event click ইভেন্ট ক্লিক শোনা",
+        w:{bn:"কোনো ঘটনা (ক্লিক, লেখা, মাউস নাড়া) ঘটলে কোন ফাংশন চলবে তা বেঁধে দেয় — পেজের কান খাড়া করে রাখে।", en:"Binds which function runs when an event happens (click, typing, mouse move) — it keeps the page's ears open."},
+        y:{bn:"বাটনের ক্লিক, ফর্ম জমা, কিবোর্ড চাপ — ব্যবহারকারীর প্রতিটা কাজের জবাব এভাবেই দেওয়া হয়।", en:"Button clicks, form submits, key presses — every response to the user is wired this way."},
+        wo:{bn:"HTML-এ onclick অ্যাট্রিবিউট ছড়িয়ে রাখলে কোড আর কাঠামো মিশে যায়, বড় প্রজেক্টে সামলানো কঠিন হয়।", en:"Scattering onclick attributes in HTML mixes code with structure and becomes unmanageable in big projects."},
+        code:"btn.addEventListener('click', () => {\n  msg.textContent = 'চাপ পড়েছে!';\n});",
+        m:{bn:"ফাংশনের নামের পরে () দিয়ে দেওয়া — তাহলে ফাংশনটা ঘটনার আগেই চলে যায়; শুধু নাম বা arrow দাও।", en:"Writing the function name with () — it runs immediately instead of on the event; pass just the name or an arrow."} },
+      { id:"j-fetch", c:"js", n:"fetch()", k:"method", a:"fetch api ডেটা আনা সার্ভার request",
+        w:{bn:"সার্ভার থেকে ডেটা আনা বা পাঠানোর আধুনিক উপায়। Promise ফেরত দেয়; await দিয়ে অপেক্ষা করে .json() দিয়ে ডেটা পড়া হয়।", en:"The modern way to fetch or send data to a server. It returns a Promise; await it, then read data with .json()."},
+        y:{bn:"পেজ রিলোড ছাড়া নতুন পোস্ট, আবহাওয়া, দাম — লাইভ ডেটার সব কাজের ভিত্তি fetch।", en:"New posts, weather, prices without reloading the page — fetch is the foundation of all live data."},
+        wo:{bn:"fetch ছাড়া ডেটা আনতে পুরনো XMLHttpRequest লিখতে হয় — লম্বা ও জটিল; আর নেটওয়ার্ক ভুল সামলাতে try/catch না দিলে পেজ নীরবে আটকে থাকে।", en:"Without fetch you write the older, longer XMLHttpRequest; and without try/catch a network failure leaves the page silently stuck."},
+        code:"const res = await fetch('/api/posts');\nconst posts = await res.json();\nconsole.log(posts.length);",
+        m:{bn:"সার্ভার 404 দিলেও fetch এরর দেয় না — res.ok যাচাই করতে হয়, নইলে ভুল ডেটা নিয়ে এগিয়ে যাবে।", en:"fetch does not throw on a 404 — check res.ok, or you will march on with bad data."} },
+      { id:"j-async", c:"js", n:"Promise ও async/await", k:"concept", a:"promise async await অপেক্ষা অ্যাসিঙ্ক",
+        w:{bn:"সময় লাগা কাজের (সার্ভার, টাইমার) জন্য Promise হলো 'পরে ফল পাবে' এমন প্রতিশ্রুতি; async/await সেই অপেক্ষাকে সাধারণ কোডের মতো পড়তে দেয়।", en:"For slow work (server, timers) a Promise is an 'IOU' for a future result; async/await makes waiting read like ordinary code."},
+        y:{bn:"এগুলো ছাড়া সার্ভারের উত্তরের অপেক্ষায় পুরো পেজ জমে যেত — ব্রাউজার তাহলে ক্লিকেও সাড়া দিত না।", en:"Without these, the whole page would freeze waiting for the server — the browser could not even respond to clicks."},
+        wo:{bn:"await ছাড়া Promise থেকে সরাসরি মান পড়তে গেলে মানের বদলে Promise object-টাই পাওয়া যায়।", en:"Reading a value straight from a Promise without await gives you the Promise object instead of the value."},
+        code:"async function load() {\n  const data = await getData(); // অপেক্ষা\n  console.log('এসেছে:', data);\n}",
+        m:{bn:"async ফাংশনের বাইরে await লেখা (module ছাড়া) — সিনট্যাক্স এরর; আর await দিলেও ভুল ধরতে try/catch লাগে।", en:"Writing await outside an async function (outside modules) — a syntax error; and await still needs try/catch for failures."} },
+      { id:"j-json", c:"js", n:"JSON ও JSON.parse()", k:"method", a:"json parse stringify ডেটা ফরম্যাট",
+        w:{bn:"JSON হলো ডেটা লেখার সর্বজনীন ফরম্যাট (দেখতে JS object-এর মতো)। JSON.parse লেখা থেকে আসল ডেটা বানায়, JSON.stringify উল্টোটা করে।", en:"JSON is the universal data format (it looks like a JS object). JSON.parse turns text into real data; JSON.stringify does the reverse."},
+        y:{bn:"সার্ভার আর ব্রাউজারের মধ্যে প্রায় সব ডেটা JSON আকারেই যাতায়াত করে — এটা না জানলে API নিয়ে কাজ অসম্ভব।", en:"Almost all data between server and browser travels as JSON — API work is impossible without it."},
+        wo:{bn:"JSON লেখা সরাসরি object ভেবে .name পড়তে গেলে undefined আসে — আগে parse করতে হয়।", en:"Treating JSON text as an object and reading .name gives undefined — parse it first."},
+        code:"const text = '{\"name\":\"রহিম\",\"age\":15}';\nconst user = JSON.parse(text);\nconsole.log(user.name); // রহিম",
+        m:{bn:"JSON-এ একক উদ্ধৃতি (') বা শেষে বাড়তি কমা — parse সাথে সাথে এরর দেবে; কী সবসময় দ্বৈত উদ্ধৃতিতে।", en:"Single quotes or a trailing comma in JSON — parse throws immediately; keys must use double quotes."} },
+      { id:"j-template", c:"js", n:"Template literal (` `)", k:"concept", a:"template literal backtick স্ট্রিং লেখা জোড়া",
+        w:{bn:"ব্যাকটিক (`) দিয়ে লেখা, যার ভেতরে ${ } দিয়ে ভ্যারিয়েবলের মান সরাসরি বসানো যায়, একাধিক লাইনও লেখা যায়।", en:"Text written with backticks (`), where ${ } drops variable values straight in; it can also span multiple lines."},
+        y:{bn:"'স্বাগতম, ' + name + '!' জাতীয় জোড়াতালি থেকে মুক্তি — লেখা পড়া ও লেখা দুটোই পরিষ্কার হয়।", en:"Freedom from 'Welcome, ' + name + '!' patchwork — text becomes clean to read and write."},
+        wo:{bn:"শুধু + দিয়ে জোড়া দিলে লম্বা লেখায় ভুলের সম্ভাবনা বাড়ে, ফাঁক-কমা মেলানো কঠিন হয়।", en:"Joining with + alone invites mistakes in long text; spacing and commas get fiddly."},
+        code:"const msg = `স্বাগতম, ${name}!\nতোমার নম্বর: ${marks}`;",
+        m:{bn:"সাধারণ উদ্ধৃতিতে ${ } লেখা — ওটা তখন শুধুই লেখা, মান বসবে না; ব্যাকটিক লাগবেই।", en:"Writing ${ } inside normal quotes — it stays plain text and no value is inserted; backticks are required."} },
+      { id:"j-object", c:"js", n:"Object { }", k:"concept", a:"object অবজেক্ট প্রপার্টি key value",
+        w:{bn:"একটা জিনিসের সব তথ্য নাম-মান জোড়ায় রাখা: { name: 'রহিম', age: 15 }। ডট দিয়ে (user.name) মান পড়া যায়।", en:"All of one thing's information as name-value pairs: { name: 'Rahim', age: 15 }. Read values with a dot (user.name)."},
+        y:{bn:"ব্যবহারকারী, পণ্য, পোস্ট — বাস্তব জিনিসের ডেটা গোছানোর মূল কাঠামোই object।", en:"Users, products, posts — the object is the core structure for organising real-world data."},
+        wo:{bn:"তথ্য আলাদা আলাদা ভ্যারিয়েবলে ছড়ালে একজনের ডেটা আরেকজনের সাথে মেলানো কঠিন হয়।", en:"Scattering data across loose variables makes it hard to keep one person's data together."},
+        code:"const user = { name: 'রহিম', age: 15 };\nuser.age = 16; // মান বদলানো\nconsole.log(user.name);",
+        m:{bn:"object-এর মান কপি হয় না, ঠিকানা (reference) যায় — একটা বদলালে অন্যটাও বদলে গিয়ে অবাক করতে পারে।", en:"Objects are copied by reference, not by value — change one and the other changes too, surprisingly."} },
+      { id:"j-class", c:"js", n:"class", k:"concept", a:"class ক্লাস constructor ছাঁচ",
+        w:{bn:"একই ধরনের অনেক object বানানোর ছাঁচ। constructor প্রাথমিক মান বসায়, ভেতরের ফাংশনগুলো (method) সবার জন্য একই আচরণ দেয়।", en:"A mould for making many objects of one kind. The constructor sets initial values; inner functions (methods) give them all the same behaviour."},
+        y:{bn:"গেমের চরিত্র, ব্যাংক অ্যাকাউন্ট — একই নিয়মের অনেক সদস্য থাকলে class কোড অনেক গুছিয়ে দেয়।", en:"Game characters, bank accounts — when many members follow one rule, a class tidies the code greatly."},
+        wo:{bn:"class ছাড়া একই গঠন হাতে বারবার লিখতে হয় — একটা method বদলাতে সব জায়গায় খুঁজতে হয়।", en:"Without classes you hand-write the same shape repeatedly — changing one method means hunting everywhere."},
+        code:"class Student {\n  constructor(name) { this.name = name; }\n  hello() { return 'আমি ' + this.name; }\n}\nconst s = new Student('সুমি');",
+        m:{bn:"new ছাড়া class ডাকা — এরর হবে; আর this কোন object-কে বোঝায় তা না বুঝলে মান এলোমেলো হয়।", en:"Calling a class without new — an error; and not understanding what this points to scrambles values."} },
+      { id:"j-storage", c:"js", n:"localStorage", k:"method", a:"localStorage storage সেভ সংরক্ষণ ব্রাউজার",
+        w:{bn:"ব্রাউজারে ছোট ডেটা (লেখা আকারে) স্থায়ীভাবে রাখার জায়গা — পেজ বন্ধ করলেও থাকে। setItem দিয়ে রাখা, getItem দিয়ে পড়া।", en:"A place to keep small data (as text) permanently in the browser — it survives closing the page. setItem stores, getItem reads."},
+        y:{bn:"থিম পছন্দ, খেলার স্কোর, এই সাইটের অগ্রগতি — সার্ভার ছাড়াই মনে রাখার উপায় এটাই।", en:"Theme preference, game scores, this site's progress — the way to remember things without a server."},
+        wo:{bn:"ডেটা শুধু ভ্যারিয়েবলে রাখলে রিলোড দিলেই সব হারিয়ে যায়; তবে পাসওয়ার্ডের মতো গোপন তথ্য localStorage-এ রাখা বিপজ্জনক।", en:"Keeping data only in variables loses everything on reload; but secrets like passwords in localStorage are dangerous."},
+        code:"localStorage.setItem('theme', 'dark');\nconst theme = localStorage.getItem('theme');",
+        m:{bn:"object সরাসরি রাখতে যাওয়া — '[object Object]' হয়ে যাবে; JSON.stringify করে রাখো, parse করে পড়ো।", en:"Storing an object directly — it becomes '[object Object]'; store with JSON.stringify and read with parse."} },
+      /* ---------- PHP ---------- */
+      { id:"p-echo", c:"php", n:"echo", k:"func", a:"echo print ছাপা আউটপুট php",
+        w:{bn:"PHP থেকে লেখা বা মান পেজে পাঠানোর নির্দেশ। সার্ভার echo চালিয়ে ফল HTML-এ মিশিয়ে ব্রাউজারে পাঠায়।", en:"The instruction that sends text or values from PHP into the page. The server runs echo and mixes the result into the HTML sent to the browser."},
+        y:{bn:"PHP-র প্রায় সব আউটপুটের শুরু echo দিয়ে — ডেটাবেসের তথ্য পেজে দেখানোও এর মাধ্যমেই।", en:"Almost all PHP output starts with echo — showing database information on a page goes through it too."},
+        wo:{bn:"echo ছাড়া PHP-র হিসাব সার্ভারেই থেকে যায়, ব্রাউজারে কিছুই পৌঁছায় না।", en:"Without echo, PHP's work stays on the server and nothing reaches the browser."},
+        code:"<?php\necho 'স্বাগতম!';\n$name = 'রহিম';\necho \"হ্যালো, $name\"; // দ্বৈত উদ্ধৃতিতে মান বসে",
+        m:{bn:"একক উদ্ধৃতিতে $name লিখলে মান না বসে হুবহু '$name' ছাপা হয়; আর ব্যবহারকারীর লেখা যাচাই ছাড়া echo করলে XSS আক্রমণের ঝুঁকি।", en:"$name inside single quotes prints literally as '$name' instead of the value; and echoing user input unchecked risks XSS attacks."} },
+      { id:"p-var", c:"php", n:"$variable (ভ্যারিয়েবল)", k:"concept", a:"variable $ চলক php মান",
+        w:{bn:"PHP-তে সব ভ্যারিয়েবলের নাম $ দিয়ে শুরু হয়: $name, $age। আগে থেকে ধরন (type) ঘোষণা করতে হয় না।", en:"In PHP every variable name starts with $: $name, $age. No type needs declaring beforehand."},
+        y:{bn:"ডেটাবেস থেকে আনা তথ্য, ফর্মের মান, হিসাবের ফল — সবই ভ্যারিয়েবলে রেখে কাজ করা হয়।", en:"Database results, form values, calculation results — everything is worked on through variables."},
+        wo:{bn:"$ ছাড়া নাম লিখলে PHP সেটাকে constant বা এরর হিসেবে দেখে — কোড চলবেই না।", en:"Writing a name without $ makes PHP treat it as a constant or an error — the code will not run."},
+        code:"<?php\n$name = 'করিম';\n$marks = 85;\n$total = $marks + 10;",
+        m:{bn:"ভ্যারিয়েবলের নামে ফাঁক বা সংখ্যা দিয়ে শুরু করা; আর বানান ভুলে $nmae লিখলে নীরব undefined-এর ঝামেলা।", en:"Spaces in names or starting with a digit; and a typo like $nmae silently creates an undefined variable."} },
+      { id:"p-function", c:"php", n:"function (PHP)", k:"func", a:"php function ফাংশন return",
+        w:{bn:"নাম দেওয়া পুনঃব্যবহারযোগ্য কাজের ব্লক। মান নেয় (parameter), কাজ করে, চাইলে return দিয়ে ফল ফেরত দেয়।", en:"A named, reusable block of work. It takes values (parameters), does the job, and can return a result."},
+        y:{bn:"দাম হিসাব, তারিখ সাজানো — একই যুক্তি বারবার লাগলে ফাংশনেই গোছানো হয়।", en:"Price calculations, date formatting — logic needed repeatedly belongs in functions."},
+        wo:{bn:"ফাংশন ছাড়া একই কোড প্রতি পেজে কপি করলে রক্ষণাবেক্ষণ দুঃস্বপ্ন হয়ে যায়।", en:"Copying the same code into every page without functions makes maintenance a nightmare."},
+        code:"<?php\nfunction total($a, $b) {\n  return $a + $b;\n}\necho total(40, 35); // 75",
+        m:{bn:"return-এর বদলে ভেতরে echo করে ফল ব্যবহার করতে যাওয়া — ফল তখন null।", en:"Echoing inside instead of returning, then trying to use the result — it will be null."} },
+      { id:"p-foreach", c:"php", n:"foreach লুপ", k:"concept", a:"foreach loop for লুপ php অ্যারে ঘোরা",
+        w:{bn:"অ্যারের প্রতিটা আইটেম একে একে হাতে পাওয়ার লুপ: foreach ($items as $item)। key লাগলে as $key => $value।", en:"The loop that hands you each array item one by one: foreach ($items as $item). Use as $key => $value when you need keys."},
+        y:{bn:"ডেটাবেস থেকে আসা সারির তালিকা পেজে দেখানো — PHP-র সবচেয়ে বেশি ব্যবহৃত লুপ এটাই।", en:"Showing lists of database rows on a page — this is PHP's most used loop."},
+        wo:{bn:"foreach ছাড়া index গুনে for লুপ চালাতে হয় — associative array-তে সেটা প্রায় অসম্ভব।", en:"Without foreach you count indexes with for — nearly impossible for associative arrays."},
+        code:"<?php\n$fruits = ['আম', 'কলা'];\nforeach ($fruits as $f) {\n  echo $f . '<br>';\n}",
+        m:{bn:"লুপের ভেতরে একই অ্যারে বদলে ফেলা — অদ্ভুত আচরণ হতে পারে; দরকার হলে কপি নিয়ে কাজ করো।", en:"Modifying the same array inside its loop — behaviour can get strange; work on a copy if needed."} },
+      { id:"p-getpost", c:"php", n:"$_GET ও $_POST", k:"concept", a:"get post superglobal ফর্ম ডেটা php অনুরোধ",
+        w:{bn:"ব্যবহারকারীর পাঠানো তথ্য পড়ার তৈরি ভ্যারিয়েবল: $_GET ঠিকানার (URL) অংশ থেকে, $_POST ফর্মের গোপন শরীর থেকে আসে।", en:"Built-in variables holding user-sent data: $_GET comes from the URL, $_POST from the form's hidden body."},
+        y:{bn:"সার্চ শব্দ, লগইন তথ্য, অর্ডারের বিবরণ — সার্ভারে তথ্য পৌঁছানোর এই দুই দরজা দিয়েই সব আসে।", en:"Search words, login details, order info — everything reaches the server through these two doors."},
+        wo:{bn:"পাসওয়ার্ড $_GET দিয়ে পাঠালে তা ব্রাউজারের ইতিহাস ও সার্ভার লগে থেকে যায় — সংবেদনশীল তথ্যে সবসময় POST। আর মান যাচাই ছাড়া ব্যবহার করলে নিরাপত্তা ঝুঁকি।", en:"Passwords sent via $_GET linger in browser history and server logs — always POST sensitive data. And using values unchecked is a security risk."},
+        code:"<?php\n$name = $_POST['name'];\n$page = $_GET['page'] ?? 1; // না থাকলে 1",
+        m:{bn:"কী (key) আছে কিনা না দেখে সরাসরি পড়া — Warning আসে; ?? বা isset() দিয়ে সামলাও।", en:"Reading a key without checking it exists — warnings follow; guard with ?? or isset()."} },
+      { id:"p-array", c:"php", n:"array() ও অ্যারে", k:"concept", a:"php array অ্যারে তালিকা associative",
+        w:{bn:"একসাথে অনেক মান রাখা: সাধারণ তালিকা ['আম','কলা'] আর নাম-মান জোড়ার associative অ্যারে ['name' => 'রহিম']।", en:"Holds many values together: plain lists ['mango','banana'] and associative arrays of name-value pairs ['name' => 'Rahim']."},
+        y:{bn:"ডেটাবেসের প্রতিটা সারিই PHP-তে associative অ্যারে হয়ে আসে — এটা ছাড়া PHP-র কাজ অকল্পনীয়।", en:"Every database row arrives in PHP as an associative array — PHP work is unthinkable without it."},
+        wo:{bn:"আলাদা আলাদা $name1, $name2 ভ্যারিয়েবল বানালে তালিকার কাজ প্রায় অসম্ভব হয়ে পড়ে।", en:"Separate $name1, $name2 variables make list work nearly impossible."},
+        code:"<?php\n$user = ['name' => 'রহিম', 'age' => 15];\necho $user['name'];\n$fruits[] = 'আম'; // শেষে যোগ",
+        m:{bn:"associative অ্যারেতে => এর বদলে = লেখা; আর count() ছাড়া লুপের সীমা অনুমান করা।", en:"Writing = instead of => in associative arrays; and guessing loop limits instead of using count()."} },
+      { id:"p-include", c:"php", n:"include ও require", k:"concept", a:"include require ফাইল জোড়া php header footer",
+        w:{bn:"অন্য PHP ফাইলের কোড এখানে এনে চালায়। header/footer-এর মতো অংশ এক ফাইলে রেখে সব পেজে জোড়া যায়। require ব্যর্থ হলে থামিয়ে দেয়, include সতর্ক করে এগিয়ে যায়।", en:"Runs another PHP file's code right here. Shared parts like header/footer live in one file and join every page. require stops on failure; include warns and continues."},
+        y:{bn:"একই মেনু দশ পেজে কপি না করে এক জায়গায় বদলালেই সব পেজ বদলে যায় — বড় সাইটের ভিত্তি।", en:"Change the menu in one place instead of copying it into ten pages — the foundation of bigger sites."},
+        wo:{bn:"include ছাড়া প্রতিটা পেজে পুরো header কপি করতে হয় — একটা বদল মানে দশ জায়গায় বদল।", en:"Without include, every page carries a full header copy — one change means ten edits."},
+        code:"<?php include 'header.php'; ?>\n<h1>আসল অংশ</h1>\n<?php include 'footer.php'; ?>",
+        m:{bn:"ফাইলের পথ (path) ভুল লেখা — Warning এসে পেজ অর্ধেক ভেঙে যায়; require_once দিয়ে দ্বিগুণ লোডও ঠেকানো যায়।", en:"A wrong file path — a warning and a half-broken page; require_once also prevents double loading."} },
+      { id:"p-string", c:"php", n:"স্ট্রিং ফাংশনসমূহ", k:"func", a:"strlen str_replace strtolower strpos php string লেখা",
+        w:{bn:"লেখা নিয়ে কাজের তৈরি ফাংশন: strlen (দৈর্ঘ্য), str_replace (বদলানো), strtolower/strtoupper (ছোট/বড় হাত), strpos (খোঁজা)।", en:"Built-in text tools: strlen (length), str_replace (replace), strtolower/strtoupper (case), strpos (search)."},
+        y:{bn:"নাম পরিষ্কার করা, ইমেইল ছোট হাতে আনা, লেখা যাচাই — প্রায় প্রতিটা ফর্ম-প্রসেসিংয়েই এগুলো লাগে।", en:"Cleaning names, lowercasing emails, validating text — almost every form process needs these."},
+        wo:{bn:"এগুলো না জানলে লেখার কাজ হাতে লুপ ঘুরিয়ে করতে হয় — ধীর ও ভুলে ভরা।", en:"Without them, text work means hand-written loops — slow and error-filled."},
+        code:"<?php\necho strlen('Rahim'); // 5\necho str_replace(' ', '-', 'my blog'); // my-blog",
+        m:{bn:"বাংলা লেখায় strlen বাইট গোনে, অক্ষর নয় — অক্ষর গুনতে mb_strlen() ব্যবহার করো।", en:"strlen counts bytes, not characters, for Bengali text — use mb_strlen() to count characters."} },
+      { id:"p-pdo", c:"php", n:"PDO ও prepared statement", k:"concept", a:"pdo mysql database prepared ডেটাবেস php নিরাপত্তা",
+        w:{bn:"ডেটাবেসে নিরাপদে প্রশ্ন (query) পাঠানোর আধুনিক উপায়। prepared statement-এ ডেটা আর নির্দেশ আলাদা থাকে বলে SQL injection আক্রমণ ঠেকে যায়।", en:"The modern, safe way to query a database. In a prepared statement, data and instructions stay separate, which blocks SQL injection attacks."},
+        y:{bn:"লগইন বা সার্চের ইনপুট সরাসরি SQL-এ জুড়লে আক্রমণকারী পুরো ডেটাবেস চুরি করতে পারে — prepared statement সেই দরজা বন্ধ করে।", en:"Gluing login or search input straight into SQL lets attackers steal the whole database — prepared statements close that door."},
+        wo:{bn:"যাচাই ছাড়া ইনপুট SQL-এ জুড়ে দেওয়া ওয়েবের সবচেয়ে বিপজ্জনক ভুলগুলোর একটা — কখনোই কোরো না।", en:"Concatenating unchecked input into SQL is one of the web's most dangerous mistakes — never do it."},
+        code:"<?php\n$stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');\n$stmt->execute([$id]);\n$user = $stmt->fetch();",
+        m:{bn:"এই সাইটে PHP আসলে চলে না — ডেমোগুলো সিমুলেশন; আসল অনুশীলনের জন্য নিজের কম্পিউটারে XAMPP/Laragon লাগবে।", en:"PHP does not actually run on this site — demos are simulations; for real practice install XAMPP/Laragon on your own computer."} },
+      { id:"p-session", c:"php", n:"session ও $_SESSION", k:"concept", a:"session login সেশন php লগইন মনে রাখা",
+        w:{bn:"সার্ভারে ব্যবহারকারীর তথ্য রেখে প্রতিটা পেজে চেনার ব্যবস্থা। session_start() দিয়ে শুরু, $_SESSION-এ মান রাখা হয়।", en:"Keeps a user's data on the server so every page recognises them. Starts with session_start(); values live in $_SESSION."},
+        y:{bn:"লগইন অবস্থা, শপিং কার্ট — পেজ বদলালেও ব্যবহারকারীকে মনে রাখার মূল উপায় session।", en:"Login state, shopping carts — the session is the main way to remember a user across pages."},
+        wo:{bn:"session ছাড়া প্রতিটা পেজে আবার লগইন চাইতে হতো; আর session_start() সবার আগে না ডাকলে 'headers already sent' এরর আসে।", en:"Without sessions every page would demand a fresh login; and calling session_start() too late causes 'headers already sent' errors."},
+        code:"<?php\nsession_start();\n$_SESSION['user'] = 'রহিম';\necho $_SESSION['user'];",
+        m:{bn:"পাসওয়ার্ড session-এ রাখা, বা লগআউটে session_destroy() ভুলে যাওয়া।", en:"Storing passwords in the session, or forgetting session_destroy() on logout."} },
+      { id:"p-date", c:"php", n:"date()", k:"func", a:"date time তারিখ সময় php",
+        w:{bn:"সার্ভারের বর্তমান সময়কে চাওয়া আকারে সাজিয়ে দেয়: date('Y-m-d') মানে 2026-12-01।", en:"Formats the server's current time as asked: date('Y-m-d') gives 2026-12-01."},
+        y:{bn:"পোস্টের তারিখ, রিপোর্ট, মেয়াদের হিসাব — সময় ছাড়া কোনো আসল অ্যাপই চলে না।", en:"Post dates, reports, expiry maths — no real app runs without time."},
+        wo:{bn:"সময় অঞ্চল (timezone) ঠিক না করলে সার্ভারের বিদেশি সময় দেখায় — date_default_timezone_set('Asia/Dhaka') দিয়ে ঠিক করো।", en:"Without setting the timezone you get the server's foreign time — fix it with date_default_timezone_set('Asia/Dhaka')."},
+        code:"<?php\ndate_default_timezone_set('Asia/Dhaka');\necho date('d-m-Y h:i A');",
+        m:{bn:"ফরম্যাট অক্ষর গুলিয়ে ফেলা — m হলো মাস, i হলো মিনিট (s সেকেন্ড); বড় H দিলে 24-ঘণ্টার ঘড়ি।", en:"Mixing up format letters — m is month, i is minutes (s seconds); capital H gives the 24-hour clock."} },
+      /* ---------- React ---------- */
+      { id:"r-component", c:"react", n:"Component", k:"concept", a:"react component কম্পোনেন্ট jsx",
+        w:{bn:"পেজের একটা পুনঃব্যবহারযোগ্য অংশ, যা একটা JavaScript ফাংশন — HTML-এর মতো দেখতে JSX ফেরত দেয়। বড় হাতের অক্ষরে নাম শুরু হয়।", en:"A reusable piece of a page, written as a JavaScript function returning JSX that looks like HTML. Names start with a capital letter."},
+        y:{bn:"বাটন, কার্ড, মেনু — একবার বানিয়ে শত জায়গায় ব্যবহার; React অ্যাপ মানেই component-এর গাছ।", en:"Buttons, cards, menus — build once, use in a hundred places; a React app is a tree of components."},
+        wo:{bn:"component ছাড়া পুরো পেজ এক ফাইলে লিখলে সামান্য বদলেও হারিয়ে যেতে হয়; ছোট হাতের নাম দিলে React সেটাকে HTML ট্যাগ ভেবে বসে।", en:"Without components the whole page sits in one file and any change gets lost; a lowercase name makes React treat it as an HTML tag."},
+        code:"function ProductCard() {\n  return <div className='card'>পণ্য</div>;\n}\n// ব্যবহার: <ProductCard />",
+        m:{bn:"component-এর ভেতরে সরাসরি পেজের HTML বদলানো (DOM manipulation) — React-এর নিয়মের বাইরে গিয়ে অদ্ভুত বাগ আনে।", en:"Directly manipulating the DOM inside a component — it fights React's rules and breeds strange bugs."},
+        les:"react-comp" },
+      { id:"r-props", c:"react", n:"props", k:"concept", a:"react props প্রপস প্যারামিটার",
+        w:{bn:"মা-component থেকে সন্তান-component-কে পাঠানো তথ্য — ফাংশনের প্যারামিটারের মতো। props শুধু পড়া যায়, বদলানো যায় না।", en:"Information passed from a parent component to a child — like function parameters. Props are read-only."},
+        y:{bn:"একই কার্ডে আলাদা আলাদা পণ্যের নাম-দাম দেখানো props দিয়েই হয় — এক component, অনেক রূপ।", en:"Showing different product names and prices in the same card happens through props — one component, many faces."},
+        wo:{bn:"props বদলাতে গেলে এরর/অদ্ভুত আচরণ; বদলানোর দরকার হলে তথ্য মা-component-এর state-এ রেখে সেখান থেকে বদলাও।", en:"Trying to change props causes errors or weird behaviour; keep changeable data in the parent's state instead."},
+        code:"function Card({ name, price }) {\n  return <p>{name} — {price} টাকা</p>;\n}\n<Card name='বই' price={250} />",
+        m:{bn:"props-এর মান সরাসরি বদলানো (props.price = 0) — কখনোই নয়।", en:"Mutating props directly (props.price = 0) — never."},
+        les:"react-props" },
+      { id:"r-usestate", c:"react", n:"useState", k:"hook", a:"react useState state স্টেট হুক hook",
+        w:{bn:"component-এর মনে রাখা মান, যা বদলালে React পর্দা আবার আঁকে। const [মান, বদলানোর ফাংশন] = useState(শুরুর মান)।", en:"A value a component remembers; changing it makes React redraw the screen. const [value, setValue] = useState(initial)."},
+        y:{bn:"কাউন্টার, লাইক বাটন, ফর্মের লেখা — পেজে যা বদলায়, তার প্রায় সবই state।", en:"Counters, like buttons, form text — nearly everything that changes on a page is state."},
+        wo:{bn:"সাধারণ ভ্যারিয়েবলে মান বদলালে React টেরই পায় না — পর্দা পুরনোই থেকে যায়। এটাই নতুনদের সবচেয়ে বেশি ধাঁধায় ফেলা বিষয়।", en:"Changing a plain variable never notifies React — the screen stays stale. This confuses beginners the most."},
+        code:"const [count, setCount] = useState(0);\n<button onClick={() => setCount(count + 1)}>\n  {count} বার চাপ পড়েছে\n</button>",
+        m:{bn:"মান সরাসরি বদলানো (count++) — সবসময় setCount ব্যবহার করো; আর শর্তের ভেতরে hook ডাকা নিষেধ।", en:"Mutating the value directly (count++) — always use setCount; and never call hooks inside conditions."},
+        les:"react-usestate" },
+      { id:"r-useeffect", c:"react", n:"useEffect", k:"hook", a:"react useEffect effect হুক api ডেটা আনা",
+        w:{bn:"পর্দা আঁকার পরে চলা পার্শ্ব-কাজ: সার্ভার থেকে ডেটা আনা, টাইমার, শিরোনাম বদল। নির্ভরতা-তালিকা ([]) বলে কখন চলবে।", en:"Side work that runs after drawing: fetching server data, timers, changing the title. The dependency list ([]) says when it runs."},
+        y:{bn:"পেজ খুললেই পোস্ট লোড হওয়া — বাইরের জগতের সাথে যোগাযোগের প্রায় সব কাজ useEffect দিয়ে।", en:"Posts loading when the page opens — almost all contact with the outside world goes through useEffect."},
+        wo:{bn:"নির্ভরতা-তালিকা ফাঁকা না রেখে প্রতি render-এ effect চালালে অসীম লুপে ডেটা আসতেই থাকে; আবার render-এর ভেতরে সরাসরি fetch করাও একই ফল দেয়।", en:"Running the effect on every render without an empty dependency list loops fetches forever; fetching directly during render does the same."},
+        code:"useEffect(() => {\n  fetch('/api/posts').then(r => r.json()).then(setPosts);\n}, []); // শুধু প্রথমবার",
+        m:{bn:"টাইমার/ইভেন্ট পরিষ্কার (cleanup) না করা — component চলে গেলেও কাজ চলতে থেকে মেমরি নষ্ট করে।", en:"Not cleaning up timers/events — work keeps running after the component is gone, wasting memory."},
+        les:"react-effect" },
+      { id:"r-jsx", c:"react", n:"JSX", k:"concept", a:"react jsx html জাভাস্ক্রিপ্টে",
+        w:{bn:"JavaScript-এর ভেতরে HTML-এর মতো লেখার সুবিধা। {} দিয়ে যেকোনো JS মান বসানো যায়; class-এর বদলে className লিখতে হয়।", en:"Writing HTML-like markup inside JavaScript. {} inserts any JS value; class becomes className."},
+        y:{bn:"ডেটা আর চেহারা এক জায়গায় থাকায় component পড়া সহজ হয় — React-এর প্রাণই JSX।", en:"Data and appearance living together makes components easy to read — JSX is React's soul."},
+        wo:{bn:"JSX ছাড়া React.createElement দিয়ে লিখতে গেলে কোড অপঠনযোগ্য হয়ে যায় — বাস্তবে কেউ তা করে না।", en:"Without JSX, React.createElement makes code unreadable — nobody writes React that way in practice."},
+        code:"const name = 'রহিম';\nreturn <h1 className='title'>স্বাগতম, {name}!</h1>;",
+        m:{bn:"class লেখা (className নয়), বা একাধিক ট্যাগ একসাথে মোড়ক (<>...</>) ছাড়া ফেরত দেওয়া — দুটোই এরর।", en:"Writing class instead of className, or returning multiple tags without a fragment wrapper (<>...</>) — both are errors."},
+        les:"react-jsx" },
+      { id:"r-key", c:"react", n:"key (তালিকার চাবি)", k:"concept", a:"react key list তালিকা map",
+        w:{bn:"তালিকার প্রতিটা আইটেমের আলাদা পরিচয়-নম্বর, যাতে React বুঝতে পারে কোনটা বদলাল, কোনটা নতুন। map() দিয়ে তালিকা দেখালেই key লাগে।", en:"A unique identity for each list item so React knows what changed and what is new. Required whenever map() renders a list."},
+        y:{bn:"key ঠিক থাকলে React শুধু বদলানো আইটেমটাই আবার আঁকে — দ্রুত ও নির্ভুল।", en:"Correct keys let React redraw only the changed item — fast and accurate."},
+        wo:{bn:"key হিসেবে index ব্যবহার করলে আইটেম মুছলে বা সরালে React ভুল আইটেমে state বসিয়ে দেয় — ফর্মের লেখা অন্যের ঘরে চলে যাওয়ার মতো বাগ হয়।", en:"Using the index as key makes React attach state to the wrong item after deletions or reordering — like form text landing in someone else's row."},
+        code:"{posts.map(p => (\n  <li key={p.id}>{p.title}</li>\n))}",
+        m:{bn:"প্রতি render-এ এলোমেলো key (Math.random) — React প্রতিবার সব নতুন ভেবে পুরো তালিকা আবার বানায়।", en:"Random keys each render (Math.random) — React treats everything as new and rebuilds the whole list every time."} },
+      { id:"r-event", c:"react", n:"ইভেন্ট (onClick)", k:"concept", a:"react onclick event onChange ইভেন্ট ক্লিক",
+        w:{bn:"JSX-এ onClick, onChange জাতীয় অ্যাট্রিবিউটে ফাংশন বেঁধে দেওয়া — ব্যবহারকারীর কাজের জবাব। camelCase-এ লিখতে হয়।", en:"Binding functions with JSX attributes like onClick and onChange — responses to user actions. Written in camelCase."},
+        y:{bn:"বাটন, ফর্ম, ইনপুট — React পেজের সব ইন্টার‌্যাকশন এই পদ্ধতিতেই চলে।", en:"Buttons, forms, inputs — all interaction in a React page runs this way."},
+        wo:{bn:"onClick={fn()} এভাবে () দিলে পেজ খুললেই ফাংশন চলে যায়; onClick={fn} বা onClick={() => fn()} দিতে হয়।", en:"onClick={fn()} runs the function as the page opens; use onClick={fn} or onClick={() => fn()}."},
+        code:"<button onClick={() => setLikes(likes + 1)}>❤ {likes}</button>\n<input onChange={e => setName(e.target.value)} />",
+        m:{bn:"onclick (ছোট হাতে) লেখা — JSX-এ কাজ করবে না, onClick লিখতে হয়।", en:"Writing onclick in lowercase — it will not work in JSX; it must be onClick."},
+        les:"react-events" },
+      /* ---------- Vue ---------- */
+      { id:"v-if", c:"vue", n:"v-if", k:"directive", a:"vue v-if v-else শর্ত দেখানো",
+        w:{bn:"শর্ত সত্য হলে উপাদানটা দেখায়, মিথ্যা হলে পেজ থেকেই সরিয়ে দেয়। v-else ও v-else-if দিয়ে বিকল্প পথ।", en:"Shows the element when the condition is true, removes it from the page entirely when false. v-else and v-else-if give alternatives."},
+        y:{bn:"লগইন আছে/নেই অনুযায়ী আলাদা মেনু, লোডিং ঘুরছে কিনা — শর্ত অনুযায়ী দেখানো-লুকানো প্রতিটা অ্যাপেই লাগে।", en:"Different menus for logged-in/out, loading spinners — conditional showing is needed in every app."},
+        wo:{bn:"শুধু লুকাতে চাইলে v-show (CSS দিয়ে লুকায়) হালকা; বারবার বদলানো জায়গায় v-if প্রতিবার বানানো-ভাঙা করে খরচ বাড়ায়।", en:"For pure hiding, v-show (CSS hiding) is lighter; v-if rebuilds and destroys each toggle, costing more where things change often."},
+        code:"<p v-if='loggedIn'>স্বাগতম ফিরে আসায়!</p>\n<p v-else>দয়া করে লগইন করুন</p>",
+        m:{bn:"একই উপাদানে v-if আর v-for একসাথে দেওয়া — Vue 3-তে নিয়মবিরুদ্ধ ও বিভ্রান্তিকর।", en:"Putting v-if and v-for on the same element — against the rules in Vue 3 and confusing."} },
+      { id:"v-for", c:"vue", n:"v-for", k:"directive", a:"vue v-for লুপ তালিকা key",
+        w:{bn:"তালিকার প্রতিটা আইটেমের জন্য একই কাঠামো বারবার বানায়। প্রতিটায় আলাদা :key দেওয়া বাধ্যতামূলক।", en:"Builds the same structure once per list item. A unique :key on each is mandatory."},
+        y:{bn:"পোস্টের তালিকা, পণ্যের গ্রিড — ডেটা থেকে পেজ বানানোর মূল উপায় এটাই।", en:"Post lists, product grids — this is the main way pages are built from data."},
+        wo:{bn:"একই কার্ড হাতে কপি করে বসালে ডেটা বদলালেই পেজ পুরনো থেকে যায় — তালিকা সবসময় ডেটা থেকে বানাও।", en:"Hand-copying the same card leaves the page stale when data changes — always build lists from data."},
+        code:"<li v-for='f in fruits' :key='f'>{{ f }}</li>",
+        m:{bn:":key দিতে ভুলে যাওয়া বা index ব্যবহার করা — তালিকা বদলালে Vue ভুল জায়গায় আপডেট করে।", en:"Forgetting :key or using the index — Vue updates the wrong spot when the list changes."} },
+      { id:"v-bind", c:"vue", n:"v-bind (:)", k:"directive", a:"vue v-bind bind অ্যাট্রিবিউট :src",
+        w:{bn:"HTML অ্যাট্রিবিউটে JavaScript-এর মান বসায়: :src, :href, :class। লম্বা নামের বদলে শুধু : লিখলেই হয়।", en:"Puts JavaScript values into HTML attributes: :src, :href, :class. A single : replaces the long v-bind name."},
+        y:{bn:"ডেটা থেকে ছবির ঠিকানা, লিংক, শর্ত অনুযায়ী ক্লাস — গতিশীল অ্যাট্রিবিউটের সব কাজ এটা দিয়ে।", en:"Image addresses from data, links, conditional classes — all dynamic attributes go through this."},
+        wo:{bn:"v-bind ছাড়া src='{{ url }}' জাতীয় লেখা কাজ করে না — অ্যাট্রিবিউটে {{ }} চলে না, : লাগবেই।", en:"Without v-bind, things like src='{{ url }}' do not work — {{ }} cannot live in attributes; you need the colon."},
+        code:"<img :src='photo' :alt='name'>\n<a :href='link'>যাও</a>",
+        m:{bn:"কোলন (:) দিতে ভুলে গেলে মানটা হুবহু লেখা হিসেবে বসে — ছবি ভাঙে, কোনো এররও আসে না।", en:"Forgetting the colon makes the value land as literal text — broken images with no error at all."} },
+      { id:"v-on", c:"vue", n:"v-on (@click)", k:"directive", a:"vue v-on click event @ ইভেন্ট",
+        w:{bn:"ঘটনা শোনে: @click, @input, @submit। @ হলো v-on-এর ছোট রূপ। .prevent জাতীয় মোডিফায়ার আচরণ বদলায়।", en:"Listens to events: @click, @input, @submit. @ is the short form of v-on. Modifiers like .prevent adjust behaviour."},
+        y:{bn:"বাটনের ক্লিক থেকে ফর্ম জমা — ব্যবহারকারীর প্রতিটা কাজের জবাব @ দিয়েই বাঁধা হয়।", en:"From button clicks to form submits — every user action is bound with @."},
+        wo:{bn:"ফর্মে @submit-এ .prevent না দিলে জমা দিলেই পেজ রিলোড হয়ে সব state হারিয়ে যায়।", en:"Without .prevent on a form's @submit, submitting reloads the page and all state is lost."},
+        code:"<button @click='count++'>{{ count }} বার</button>\n<form @submit.prevent='save'>…</form>",
+        m:{bn:"@click='fn()' আর @click='fn' — দুটোই চলে, তবে মান পাঠাতে হলে () সহ ডাকতে হয়, এটা গুলিয়ে ফেলা সাধারণ ভুল।", en:"@click='fn()' vs @click='fn' — both run, but passing values needs the call form; mixing them up is a common slip."} },
+      { id:"v-model", c:"vue", n:"v-model", k:"directive", a:"vue v-model input ফর্ম দুইমুখী binding",
+        w:{bn:"ইনপুট আর ডেটার মধ্যে দুইমুখী বাঁধন: ইনপুটে লিখলেই ডেটা বদলায়, ডেটা বদলালেই ইনপুট বদলায়।", en:"A two-way bond between an input and data: typing changes the data, changing the data updates the input."},
+        y:{bn:"ফর্মের প্রায় প্রতিটা ঘরে v-model — হাতে input ইভেন্ট সামলানোর লম্বা কোড থেকে মুক্তি।", en:"v-model in nearly every form field — freedom from hand-writing input event plumbing."},
+        wo:{bn:"v-model ছাড়া :value আর @input আলাদা করে লিখতে হয় — একই কাজ, বেশি কোড, বেশি ভুলের সুযোগ।", en:"Without v-model you write :value and @input separately — same job, more code, more room for mistakes."},
+        code:"<input v-model='name' placeholder='তোমার নাম'>\n<p>হ্যালো, {{ name }}!</p>",
+        m:{bn:"সংখ্যার ইনপুটেও মান লেখা (string) হয়ে আসে — সংখ্যা চাইলে v-model.number ব্যবহার করো।", en:"Number inputs still deliver strings — use v-model.number when you need a real number."} },
+      { id:"v-ref", c:"vue", n:"ref() (Reactivity)", k:"func", a:"vue ref reactive state স্টেট",
+        w:{bn:"Vue-তে বদলানো মান রাখার বাক্স। .value দিয়ে পড়া-লেখা হয় (টেমপ্লেটে .value লাগে না); মান বদলালেই পর্দা নিজে আপডেট হয়।", en:"Vue's box for changeable values. Read and write with .value (templates do not need it); the screen updates itself when the value changes."},
+        y:{bn:"কাউন্টার, ফর্মের অবস্থা — Vue অ্যাপের প্রতিটা বদলানো তথ্যের ভিত্তি ref।", en:"Counters, form state — ref is the foundation of every changing value in a Vue app."},
+        wo:{bn:"সাধারণ let দিয়ে মান বদলালে Vue টের পায় না — পর্দা পুরনো থাকে, ঠিক React-এর সাধারণ ভ্যারিয়েবলের মতো।", en:"Changing a plain let never notifies Vue — the screen stays stale, just like a plain variable in React."},
+        code:"const count = ref(0);\ncount.value++; // টেমপ্লেটে {{ count }} নিজে বদলাবে",
+        m:{bn:"script-এ .value দিতে ভুলে যাওয়া — পুরো বাক্সটাই ব্যবহার হয়ে অদ্ভুত ফল আসে।", en:"Forgetting .value in script — you end up using the whole box and get strange results."} },
+      { id:"v-computed", c:"vue", n:"computed", k:"concept", a:"vue computed হিসাব derived মোট",
+        w:{bn:"অন্য ডেটা থেকে হিসাব করে আসা মান, যা নির্ভরশীল ডেটা বদলালেই নিজে আপডেট হয় — আর আগের ফল মনে রাখে (cache)।", en:"A value computed from other data that updates itself when its sources change — and caches the previous result."},
+        y:{bn:"কার্টের মোট দাম, ফিল্টার করা তালিকা — 'এটা থেকে ওটা হিসাব হয়' জাতীয় সব মান computed-তে রাখাই পরিষ্কার।", en:"Cart totals, filtered lists — every 'this is calculated from that' value belongs in a computed."},
+        wo:{bn:"একই হিসাব টেমপ্লেটে বারবার লিখলে প্রতিবার হিসাব হয় ও কোড ছড়িয়ে যায়; method দিয়ে করলেও cache থাকে না।", en:"Repeating the same calculation across the template recalculates every time and scatters code; methods do not cache either."},
+        code:"const total = computed(() =>\n  cart.value.reduce((s, i) => s + i.price, 0));",
+        m:{bn:"computed-এর ভেতরে ডেটা বদলানো (side effect) — ওটা শুধু হিসাবের জন্য, কাজের জন্য method ব্যবহার করো।", en:"Changing data inside a computed (side effects) — it is for calculation only; use methods for actions."} },
+      { id:"v-props", c:"vue", n:"props (Vue)", k:"concept", a:"vue props component প্রপস",
+        w:{bn:"মা-component থেকে সন্তানে তথ্য পাঠানো। সন্তান defineProps দিয়ে ঘোষণা করে; props শুধু পড়ার জন্য।", en:"Passing information from parent to child. The child declares it with defineProps; props are read-only."},
+        y:{bn:"একই কার্ড component-এ আলাদা পণ্য দেখানো — React-এর props-এর মতোই Vue-তেও এটাই পদ্ধতি।", en:"Showing different products in the same card component — the same idea as React props, Vue style."},
+        wo:{bn:"সন্তান নিজে props বদলাতে গেলে Vue সতর্ক করে ও প্রবাহ এলোমেলো হয় — বদলাতে চাইলে emit দিয়ে মাকে বলো।", en:"A child mutating its own props triggers Vue warnings and messy flow — ask the parent via emit instead."},
+        code:"<!-- সন্তান -->\n<script setup>\nconst props = defineProps(['name', 'price']);\n<\/script>\n<!-- মা -->\n<Card name='বই' :price='250' />",
+        m:{bn:"স্থির লেখা আর ডেটা গুলিয়ে ফেলা — মান পাঠাতে :price লাগবে, শুধু price লিখলে 'price' লেখাটাই যাবে।", en:"Confusing static text with data — sending a value needs :price; plain price sends the literal word."} }
+      ];
+
+      /* ================= REFERENCE VIEWS + SEARCH + CHROME (sidebar toggle, hero hide) ================= */
+      var RUI = {
+        title:{bn:"ট্যাগ ও মেথড রেফারেন্স", en:"Tag & method reference"},
+        sub:{bn:"যেকোনো ট্যাগ, CSS প্রপার্টি, মেথড বা ফাংশন — এটা কী, কেন ব্যবহার হয়, ব্যবহার না করলে কী হয়, কোডসহ সব এক জায়গায়। সাইডবারের সার্চে নাম লিখলেও (যেমন: h1, map, flex) এই এন্ট্রিগুলোই পাবে।", en:"Every tag, CSS property, method and function — what it is, why it is used, what happens without it, with code. The sidebar search (try: h1, map, flex) finds these same entries."},
+        all:{bn:"সব", en:"All"},
+        what:{bn:"এটা কী", en:"What is it"},
+        why:{bn:"কেন ব্যবহার করবে", en:"Why use it"},
+        without:{bn:"ব্যবহার না করলে কী হয়", en:"If you don't use it"},
+        code:{bn:"কোড উদাহরণ", en:"Code example"},
+        mistake:{bn:"সাধারণ ভুল", en:"Common mistake"},
+        related:{bn:"এই পাঠে হাতে-কলমে শেখো", en:"Learn it hands-on in this lesson"},
+        more:{bn:"একই বিষয়ের আরও এন্ট্রি", en:"More entries in this subject"},
+        back:{bn:"← সব রেফারেন্স", en:"← All reference entries"},
+        backLesson:{bn:"← পাঠে ফিরে যাও", en:"← Back to the lesson"},
+        resultsRef:{bn:"রেফারেন্স — ট্যাগ / মেথড / ফাংশন", en:"Reference — tags / methods / functions"},
+        resultsLes:{bn:"পাঠ", en:"Lessons"},
+        noRes:{bn:"কিছু মিললো না — অন্য শব্দে খুঁজে দেখো।", en:"Nothing matched — try another word."},
+        srHint:{bn:"যেকোনোটায় চাপ দিলে বিস্তারিত খুলবে", en:"Tap any item to open it"},
+        hideSide:{bn:"সাইডবার লুকাও", en:"Hide sidebar"},
+        showSide:{bn:"সাইডবার দেখাও", en:"Show sidebar"},
+        stripTxt:{bn:"স্বাগত ব্যানারটা লুকানো আছে — শেখায় মন দাও!", en:"The welcome banner is hidden — focus on learning!"},
+        stripBtn:{bn:"ব্যানার আবার দেখাও", en:"Show the banner again"},
+        hideBanner:{bn:"ব্যানার লুকাও", en:"Hide banner"},
+        refBtn:{bn:"ট্যাগ ও মেথড রেফারেন্স", en:"Tag & method reference"},
+        searchPh:{bn:"ট্যাগ, মেথড বা পাঠ খোঁজো…", en:"Search tags, methods, lessons…"}
+      };
+      var KIND = { tag:{bn:"ট্যাগ",en:"Tag"}, prop:{bn:"প্রপার্টি",en:"Property"}, method:{bn:"মেথড",en:"Method"}, func:{bn:"ফাংশন",en:"Function"}, hook:{bn:"Hook",en:"Hook"}, directive:{bn:"ডিরেক্টিভ",en:"Directive"}, concept:{bn:"ধারণা",en:"Concept"} };
+      function catOf(id){ for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return null; }
+      function refById(id){ for (var i = 0; i < REFERENCE.length; i++) if (REFERENCE[i].id === id) return REFERENCE[i]; return null; }
+      function findLesson(id){ for (var ci = 0; ci < CATS.length; ci++) for (var li = 0; li < CATS[ci].lessons.length; li++) if (CATS[ci].lessons[li].id === id) return { ci: ci, li: li }; return null; }
+
+      var VIEW = "lesson"; window.__VIEW = "lesson"; window.__REF_ID = null;
+      var refFilter = "all";
+      function setView(v){ VIEW = v; window.__VIEW = v; }
+      function pushHash(h){ try { if (location.hash !== h) history.replaceState(null, "", h); } catch (e) {} }
+
+      function renderRefIndex(){
+        setView("ref"); window.__REF_ID = null;
+        pushHash("#/ref");
+        var main = document.getElementById("main");
+        main.classList.remove("swap"); void main.offsetWidth; main.classList.add("swap");
+        var chips = '<button class="ref-chip" data-rf="all" aria-pressed="' + (refFilter === "all") + '">' + esc(T(RUI.all)) + "</button>";
+        CATS.forEach(function(c){
+          var has = REFERENCE.some(function(r){ return r.c === c.id; });
+          if (!has) return;
+          chips += '<button class="ref-chip" data-rf="' + c.id + '" aria-pressed="' + (refFilter === c.id) + '">' + esc(T(c.name)) + "</button>";
+        });
+        var cards = "";
+        REFERENCE.forEach(function(r, idx){
+          if (refFilter !== "all" && r.c !== refFilter) return;
+          var cat = catOf(r.c);
+          cards += '<button class="ref-card" data-ref="' + r.id + '" style="animation-delay:' + Math.min(idx * 25, 300) + 'ms">'
+            + '<span class="rc-top"><span class="rc-name">' + esc(r.n) + '</span><span class="kind-badge">' + esc(T(KIND[r.k] || KIND.concept)) + '</span>'
+            + '<span class="rc-cat" style="background:' + (cat ? cat.color : "#666") + '">' + esc(cat ? T(cat.name) : r.c) + "</span></span>"
+            + '<span class="rc-what">' + esc(r.w[LANG] || r.w.bn) + "</span></button>";
+        });
+        main.innerHTML = '<div class="ref-head"><button class="back-btn" id="refBackLesson">' + esc(T(RUI.backLesson)) + "</button>"
+          + "<h1>" + esc(T(RUI.title)) + "</h1><p>" + esc(T(RUI.sub)) + "</p></div>"
+          + '<div class="ref-chips">' + chips + '</div><div class="ref-grid">' + cards + "</div>";
+        main.querySelectorAll("[data-rf]").forEach(function(b){ b.addEventListener("click", function(){ refFilter = b.getAttribute("data-rf"); renderRefIndex(); }); });
+        main.querySelectorAll("[data-ref]").forEach(function(b){ b.addEventListener("click", function(){ renderRefDetail(b.getAttribute("data-ref")); }); });
+        document.getElementById("refBackLesson").addEventListener("click", function(){ setView("lesson"); pushHash(lessonHash()); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderRefDetail(id){
+        var r = refById(id);
+        if (!r){ renderRefIndex(); return; }
+        setView("ref"); window.__REF_ID = id;
+        pushHash("#/ref/" + id);
+        var cat = catOf(r.c);
+        var main = document.getElementById("main");
+        main.classList.remove("swap"); void main.offsetWidth; main.classList.add("swap");
+        var codeHtml = esc(r.code).replace(/(\/\/[^\n]*|&lt;!--[^\n]*)/g, '<span class="cm">$1</span>');
+        var rel = r.les ? findLesson(r.les) : null;
+        var relTitle = rel ? T(CATS[rel.ci].lessons[rel.li].title) : "";
+        var more = "";
+        REFERENCE.forEach(function(o){ if (o.c === r.c && o.id !== r.id) more += '<button class="ref-rel-btn" data-ref="' + o.id + '">' + esc(o.n) + "</button>"; });
+        function sec(icon, title, body, cls){
+          return '<div class="ref-sec ' + (cls || "") + '"><h2><span class="rs-ico" aria-hidden="true">' + icon + "</span>" + esc(title) + "</h2><p>" + rich(body) + "</p></div>";
+        }
+        main.innerHTML = '<button class="back-btn" id="refBack">' + esc(T(RUI.back)) + "</button>"
+          + '<div class="ref-title-row"><h1>' + esc(r.n) + '</h1><span class="kind-badge">' + esc(T(KIND[r.k] || KIND.concept)) + "</span>"
+          + '<span style="font-size:.72rem;font-weight:800;color:#fff;border-radius:999px;padding:2px 8px;background:' + (cat ? cat.color : "#666") + '">' + esc(cat ? T(cat.name) : r.c) + "</span></div>"
+          + '<div class="step-meta">' + esc(cat ? T(cat.tag) : "") + "</div>"
+          + sec("🔍", T(RUI.what), r.w[LANG] || r.w.bn)
+          + sec("🎯", T(RUI.why), r.y[LANG] || r.y.bn)
+          + sec("⚠", T(RUI.without), r.wo[LANG] || r.wo.bn, "warn-sec")
+          + '<div class="code-card"><div class="code-head"><span class="dot" style="background:#e0655a"></span>'
+          + '<span class="dot" style="background:#e8b34b"></span><span class="dot" style="background:#57ab6d"></span>'
+          + '<span style="margin-left:6px">' + esc(T(RUI.code)) + " · " + esc(cat ? T(cat.name) : "") + "</span>"
+          + '<button class="copy-btn" id="refCopyBtn" type="button">📋 ' + esc(T(UI.copy)) + "</button></div>"
+          + "<pre>" + codeHtml + "</pre></div>"
+          + sec("💡", T(RUI.mistake), r.m[LANG] || r.m.bn)
+          + (rel ? '<div class="ref-sec"><h2><span class="rs-ico" aria-hidden="true">▶</span>' + esc(T(RUI.related)) + '</h2><div class="ref-related"><button class="ref-rel-btn go" id="refGoLesson">' + esc(relTitle) + " →</button></div></div>" : "")
+          + '<div class="ref-sec"><h2><span class="rs-ico" aria-hidden="true">🏷</span>' + esc(T(RUI.more)) + '</h2><div class="ref-related">' + more + "</div></div>";
+        document.getElementById("refBack").addEventListener("click", renderRefIndex);
+        main.querySelectorAll("[data-ref]").forEach(function(b){ b.addEventListener("click", function(){ renderRefDetail(b.getAttribute("data-ref")); }); });
+        var cb = document.getElementById("refCopyBtn");
+        if (cb) cb.addEventListener("click", function(){
+          var done = function(){ cb.textContent = T(UI.copied); setTimeout(function(){ cb.innerHTML = "📋 " + esc(T(UI.copy)); }, 1600); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.code).then(done, function(){ fb(); });
+          else fb();
+          function fb(){ var ta = document.createElement("textarea"); ta.value = r.code; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta); }
+        });
+        var gl = document.getElementById("refGoLesson");
+        if (gl && rel) gl.addEventListener("click", function(){ goToLesson(rel.ci, rel.li); });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* keep the engine's render/language/lesson navigation aware of the reference view */
+      var _renderAll = renderAll;
+      renderAll = function(){
+        if (VIEW === "ref"){ if (window.__REF_ID) renderRefDetail(window.__REF_ID); else renderRefIndex(); }
+        else _renderAll();
+      };
+      var _goToLesson = goToLesson;
+      goToLesson = function(ci, li){ setView("lesson"); window.__REF_ID = null; _goToLesson(ci, li); };
+      var _setLang = setLang;
+      setLang = function(l){ _setLang(l); updateChrome(); };
+
+      /* ---------- chrome prefs: hero hidden, sidebar hidden (UI-only, same storage approach as progress) ---------- */
+      var UI_KEY = "bwl-ui-v1";
+      var uiPrefs = { hero: false, side: false };
+      try { var _p = JSON.parse(localStorage.getItem(UI_KEY) || "null"); if (_p){ uiPrefs.hero = !!_p.hero; uiPrefs.side = !!_p.side; } } catch (e) {}
+      function saveUi(){ try { localStorage.setItem(UI_KEY, JSON.stringify(uiPrefs)); } catch (e) {} }
+      function updateChrome(){
+        var tl = document.getElementById("sideToggleLbl"); if (tl) tl.textContent = uiPrefs.side ? T(RUI.showSide) : T(RUI.hideSide);
+        var tb = document.getElementById("sideToggle"); if (tb) tb.setAttribute("aria-pressed", String(uiPrefs.side));
+        var st = document.getElementById("heroStripTxt"); if (st) st.textContent = T(RUI.stripTxt);
+        var sb2 = document.getElementById("heroShowBtn"); if (sb2) sb2.textContent = T(RUI.stripBtn);
+        var hc = document.getElementById("heroClose"); if (hc) hc.setAttribute("aria-label", T(RUI.hideBanner));
+        var ro = document.getElementById("refOpenLbl"); if (ro) ro.textContent = T(RUI.refBtn);
+        var ss = document.getElementById("sideSearch"); if (ss) ss.placeholder = T(RUI.searchPh);
+      }
+      function applySide(){ document.body.classList.toggle("side-hidden", uiPrefs.side); updateChrome(); }
+      function applyHero(){
+        var hero = document.getElementById("hero"), strip = document.getElementById("heroStrip");
+        if (!hero || !strip) return;
+        if (uiPrefs.hero){ hero.style.display = "none"; strip.hidden = false; }
+        else { hero.style.display = ""; strip.hidden = true; }
+      }
+      var sideToggleBtn = document.getElementById("sideToggle");
+      if (sideToggleBtn) sideToggleBtn.addEventListener("click", function(){ uiPrefs.side = !uiPrefs.side; saveUi(); applySide(); });
+      var heroCloseBtn = document.getElementById("heroClose");
+      if (heroCloseBtn) heroCloseBtn.addEventListener("click", function(){
+        var hero = document.getElementById("hero");
+        uiPrefs.hero = true; saveUi();
+        if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          hero.classList.add("closing");
+          setTimeout(function(){ hero.classList.remove("closing"); applyHero(); }, 290);
+        } else applyHero();
+      });
+      var heroShowBtn = document.getElementById("heroShowBtn");
+      if (heroShowBtn) heroShowBtn.addEventListener("click", function(){
+        uiPrefs.hero = false; saveUi(); applyHero();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      var refOpenBtn = document.getElementById("refOpenBtn");
+      if (refOpenBtn) refOpenBtn.addEventListener("click", function(){ renderRefIndex(); });
+      document.addEventListener("click", function(e){
+        var t = e.target && e.target.closest ? e.target.closest("[data-open-ref]") : null;
+        if (t){ renderRefIndex(); }
+      });
+
+      /* ---------- search: reference entries + lessons, one panel ---------- */
+      var searchEl = document.getElementById("sideSearch");
+      var resultsEl = document.getElementById("searchResults");
+      function normS(s){ return String(s || "").toLowerCase().replace(/[<>\/]/g, " ").replace(/\s+/g, " ").trim(); }
+      function refMatches(q){
+        var nq = normS(q);
+        if (!nq) return [];
+        var toks = nq.split(" ");
+        return REFERENCE.filter(function(r){
+          var cat = catOf(r.c);
+          var hay = normS(r.n + " " + r.a + " " + (cat ? cat.name.en : ""));
+          if (hay.indexOf(nq) !== -1) return true;
+          return toks.every(function(t){ return hay.indexOf(t) !== -1; });
+        });
+      }
+      function clearSearch(){
+        if (searchEl) searchEl.value = "";
+        searchQuery = "";
+        if (resultsEl){ resultsEl.hidden = true; resultsEl.innerHTML = ""; }
+        renderSidebar();
+      }
+      function renderSearchResults(){
+        if (!searchEl || !resultsEl) return;
+        var q = searchEl.value.trim();
+        if (!q){ resultsEl.hidden = true; resultsEl.innerHTML = ""; return; }
+        var refs = refMatches(q).slice(0, 6);
+        var nq = normS(q);
+        var les = [];
+        CATS.forEach(function(c, ci){
+          c.lessons.forEach(function(l, li){
+            if (les.length >= 6) return;
+            var hay = normS(l.title.bn + " " + (l.title.en || "") + " " + l.id + " " + c.name.en);
+            if (hay.indexOf(nq) !== -1) les.push({ ci: ci, li: li, t: T(l.title), cat: c });
+          });
+        });
+        if (!refs.length && !les.length){
+          resultsEl.innerHTML = '<div class="sr-empty">' + esc(T(RUI.noRes)) + "</div>";
+          resultsEl.hidden = false;
+          return;
+        }
+        var html = "";
+        if (refs.length){
+          html += '<div class="sr-head">' + esc(T(RUI.resultsRef)) + "</div>" + refs.map(function(r){
+            var cat = catOf(r.c);
+            var sub = (r.w[LANG] || r.w.bn); if (sub.length > 64) sub = sub.slice(0, 64) + "…";
+            return '<button class="sr-item" data-sref="' + r.id + '"><span class="sr-name">' + esc(r.n) + '</span><span class="sr-sub">' + esc(sub) + '</span><span class="sr-cat" style="background:' + (cat ? cat.color : "#666") + '">' + esc(cat ? T(cat.name) : r.c) + "</span></button>";
+          }).join("");
+        }
+        if (les.length){
+          html += '<div class="sr-head">' + esc(T(RUI.resultsLes)) + "</div>" + les.map(function(x){
+            return '<button class="sr-item" data-sles="' + x.ci + ":" + x.li + '"><span class="sr-sub" style="white-space:normal;color:var(--ink)">' + esc(x.t) + '</span><span class="sr-cat" style="background:' + x.cat.color + '">' + esc(T(x.cat.name)) + "</span></button>";
+          }).join("");
+        }
+        html += '<div class="sr-foot">' + esc(T(RUI.srHint)) + "</div>";
+        resultsEl.innerHTML = html;
+        resultsEl.hidden = false;
+        resultsEl.querySelectorAll("[data-sref]").forEach(function(b){ b.addEventListener("click", function(){ renderRefDetail(b.getAttribute("data-sref")); }); });
+        resultsEl.querySelectorAll("[data-sles]").forEach(function(b){ b.addEventListener("click", function(){ var p = b.getAttribute("data-sles").split(":"); clearSearch(); goToLesson(+p[0], +p[1]); }); });
+      }
+      if (searchEl){
+        searchEl.addEventListener("input", renderSearchResults);
+        searchEl.addEventListener("keydown", function(e){
+          if (e.key === "Enter"){ var f = resultsEl ? resultsEl.querySelector(".sr-item") : null; if (f) f.click(); }
+          else if (e.key === "Escape"){ clearSearch(); }
+        });
+      }
+
+      window.addEventListener("hashchange", function(){
+        var h = location.hash || "";
+        if (h === "#/ref"){ renderRefIndex(); return; }
+        var m = /^#\/ref\/(.+)$/.exec(h);
+        if (m){ renderRefDetail(m[1]); return; }
+        if (VIEW === "ref" && parseHash()){ setView("lesson"); window.__REF_ID = null; renderAll(); }
+      });
+
+      /* ---------- init ---------- */
+      applySide();
+      applyHero();
+      updateChrome();
+      (function(){
+        var h = location.hash || "";
+        if (h === "#/ref") renderRefIndex();
+        else { var m = /^#\/ref\/(.+)$/.exec(h); if (m) renderRefDetail(m[1]); }
+      })();
+    </script>
+
   </body>
 </html>
